@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>돌멩이 차기 개인정보처리방침 · Privacy Policy</title>
+<title>몽돌 개인정보처리방침 · Privacy Policy</title>
 <style>
   :root { --bg: #f2f4f6; --card: #ffffff; --text: #191f28; --sub: #6b7684; --line: #e5e8eb; --brand: #9a6a3a; }
   @media (prefers-color-scheme: dark) {
@@ -33,116 +33,164 @@
 <body>
 <main>
   <header>
-    <div class="app">돌멩이 차기</div>
+    <div class="app">몽돌</div>
     <h1>개인정보처리방침 · Privacy Policy</h1>
-    <div class="meta">시행일 Effective date: 2026-11-11</div>
+    <div class="meta">시행일 Effective date: 2026-12-14 · 이전 판 Previous version: 2026-11-11</div>
     <nav><a href="#ko">한국어</a><a href="#en">English</a></nav>
   </header>
 
-  <section class="lang" id="ko" lang="ko">
+  <section class="lang" id="ko">
     <h2>1. 개요</h2>
-    <p>돌멩이 차기(이하 “앱”)는 걸은 만큼 돌을 차서 다듬고, 다듬은 돌로 마을을 짓는 게임입니다. 개발자 XXVION(이하 “개발자”)은 이용자의 개인정보를 소중히 여기며, 이 방침에서 앱이 어떤 정보를 어떻게 다루는지 설명합니다.</p>
-    <p>앱은 <strong>회원가입과 로그인이 없고</strong>, <strong>인터넷 권한이 없습니다.</strong> 앱이 읽는 걸음 수와 게임 기록은 기기 안에만 저장되며, 개발자의 서버나 다른 회사로 <strong>전송되지 않습니다.</strong> 앱에는 광고, 인앱 결제, 분석·추적 도구가 없습니다.</p>
+    <p>몽돌(이하 “앱”, 패키지 xxvion.studio.stone)은 걸은 만큼 돌을 차서 다듬고, 다듬은 돌로 마을을 짓는 게임입니다. 개발자 XXVION(이하 “개발자”)은 이 방침에서 앱이 어떤 정보를 왜 모으고, 어디에 두고, 언제 지우는지 설명합니다.</p>
+    <p>앱은 <b>Google 계정으로 로그인</b>해야 쓸 수 있습니다. 걸음 수와 게임 기록은 기기와 함께 개발자의 클라우드 저장소(Google Firebase)에 저장되어 기기를 바꿔도 이어집니다. 앱에는 이용자가 원할 때만 보는 보상형 광고(Google AdMob)와 광고 제거 구독(Google Play 결제)이 있습니다.</p>
 
-    <h2>2. 기기 안에서만 처리하는 정보</h2>
+    <h2>2. 모으는 정보와 쓰는 곳</h2>
     <table>
-      <tr><th>정보</th><th>읽는 방법</th><th>쓰는 곳</th></tr>
-      <tr><td>걸음 수</td><td>Health Connect의 걸음 기록(읽기 전용), 기기의 걸음 센서(신체 활동 권한)</td><td>걸은 만큼 돌을 차고 다듬는 데 씁니다. 앱을 닫아 둔 동안의 걸음도 반영하기 위해 백그라운드에서 읽습니다.</td></tr>
-      <tr><td>게임 기록</td><td>앱이 만듭니다</td><td>다듬는 중인 돌과 모은 돌, 마을, 상점에서 고른 꾸미기, 날짜별 걸음 통계, 친구 코드를 화면에 보여 주기 위해 기기에 저장합니다.</td></tr>
-      <tr><td>설정</td><td>앱이 만듭니다</td><td>소리·진동, 알림 등 이용자가 고른 설정을 기기에 저장합니다.</td></tr>
+      <tr><th>정보</th><th>모으는 방법</th><th>쓰는 곳</th><th>보관 기간</th></tr>
+      <tr><td>계정 정보: Google 계정 이름, 이메일 주소, 사용자 ID</td><td>Google 로그인(Firebase Authentication)</td><td>로그인, 계정 관리, 기기를 바꿔도 기록 이어 주기</td><td>계정 삭제 때까지</td></tr>
+      <tr><td>걸음 수</td><td>Health Connect의 걸음 기록(읽기 전용), 기기의 걸음 센서</td><td>돌을 차고 다듬는 게임 진행, 걸음 통계, 클라우드 저장</td><td>계정 삭제 또는 기록 삭제 때까지</td></tr>
+      <tr><td>게임 기록: 돌, 마을, 진열장, 상점 물건, 통계, 친구 코드, 함께 차는 친구</td><td>앱이 만듦</td><td>게임 진행, 클라우드 저장, 친구와 함께 차기</td><td>계정 삭제 또는 기록 삭제 때까지</td></tr>
+      <tr><td>구독 정보: 구독 여부와 기간</td><td>Google Play 결제</td><td>광고 제거 적용. 카드 번호 등 결제 수단은 Google이 처리하며 개발자는 받지 않습니다</td><td>계정 삭제 때까지(Google Play의 결제 기록은 Google 방침과 관계 법령에 따름)</td></tr>
+      <tr><td>광고 관련 정보: 광고 ID, 기기 정보, IP 주소로 짐작한 대략적인 위치, 광고 보기 기록</td><td>Google AdMob SDK</td><td>보상형 광고 보여 주기, 광고 성과 측정, 부정 사용 막기</td><td>Google의 방침에 따름</td></tr>
+      <tr><td>앱 사용 기록: 연 화면, 쓴 기능, 앱 판, 기기 종류</td><td>Google Analytics for Firebase</td><td>앱 개선(어디서 어려워하는지 보기)</td><td>최대 14개월</td></tr>
+      <tr><td>오류 기록: 비정상 종료 기록, 기기 · 앱 상태</td><td>Firebase Crashlytics</td><td>오류 고치기</td><td>90일</td></tr>
     </table>
-    <p>앱은 걸음 수 말고 다른 건강 정보(심박수, 체중, 수면 등)를 읽지 않으며, Health Connect에 정보를 쓰거나 지우지 않습니다. 위치 정보도 읽지 않습니다.</p>
-    <p>이 정보는 앱을 삭제하거나 앱 데이터를 지우면 함께 삭제됩니다. 다만 기기의 Android 백업 기능이 켜져 있으면 다른 앱 데이터와 마찬가지로 이용자의 Google 계정 백업에 포함될 수 있습니다. 이 백업은 Google이 이용자의 설정에 따라 처리하며 개발자는 그 내용을 볼 수 없습니다.</p>
+    <p>앱은 걸음 수 말고 다른 건강 정보(심박수, 체중, 수면 등)를 읽지 않으며, Health Connect에 정보를 쓰거나 지우지 않습니다. GPS 위치, 연락처, 사진, 카메라, 마이크에 접근하지 않습니다.</p>
 
     <h2>3. Health Connect 정보의 사용 제한</h2>
-    <p>Health Connect에서 읽은 걸음 수는 이 방침에 적은 용도(게임 진행과 걸음 통계 표시)로만 씁니다. 광고나 그 밖의 목적으로 쓰지 않으며, 다른 앱·서비스·제3자에게 옮기거나 판매하지 않습니다.</p>
+    <p>Health Connect에서 읽은 걸음 수는 게임 진행, 걸음 통계, 이용자 본인 계정의 클라우드 저장에만 씁니다. <b>광고에 쓰지 않고, 광고 회사에 넘기지 않으며, 판매하거나 다른 목적으로 제3자에게 옮기지 않습니다.</b> 앱의 Health Connect 정보 사용은 Health Connect 권한 정책(제한적 사용 요건 포함)을 따릅니다.</p>
 
-    <h2>4. 제3자 제공과 친구 코드</h2>
-    <p>앱은 어떤 정보도 제3자에게 제공하거나 판매하지 않습니다.</p>
-    <p>친구 화면의 ‘초대 코드 보내기’를 누르면 앱이 기기 안에서 만든 친구 코드(STONE-XXXX 꼴)가 담긴 글을 이용자가 고른 앱(메신저 등)으로 넘깁니다. 이 글은 이용자가 직접 보낼 때만 나가며, 이름·연락처·걸음 수는 들어 있지 않습니다.</p>
+    <h2>4. 처리 위탁과 국외 이전</h2>
+    <p>개발자는 앱 운영을 위해 아래 회사에 정보 처리를 맡깁니다. 정보는 앱을 쓰는 동안 네트워크(암호화된 HTTPS)로 전송됩니다.</p>
+    <table>
+      <tr><th>받는 곳</th><th>맡기는 일</th><th>옮기는 정보</th><th>위치</th></tr>
+      <tr><td>Google LLC (Firebase)</td><td>로그인, 클라우드 저장, 사용 통계, 오류 기록</td><td>2절의 계정 정보, 걸음 수, 게임 기록, 사용 · 오류 기록</td><td>클라우드 저장: 대한민국(서울). 통계 · 오류 기록: 미국 등 Google 데이터 센터</td></tr>
+      <tr><td>Google LLC (AdMob)</td><td>보상형 광고</td><td>광고 관련 정보</td><td>미국 등 Google 데이터 센터</td></tr>
+      <tr><td>Google LLC (Google Play)</td><td>구독 결제</td><td>구독 정보</td><td>미국 등 Google 데이터 센터</td></tr>
+    </table>
+    <p>국외 이전을 원하지 않으면 앱을 쓰지 않거나 계정을 삭제할 수 있습니다. 이 경우 앱을 이용할 수 없습니다.</p>
 
-    <h2>5. 문의 시 받는 정보</h2>
-    <p>아래 이메일로 문의를 보내면 이메일 주소와 문의 내용을 받게 됩니다. 이 정보는 문의에 답하는 데에만 쓰며, 처리가 끝난 뒤 1년 이내에 삭제합니다.</p>
+    <h2>5. 제3자 제공</h2>
+    <p>개발자는 이용자의 정보를 판매하지 않습니다. 광고를 볼 때 AdMob이 2절의 광고 관련 정보를 받아 Google의 방침에 따라 처리합니다. 함께 차기에서는 친구로 이어진 이용자끼리 친구 코드, 함께 차는 돌, 그 돌에 보탠 걸음 수만 서로 볼 수 있습니다. 법령에 따른 요청이 있을 때 말고는 그 밖의 제3자에게 제공하지 않습니다.</p>
 
-    <h2>6. 앱이 사용하는 권한</h2>
+    <h2>6. 보관 기간과 파기</h2>
+    <ul>
+      <li>계정을 삭제하면 클라우드에 저장된 계정 정보, 걸음 수, 게임 기록을 바로 지웁니다.</li>
+      <li>사용 통계와 오류 기록은 위 표의 기간이 지나면 자동으로 지워집니다.</li>
+      <li>기기에 저장된 기록은 앱을 지우거나 앱 데이터를 지우면 함께 지워집니다.</li>
+    </ul>
+
+    <h2>7. 이용자의 권리와 행사 방법</h2>
+    <ul>
+      <li>계정 삭제: 앱의 <b>설정 › 계정 › 계정 삭제</b>. 앱을 쓸 수 없다면 <a href="../delete/">계정 · 데이터 삭제 안내</a>의 이메일 요청.</li>
+      <li>계정은 두고 클라우드의 걸음 · 게임 기록만 지우기: 앱의 <b>설정 › 계정</b> 또는 이메일 요청.</li>
+      <li>열람 · 정정 · 처리 정지 요청: 아래 이메일. 본인 확인 뒤 지체 없이 처리합니다.</li>
+      <li>광고 ID: 기기의 설정 › Google › 광고에서 재설정하거나 삭제할 수 있습니다.</li>
+      <li>걸음 읽기 권한: Health Connect와 기기 설정에서 언제든 거둘 수 있습니다.</li>
+    </ul>
+
+    <h2>8. 앱이 사용하는 권한</h2>
     <table>
       <tr><th>권한</th><th>사용 목적</th></tr>
-      <tr><td>Health Connect 걸음 읽기 (백그라운드 읽기 포함)</td><td>걸음 수를 읽어 돌을 다듬기 위해. 앱을 닫아 둔 동안의 걸음도 반영합니다.</td></tr>
+      <tr><td>Health Connect 걸음 읽기(백그라운드 읽기 포함)</td><td>걸음 수를 읽어 돌을 다듬기 위해. 앱을 닫아 둔 동안의 걸음도 반영합니다</td></tr>
       <tr><td>신체 활동</td><td>기기의 걸음 센서로 걸음을 바로 세기 위해</td></tr>
       <tr><td>포그라운드 서비스(건강)</td><td>앱을 닫아 둔 동안에도 걸음을 세기 위해</td></tr>
-      <tr><td>알림</td><td>걸음을 세는 중임을 알리는 상시 알림과 돌 완성 알림</td></tr>
+      <tr><td>알림</td><td>걸음을 세는 중임을 알리는 상시 알림, 돌 완성 알림</td></tr>
+      <tr><td>인터넷 · 네트워크 상태</td><td>로그인, 클라우드 저장, 광고, 구독</td></tr>
+      <tr><td>광고 ID</td><td>보상형 광고</td></tr>
+      <tr><td>Google Play 결제</td><td>광고 제거 구독</td></tr>
       <tr><td>부팅 완료 알림 수신</td><td>기기를 다시 켠 뒤 걸음 세기를 이어서 시작하기 위해</td></tr>
       <tr><td>진동</td><td>돌을 찰 때의 짧은 진동(설정에서 끌 수 있음)</td></tr>
     </table>
-    <p class="note">걸음 읽기 권한은 Health Connect 앱과 기기 설정에서 언제든 거둘 수 있습니다. 권한을 거두면 앱은 걸음을 읽지 않습니다. 앱은 위치·카메라·마이크·연락처·사진에 접근하지 않습니다.</p>
 
-    <h2>7. 아동의 개인정보</h2>
-    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+    <h2>9. 아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 만 14세 미만 아동의 정보가 수집된 것을 알게 되면 바로 지웁니다.</p>
 
-    <h2>8. 이용자의 권리</h2>
-    <ul>
-      <li>기기에 저장된 정보는 앱 삭제 또는 ‘설정 › 애플리케이션 › 돌멩이 차기 › 저장공간 › 데이터 삭제’로 언제든 지울 수 있습니다. 자세한 방법은 <a href="../delete/">데이터 삭제 안내</a>를 참고하세요.</li>
-      <li>문의로 보낸 정보의 열람·정정·삭제를 원하면 아래 이메일로 요청해 주세요.</li>
-    </ul>
+    <h2>10. 안전성 확보 조치</h2>
+    <p>모든 전송은 암호화(HTTPS)되며, 클라우드 저장소는 이용자 본인 계정만 자기 기록을 읽고 쓸 수 있도록 접근 규칙을 둡니다.</p>
 
-    <h2>9. 개인정보 보호책임자</h2>
+    <h2>11. 개인정보 보호책임자 · 문의</h2>
     <p>XXVION · <a href="mailto:xxvion.studio@gmail.com">xxvion.studio@gmail.com</a></p>
+    <p class="note">개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr · 국번 없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr · 1833-6972)에 할 수 있습니다.</p>
 
-    <h2>10. 방침의 변경</h2>
-    <p>앱이 읽는 정보나 저장하는 곳이 바뀌면(예: 친구 기능에 서버를 쓰게 될 때) 이 방침을 먼저 고쳐 이 페이지에 시행일과 함께 게시합니다.</p>
+    <h2>12. 방침의 변경</h2>
+    <p>이 방침이 바뀌면 시행 전에 이 쪽에 새 판과 시행일을 게시합니다. 이전 판(2026-11-11)은 로그인 · 광고 · 클라우드 저장이 없던 때의 판입니다.</p>
   </section>
 
-  <section class="lang" id="en" lang="en">
+  <section class="lang" id="en">
     <h2>1. Overview</h2>
-    <p>돌멩이 차기 (“the app”) is a game in which your steps kick and polish a stone, and polished stones build a village. This policy explains how the app, developed by XXVION (“we”), handles information.</p>
-    <p>The app has <strong>no accounts or sign-in</strong> and <strong>no internet permission</strong>. The step counts it reads and your game records are stored only on your device and are <strong>never sent</strong> to our servers or to any other company. The app contains no ads, no in-app purchases and no analytics or tracking tools.</p>
+    <p>Mongdol (the “app”, package xxvion.studio.stone) is a game where each step you walk kicks and polishes a stone, and polished stones build a village. This policy by the developer XXVION (“we”) explains what the app collects, why, where it is kept and when it is deleted.</p>
+    <p>The app requires <b>signing in with a Google account</b>. Your steps and game progress are stored on your device and in our cloud storage (Google Firebase), so they carry over to a new phone. The app has optional rewarded ads (Google AdMob) and an ad-removal subscription (Google Play Billing).</p>
 
-    <h2>2. Information processed only on your device</h2>
+    <h2>2. What we collect and why</h2>
     <table>
-      <tr><th>Information</th><th>How it is read</th><th>What it is used for</th></tr>
-      <tr><td>Step count</td><td>Step records in Health Connect (read-only) and the device’s step sensor (Physical activity permission)</td><td>To kick and polish your stone as you walk. Steps are also read in the background so that steps taken while the app is closed are counted.</td></tr>
-      <tr><td>Game records</td><td>Created by the app</td><td>The stone in progress and your collected stones, your village, shop decorations, daily step statistics and your friend code, stored on the device to show them in the app.</td></tr>
-      <tr><td>Settings</td><td>Created by the app</td><td>Sound, vibration, notification and similar preferences, stored on the device.</td></tr>
+      <tr><th>Information</th><th>Source</th><th>Purpose</th><th>Retention</th></tr>
+      <tr><td>Account: Google account name, email address, user ID</td><td>Google Sign-In (Firebase Authentication)</td><td>Sign-in, account management, restoring progress on a new device</td><td>Until the account is deleted</td></tr>
+      <tr><td>Step count</td><td>Health Connect step records (read-only), device step sensor</td><td>Game progress, step statistics, cloud save</td><td>Until the account or records are deleted</td></tr>
+      <tr><td>Game progress: stones, village, showcase, shop items, statistics, friend code, co-op friends</td><td>Created by the app</td><td>Game progress, cloud save, kicking stones together with friends</td><td>Until the account or records are deleted</td></tr>
+      <tr><td>Subscription: whether and until when you are subscribed</td><td>Google Play Billing</td><td>Removing ads. Payment details are handled by Google; we never receive them</td><td>Until the account is deleted (Google Play's own records follow Google's policies and the law)</td></tr>
+      <tr><td>Advertising data: advertising ID, device information, approximate location derived from IP address, ad interactions</td><td>Google AdMob SDK</td><td>Showing rewarded ads, measuring ads, preventing fraud</td><td>Per Google's policies</td></tr>
+      <tr><td>Usage data: screens opened, features used, app version, device type</td><td>Google Analytics for Firebase</td><td>Improving the app</td><td>Up to 14 months</td></tr>
+      <tr><td>Crash data: crash logs, device and app state</td><td>Firebase Crashlytics</td><td>Fixing errors</td><td>90 days</td></tr>
     </table>
-    <p>The app does not read any health data other than steps (such as heart rate, weight or sleep) and does not write to or delete from Health Connect. It does not read your location.</p>
-    <p>This data is deleted when you uninstall the app or clear its data. If Android backup is turned on, it may be included in your Google account backup like other app data. That backup is handled by Google according to your settings, and we cannot see its contents.</p>
+    <p>The app reads no health data other than steps (such as heart rate, weight or sleep) and never writes to or deletes from Health Connect. It does not access GPS location, contacts, photos, the camera or the microphone.</p>
 
     <h2>3. Limited use of Health Connect data</h2>
-    <p>Step counts read from Health Connect are used only for the purposes described in this policy (game progress and step statistics). They are not used for advertising or any other purpose, and are not transferred or sold to other apps, services or third parties.</p>
+    <p>Step counts read from Health Connect are used only for game progress, step statistics and saving to your own account in the cloud. <b>They are never used for advertising, never shared with ad providers, and never sold or transferred to third parties for any other purpose.</b> The app's use of Health Connect data follows the Health Connect Permissions Policy, including the Limited Use requirements.</p>
 
-    <h2>4. Sharing and friend codes</h2>
-    <p>The app does not share or sell any information to third parties.</p>
-    <p>When you tap “Send invite code” on the Friends screen, the app hands a short text containing your friend code (in the form STONE-XXXX, generated on the device) to the app you choose, such as a messenger. The text leaves your device only when you send it yourself and contains no name, contact details or step counts.</p>
+    <h2>4. Processors and international transfer</h2>
+    <p>We use the following services to run the app. Data is sent over encrypted connections (HTTPS) while you use the app.</p>
+    <table>
+      <tr><th>Recipient</th><th>Service</th><th>Data</th><th>Location</th></tr>
+      <tr><td>Google LLC (Firebase)</td><td>Sign-in, cloud save, usage analytics, crash reports</td><td>Account, steps, game progress, usage and crash data</td><td>Cloud save: Seoul, Korea. Analytics and crash data: Google data centers including the U.S.</td></tr>
+      <tr><td>Google LLC (AdMob)</td><td>Rewarded ads</td><td>Advertising data</td><td>Google data centers including the U.S.</td></tr>
+      <tr><td>Google LLC (Google Play)</td><td>Subscription billing</td><td>Subscription data</td><td>Google data centers including the U.S.</td></tr>
+    </table>
 
-    <h2>5. When you contact us</h2>
-    <p>If you email us at the address below, we receive your email address and your message. We use them only to answer you and delete them within one year after the inquiry is resolved.</p>
+    <h2>5. Sharing</h2>
+    <p>We do not sell your information. When you watch an ad, AdMob receives the advertising data above and processes it under Google's policies. In co-op play, connected friends can see only each other's friend code, the shared stone and the steps added to it. We do not share data with any other third party except where required by law.</p>
 
-    <h2>6. Permissions</h2>
+    <h2>6. Retention and deletion</h2>
+    <ul>
+      <li>When you delete your account, we immediately delete your account data, steps and game progress from the cloud.</li>
+      <li>Usage and crash data are deleted automatically after the periods above.</li>
+      <li>Data on your device is deleted when you uninstall the app or clear its data.</li>
+    </ul>
+
+    <h2>7. Your rights</h2>
+    <ul>
+      <li>Delete your account: <b>Settings › Account › Delete account</b> in the app, or by email as described on the <a href="../delete/#en">Data deletion</a> page.</li>
+      <li>Keep your account but delete cloud steps and game progress: <b>Settings › Account</b> in the app, or by email.</li>
+      <li>Access, correction or restriction: email us below. We act without delay after verifying it is you.</li>
+      <li>Advertising ID: reset or delete it in your device's Settings › Google › Ads.</li>
+      <li>Step access: revoke it at any time in Health Connect or your device settings.</li>
+    </ul>
+
+    <h2>8. Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why</th></tr>
-      <tr><td>Health Connect: read steps (including background reads)</td><td>To read your step count and polish your stone, including steps taken while the app is closed</td></tr>
-      <tr><td>Physical activity</td><td>To count steps live with the device’s step sensor</td></tr>
+      <tr><td>Health Connect: read steps (including background reads)</td><td>To read your steps and polish your stone, including steps taken while the app is closed</td></tr>
+      <tr><td>Physical activity</td><td>To count steps live with the device step sensor</td></tr>
       <tr><td>Foreground service (health)</td><td>To keep counting steps while the app is closed</td></tr>
       <tr><td>Notifications</td><td>The ongoing step-counting notification and stone-completed alerts</td></tr>
+      <tr><td>Internet, network state</td><td>Sign-in, cloud save, ads, subscription</td></tr>
+      <tr><td>Advertising ID</td><td>Rewarded ads</td></tr>
+      <tr><td>Google Play Billing</td><td>Ad-removal subscription</td></tr>
       <tr><td>Run at startup</td><td>To resume step counting after the device restarts</td></tr>
       <tr><td>Vibration</td><td>A short vibration on each kick (can be turned off in Settings)</td></tr>
     </table>
-    <p class="note">You can revoke step access at any time in the Health Connect app or your device settings; the app then stops reading steps. The app does not access your location, camera, microphone, contacts or photos.</p>
 
-    <h2>7. Children</h2>
-    <p>The app is not directed to children under 14 (under 13 where applicable), and we do not knowingly collect their personal information.</p>
+    <h2>9. Children</h2>
+    <p>The app is not directed to children under 14 (under 13 where applicable), and we do not knowingly collect their personal information. If we learn that we have, we delete it promptly.</p>
 
-    <h2>8. Your choices</h2>
-    <ul>
-      <li>You can delete all data stored by the app at any time by uninstalling it or via Settings › Apps › 돌멩이 차기 › Storage › Clear data. See <a href="../delete/#en">Data deletion</a> for details.</li>
-      <li>To access, correct or delete information you sent us by email, contact us at the address below.</li>
-    </ul>
+    <h2>10. Security</h2>
+    <p>All transfers are encrypted (HTTPS), and access rules on our cloud storage let each user read and write only their own records.</p>
 
-    <h2>9. Contact</h2>
+    <h2>11. Contact</h2>
     <p>XXVION · <a href="mailto:xxvion.studio@gmail.com">xxvion.studio@gmail.com</a></p>
 
-    <h2>10. Changes</h2>
-    <p>If what the app reads or where it stores data changes (for example, if the friends feature starts using a server), we will update this policy first and post the new version on this page with its effective date.</p>
+    <h2>12. Changes</h2>
+    <p>If this policy changes, we will post the new version and its effective date on this page before it takes effect. The previous version (2026-11-11) covered the app before sign-in, ads and cloud save were added.</p>
   </section>
 </main>
 </body>
