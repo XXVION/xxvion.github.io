@@ -85,7 +85,7 @@
 <p><strong>포지 캘린더(forj. Calendar)</strong> (이하 "앱")는 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 다루고, 어디에 보관하며, 어떻게 지울 수 있는지 설명합니다.</p>
 <ul>
   <li>시행일: 2026-11-11</li>
-  <li>최종 개정일: 2026-11-24</li>
+  <li>최종 개정일: 2026-12-20</li>
   <li>개발자: XXVION Studio</li>
   <li>문의: xxvion.studio@gmail.com</li>
 </ul>
@@ -95,6 +95,7 @@
   <li>앱 개발자는 이용자의 정보를 받거나 보관하는 <strong>서버를 운영하지 않습니다.</strong> 이용자의 일정 데이터는 개발자에게 전송되지 않습니다.</li>
   <li>일정·TODO 등 이용자가 입력한 내용은 <strong>이용자의 기기</strong>에 저장되고, 실시간 동기화를 켜거나 백업을 하면 <strong>이용자 본인의 Google Drive "앱 전용 폴더"</strong> 에만 저장됩니다.</li>
   <li>앱은 이용자 Google Drive의 다른 파일에는 접근할 수 없습니다(앱 전용 폴더 권한만 요청).</li>
+  <li><strong>"이미지·글에서 가져오기"</strong> 기능을 쓸 때에만, 이용자가 고른 이미지나 글이 일정을 찾기 위해 Google의 AI 서비스로 전송됩니다(2-7). 이때에도 개발자는 그 내용을 받지 않습니다.</li>
 </ul>
 <h2>2. 처리하는 정보</h2>
 <h3>2-1. Google 계정 정보 (로그인)</h3>
@@ -138,9 +139,21 @@
   <li>기기에는 비교 결과(프리미엄 여부)와 마지막 확인 시각만 저장하며, 로그아웃하면 초기화됩니다.</li>
   <li>이 파일은 GitHub Pages에 게시되어 있어, 내려받을 때 IP 주소 등 통신에 필요한 정보가 GitHub에 전달될 수 있습니다.</li>
 </ul>
+<h3>2-7. 이미지·글에서 일정 가져오기</h3>
+<p>이용자가 고른 이미지 한 장 또는 붙여넣은 글에서 일정을 찾아 주는 기능입니다. 이용자가 "일정 찾기"를 누를 때에만, 고른 이미지(크기를 줄인 사본) 또는 입력한 글과 함께 날짜를 풀이하는 데 필요한 오늘 날짜, 기기의 시간대, 앱 언어가 Google의 Firebase AI Logic(Gemini API)으로 전송됩니다.</p>
+<ul>
+  <li>계정 정보(이메일·이름)와 앱에 이미 저장된 일정·TODO는 보내지 않습니다.</li>
+  <li>이미지는 Android 사진 선택 도구 또는 다른 앱의 공유 메뉴로 받으며, 앱은 이용자가 고른 한 건만 읽고 저장소(사진) 권한을 요청하지 않습니다.</li>
+  <li>앱은 보낸 이미지·글을 보관하지 않습니다. 찾은 일정 가운데 이용자가 확인하고 저장한 것만 일정(2-2)으로 기기에 저장됩니다.</li>
+  <li>개발자는 보낸 이미지·글과 그 결과를 받거나 저장하지 않습니다.</li>
+  <li>Google은 이 내용을 결과를 만드는 데 쓰며, 유료 서비스 약관에 따라 자사 제품 개선(AI 모델 학습 포함)에는 쓰지 않습니다. 다만 오용을 찾아내고 법적 의무를 지키기 위해 제한된 기간 동안 보관할 수 있습니다. 자세한 내용은 Gemini API 추가 서비스 약관(<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>)을 참고하세요.</li>
+  <li>요청이 정식 앱에서 온 것인지 확인하기 위해 Firebase App Check(Google Play Integrity)를 사용합니다. 이 과정에서 기기와 앱이 정상인지에 관한 정보가 Google에 전달됩니다.</li>
+  <li>사용 횟수(그날·그달에 쓴 횟수, 광고를 보고 얻은 횟수)는 이용자 기기에만 저장됩니다.</li>
+  <li>주민등록번호, 비밀번호, 금융 정보처럼 민감한 내용이 든 이미지나 글은 이 기능에 넣지 마세요.</li>
+</ul>
 <h2>3. 앱이 요청하는 권한</h2>
 <div class="table"><table><thead><tr><th>권한</th><th>용도</th></tr></thead><tbody>
-<tr><td>인터넷 (<code>INTERNET</code>)</td><td>Google 로그인, Google Drive 동기화·백업, 광고 표시, 프리미엄 허용 목록 확인</td></tr>
+<tr><td>인터넷 (<code>INTERNET</code>)</td><td>Google 로그인, Google Drive 동기화·백업, 광고 표시, 프리미엄 허용 목록 확인, 이미지·글에서 일정 가져오기</td></tr>
 <tr><td>네트워크 상태 (<code>ACCESS_NETWORK_STATE</code>)</td><td>인터넷이 연결됐을 때 자동 동기화를 보내기 위해 연결 여부 확인</td></tr>
 <tr><td>알림 (<code>POST_NOTIFICATIONS</code>, Android 13 이상)</td><td>이용자가 설정한 일정·TODO 알림과 하루 요약 알림 표시. 로그인한 뒤 또는 알림을 처음 걸 때 허용을 묻습니다</td></tr>
 <tr><td>정확한 알람 (<code>USE_EXACT_ALARM</code>, Android 12에서는 <code>SCHEDULE_EXACT_ALARM</code>)</td><td>알림을 정해진 시각에 울리기 위해</td></tr>
@@ -162,6 +175,8 @@
 <tr><td>Google AdMob</td><td>Google LLC</td><td>광고 표시·측정 (광고 ID 등 수집)</td></tr>
 <tr><td>Google User Messaging Platform</td><td>Google LLC</td><td>광고 동의가 필요한 지역인지 확인하고, 필요한 지역에서 광고 동의 화면을 표시</td></tr>
 <tr><td>Google Play 결제</td><td>Google LLC</td><td>유료 상품(프리미엄 구독) 결제, 구매 내역 확인</td></tr>
+<tr><td>Firebase AI Logic (Gemini API)</td><td>Google LLC</td><td>이용자가 고른 이미지·글에서 일정 찾기 ("이미지·글에서 가져오기"를 쓸 때만, 2-7)</td></tr>
+<tr><td>Firebase App Check (Google Play Integrity)</td><td>Google LLC</td><td>요청이 정식 앱에서 온 것인지 확인</td></tr>
 <tr><td>GitHub Pages</td><td>GitHub, Inc.</td><td>프리미엄 허용 목록 파일 제공(2-6). 앱은 이 요청에 계정 정보를 넣지 않습니다</td></tr>
 </tbody></table></div>
 <p>앱은 위 서비스 외에 별도의 분석·충돌 보고 도구를 쓰지 않습니다.</p>
@@ -189,7 +204,7 @@
 <p><strong>forj. Calendar</strong> ("the App") respects your privacy. This policy explains what information the App handles, where it is stored, and how you can delete it.</p>
 <ul>
   <li>Effective date: 2026-11-11</li>
-  <li>Last updated: 2026-11-24</li>
+  <li>Last updated: 2026-12-20</li>
   <li>Developer: XXVION Studio</li>
   <li>Contact: xxvion.studio@gmail.com</li>
 </ul>
@@ -198,6 +213,7 @@
   <li>The developer does <strong>not operate any server</strong> that receives or stores your information. Your calendar data is never sent to the developer.</li>
   <li>What you enter (events, TODOs, etc.) is stored <strong>on your device</strong>, and, if you turn on real-time sync or make a backup, only in the <strong>app-specific folder of your own Google Drive</strong>.</li>
   <li>The App cannot access any other files in your Google Drive (it requests the app-data folder scope only).</li>
+  <li>Only when you use <strong>"Import from image or text"</strong>, the image or text you choose is sent to Google's AI service to find events in it (2-7). The developer does not receive that content either.</li>
 </ul>
 <h2>2. Information we handle</h2>
 <h3>2-1. Google account information (sign-in)</h3>
@@ -235,9 +251,21 @@
   <li>Only the result (whether Premium is granted) and the time of the last check are stored on your device, and they are reset when you sign out.</li>
   <li>The file is published on GitHub Pages, so information needed for the connection, such as your IP address, may be passed to GitHub when it is downloaded.</li>
 </ul>
+<h3>2-7. Import from image or text</h3>
+<p>This feature finds events in one image you choose or in text you paste. Only when you tap "Find events", the image you chose (a reduced-size copy) or the text you entered is sent to Google's Firebase AI Logic (Gemini API), together with today's date, your device's time zone and the App's language, which are needed to interpret dates.</p>
+<ul>
+  <li>Your account information (email, name) and the events and TODOs already stored in the App are not sent.</li>
+  <li>The image comes from the Android photo picker or from another app's Share menu; the App reads only the one item you chose and does not request storage (photos) permission.</li>
+  <li>The App does not keep the image or text you sent. Only the found events that you review and save are stored on your device as events (2-2).</li>
+  <li>The developer does not receive or store the image, the text or the results.</li>
+  <li>Google uses this content to produce the result and, under the terms of its paid service, does not use it to improve its products (including training AI models). Google may keep it for a limited period to detect misuse and to meet legal obligations. See the Gemini API Additional Terms of Service (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
+  <li>To confirm that a request comes from the genuine App, the App uses Firebase App Check (Google Play Integrity). In this process, information about whether your device and the App are genuine is passed to Google.</li>
+  <li>Usage counts (uses that day and that month, and uses earned by watching ads) are stored only on your device.</li>
+  <li>Please do not put images or text containing sensitive information, such as ID numbers, passwords or financial details, into this feature.</li>
+</ul>
 <h2>3. Permissions</h2>
 <div class="table"><table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody>
-<tr><td>Internet (<code>INTERNET</code>)</td><td>Google sign-in, Google Drive sync and backup, showing ads, checking the Premium allow-list</td></tr>
+<tr><td>Internet (<code>INTERNET</code>)</td><td>Google sign-in, Google Drive sync and backup, showing ads, checking the Premium allow-list, importing events from an image or text</td></tr>
 <tr><td>Network state (<code>ACCESS_NETWORK_STATE</code>)</td><td>Check connectivity so automatic sync is sent when online</td></tr>
 <tr><td>Notifications (<code>POST_NOTIFICATIONS</code>, Android 13+)</td><td>Show the event and TODO reminders you set and the daily summary notification; asked after you sign in or when you first set a reminder</td></tr>
 <tr><td>Exact alarms (<code>USE_EXACT_ALARM</code>; <code>SCHEDULE_EXACT_ALARM</code> on Android 12)</td><td>Deliver notifications at the exact time</td></tr>
@@ -249,7 +277,7 @@
 </tbody></table></div>
 <p>The App may open the system "Add account" screen when no Google account is on the device; this is not a permission and the App does not read account data. To see whether the internet is reachable, the App may send a content-less request to Google's connectivity-check addresses (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). The App puts no user data or account information in this request. The App does not request location, contacts, camera, microphone or storage permissions.</p>
 <h2>4. Third-party services</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; account verification), Google Drive API (stores the sync and backup files in the app-data folder of your own Drive, only when you have turned on real-time sync or when you back up, restore or back up before a reset), Google AdMob (ads; collects the advertising ID and related data), Google User Messaging Platform (checks whether ad consent is required in your region and shows the ad consent screen where it is), Google Play Billing (payment for the Premium subscription and purchase checks). All provided by Google LLC. GitHub Pages, provided by GitHub, Inc., serves the Premium allow-list file (2-6); the App puts no account information in that request. The App uses no other analytics or crash-reporting tools. All network traffic is encrypted with HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; account verification), Google Drive API (stores the sync and backup files in the app-data folder of your own Drive, only when you have turned on real-time sync or when you back up, restore or back up before a reset), Google AdMob (ads; collects the advertising ID and related data), Google User Messaging Platform (checks whether ad consent is required in your region and shows the ad consent screen where it is), Google Play Billing (payment for the Premium subscription and purchase checks), Firebase AI Logic (Gemini API; finds events in the image or text you choose, only when you use "Import from image or text" (2-7)), Firebase App Check with Google Play Integrity (confirms that requests come from the genuine App). All provided by Google LLC. GitHub Pages, provided by GitHub, Inc., serves the Premium allow-list file (2-6); the App puts no account information in that request. The App uses no other analytics or crash-reporting tools. All network traffic is encrypted with HTTPS.</p>
 <h2>5. Retention and deletion</h2>
 <ul>
   <li>Account info on the device (email, name): removed when you <strong>sign out</strong>.</li>
@@ -271,7 +299,7 @@
 <p><strong>forj. Calendar</strong>（以下「本アプリ」）は、ユーザーのプライバシーを尊重します。本ポリシーでは、本アプリがどのような情報を取り扱い、どこに保存し、どのように削除できるかを説明します。</p>
 <ul>
   <li>施行日：2026-11-11</li>
-  <li>最終更新日：2026-11-24</li>
+  <li>最終更新日：2026-12-20</li>
   <li>開発者：XXVION Studio</li>
   <li>お問い合わせ：xxvion.studio@gmail.com</li>
 </ul>
@@ -280,6 +308,7 @@
   <li>開発者は、ユーザーの情報を受け取ったり保存したりする<strong>サーバーを一切運営していません。</strong> ユーザーのカレンダーデータが開発者に送信されることはありません。</li>
   <li>入力した内容（予定、ToDo など）は<strong>お使いのデバイス</strong>に保存され、リアルタイム同期をオンにするかバックアップを作成した場合は、<strong>ご自身の Google Drive のアプリ専用フォルダ</strong>にのみ保存されます。</li>
   <li>本アプリは、ご自身の Google Drive 内のほかのファイルにはアクセスできません（アプリデータフォルダのスコープのみを要求します）。</li>
+  <li><strong>「画像・テキストから取り込む」</strong>機能を使うときに限り、選んだ画像またはテキストが、予定を探すために Google の AI サービスへ送信されます（2-7）。この場合も、開発者がその内容を受け取ることはありません。</li>
 </ul>
 <h2>2. 取り扱う情報</h2>
 <h3>2-1. Google アカウント情報（ログイン）</h3>
@@ -317,9 +346,21 @@
   <li>デバイスに保存されるのは、結果（プレミアムが付与されているかどうか）と最後に確認した時刻のみで、ログアウトするとリセットされます。</li>
   <li>このファイルは GitHub Pages で公開されているため、ダウンロードの際に、IP アドレスなど接続に必要な情報が GitHub に渡されることがあります。</li>
 </ul>
+<h3>2-7. 画像・テキストから予定を取り込む</h3>
+<p>選んだ 1 枚の画像、または貼り付けたテキストから予定を探す機能です。「予定を探す」をタップしたときに限り、選んだ画像（サイズを縮小したコピー）または入力したテキストが、日付の解釈に必要な今日の日付、デバイスのタイムゾーン、アプリの言語とともに、Google の Firebase AI Logic（Gemini API）へ送信されます。</p>
+<ul>
+  <li>アカウント情報（メールアドレス、名前）と、本アプリにすでに保存されている予定・ToDo は送信されません。</li>
+  <li>画像は Android の写真選択ツール、またはほかのアプリの共有メニューから受け取ります。本アプリは選んだ 1 件だけを読み取り、ストレージ（写真）の権限は要求しません。</li>
+  <li>本アプリは送信した画像やテキストを保管しません。見つかった予定のうち、ユーザーが確認して保存したものだけが、予定（2-2）としてデバイスに保存されます。</li>
+  <li>開発者は、送信された画像、テキスト、その結果を受け取ることも保存することもありません。</li>
+  <li>Google はこの内容を結果の生成に使用し、有料サービスの規約に基づき、自社製品の改善（AI モデルの学習を含む）には使用しません。ただし、不正利用の検出と法的義務の遵守のために、限られた期間保持することがあります。詳しくは Gemini API 追加利用規約（<a href="https://ai.google.dev/gemini-api/terms）をご覧ください。">https://ai.google.dev/gemini-api/terms）をご覧ください。</a></li>
+  <li>リクエストが正規のアプリからのものかどうかを確認するために、Firebase App Check（Google Play Integrity）を使用します。この過程で、デバイスとアプリが正規のものかどうかに関する情報が Google に渡されます。</li>
+  <li>利用回数（その日・その月に使った回数、広告の視聴で得た回数）は、お使いのデバイスにのみ保存されます。</li>
+  <li>身分証明書の番号、パスワード、金融情報など、機微な内容を含む画像やテキストは、この機能に入れないでください。</li>
+</ul>
 <h2>3. 権限</h2>
 <div class="table"><table><thead><tr><th>権限</th><th>目的</th></tr></thead><tbody>
-<tr><td>インターネット（<code>INTERNET</code>）</td><td>Google ログイン、Google Drive の同期とバックアップ、広告の表示、プレミアム許可リストの確認</td></tr>
+<tr><td>インターネット（<code>INTERNET</code>）</td><td>Google ログイン、Google Drive の同期とバックアップ、広告の表示、プレミアム許可リストの確認、画像・テキストからの予定の取り込み</td></tr>
 <tr><td>ネットワーク状態（<code>ACCESS_NETWORK_STATE</code>）</td><td>オンラインのときに自動同期を送信できるよう、接続状況を確認</td></tr>
 <tr><td>通知（<code>POST_NOTIFICATIONS</code>、Android 13 以降）</td><td>設定した予定と ToDo の通知、および 1日のまとめ通知を表示。ログイン後、または最初に通知を設定するときに許可を求めます</td></tr>
 <tr><td>正確なアラーム（<code>USE_EXACT_ALARM</code>、Android 12 では <code>SCHEDULE_EXACT_ALARM</code>）</td><td>通知を正確な時刻に届ける</td></tr>
@@ -331,7 +372,7 @@
 </tbody></table></div>
 <p>デバイスに Google アカウントがない場合、本アプリはシステムの「アカウントを追加」画面を開くことがあります。これは権限ではなく、本アプリがアカウントデータを読み取ることはありません。インターネットに接続できるかどうかを確認するため、本アプリは Google の接続確認用アドレス（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）に内容のないリクエストを送信することがあります。本アプリは、このリクエストにユーザーデータやアカウント情報を含めません。本アプリは、位置情報、連絡先、カメラ、マイク、ストレージの権限を要求しません。</p>
 <h2>4. 第三者サービス</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager。アカウントの確認）、Google Drive API（同期ファイルとバックアップファイルをご自身の Drive のアプリデータフォルダに保存。リアルタイム同期をオンにしている場合、またはバックアップ、復元、初期化前のバックアップを行う場合のみ）、Google AdMob（広告。広告 ID および関連データを収集）、Google User Messaging Platform（お住まいの地域で広告の同意が必要かどうかを確認し、必要な地域では広告の同意画面を表示）、Google Play Billing（プレミアムの定期購入の支払いと購入の確認）。いずれも Google LLC が提供しています。GitHub, Inc. が提供する GitHub Pages は、プレミアム許可リストファイル（2-6）を配信します。本アプリは、このリクエストにアカウント情報を含めません。本アプリは、これら以外の分析ツールやクラッシュレポートツールを使用していません。すべてのネットワーク通信は HTTPS で暗号化されます。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager。アカウントの確認）、Google Drive API（同期ファイルとバックアップファイルをご自身の Drive のアプリデータフォルダに保存。リアルタイム同期をオンにしている場合、またはバックアップ、復元、初期化前のバックアップを行う場合のみ）、Google AdMob（広告。広告 ID および関連データを収集）、Google User Messaging Platform（お住まいの地域で広告の同意が必要かどうかを確認し、必要な地域では広告の同意画面を表示）、Google Play Billing（プレミアムの定期購入の支払いと購入の確認）、Firebase AI Logic（Gemini API。選んだ画像・テキストから予定を探します。「画像・テキストから取り込む」を使うときのみ（2-7））、Firebase App Check と Google Play Integrity（リクエストが正規のアプリからのものかどうかを確認）。いずれも Google LLC が提供しています。GitHub, Inc. が提供する GitHub Pages は、プレミアム許可リストファイル（2-6）を配信します。本アプリは、このリクエストにアカウント情報を含めません。本アプリは、これら以外の分析ツールやクラッシュレポートツールを使用していません。すべてのネットワーク通信は HTTPS で暗号化されます。</p>
 <h2>5. 保存期間と削除</h2>
 <ul>
   <li>デバイス上のアカウント情報（メールアドレス、名前）：<strong>ログアウト</strong>すると削除されます。</li>
@@ -353,7 +394,7 @@
 <p><strong>forj. Calendar</strong>（以下简称“本应用”）尊重你的隐私。本政策说明本应用处理哪些信息、这些信息存储在何处，以及如何删除这些信息。</p>
 <ul>
   <li>生效日期：2026-11-11</li>
-  <li>最后更新日期：2026-11-24</li>
+  <li>最后更新日期：2026-12-20</li>
   <li>开发者：XXVION Studio</li>
   <li>联系方式：xxvion.studio@gmail.com</li>
 </ul>
@@ -362,6 +403,7 @@
   <li>开发者<strong>不运营任何服务器</strong>来接收或存储你的信息。你的日历数据绝不会发送给开发者。</li>
   <li>你输入的内容（日程、待办等）存储在<strong>你的设备上</strong>；如果开启实时同步或进行备份，则仅存储在<strong>你自己的 Google Drive 的应用专用文件夹</strong>中。</li>
   <li>本应用无法访问你的 Google Drive 中的任何其他文件（仅请求应用数据文件夹的权限范围）。</li>
+  <li>仅当你使用<strong>“从图片或文字导入”</strong>功能时，你选择的图片或文字才会发送到 Google 的 AI 服务，用于从中查找日程（2-7）。此时开发者同样不会收到这些内容。</li>
 </ul>
 <h2>2. 我们处理的信息</h2>
 <h3>2-1. Google 账号信息（登录）</h3>
@@ -399,9 +441,21 @@
   <li>你的设备上仅存储结果（是否已授予高级版）和上次核对的时间，退出登录时会被重置。</li>
   <li>该文件发布在 GitHub Pages 上，因此下载时，连接所需的信息（例如你的 IP 地址）可能会传递给 GitHub。</li>
 </ul>
+<h3>2-7. 从图片或文字导入日程</h3>
+<p>此功能会从你选择的一张图片或你粘贴的文字中查找日程。仅当你点按“查找日程”时，你选择的图片（缩小尺寸后的副本）或你输入的文字，才会连同解读日期所需的今天的日期、设备的时区和应用语言，一起发送到 Google 的 Firebase AI Logic（Gemini API）。</p>
+<ul>
+  <li>不会发送你的账号信息（电子邮件地址、姓名）以及本应用中已保存的日程和待办。</li>
+  <li>图片来自 Android 照片选择器或其他应用的分享菜单；本应用只读取你选择的那一项，不会请求存储（照片）权限。</li>
+  <li>本应用不会保留你发送的图片或文字。只有你在核对后保存的日程，才会作为日程（2-2）保存在你的设备上。</li>
+  <li>开发者不会收到或存储这些图片、文字及其结果。</li>
+  <li>Google 会使用这些内容生成结果；根据其付费服务条款，Google 不会将其用于改进自身产品（包括训练 AI 模型）。但为了检测滥用行为和履行法律义务，Google 可能会在有限的期限内保留这些内容。详情请参阅 Gemini API 附加服务条款（<a href="https://ai.google.dev/gemini-api/terms）。">https://ai.google.dev/gemini-api/terms）。</a></li>
+  <li>为确认请求来自正版应用，本应用使用 Firebase App Check（Google Play Integrity）。在此过程中，有关你的设备和应用是否为正版的信息会传送给 Google。</li>
+  <li>使用次数（当天和当月的使用次数，以及通过观看广告获得的次数）仅保存在你的设备上。</li>
+  <li>请勿将包含身份证件号码、密码或金融信息等敏感内容的图片或文字放入此功能。</li>
+</ul>
 <h2>3. 权限</h2>
 <div class="table"><table><thead><tr><th>权限</th><th>用途</th></tr></thead><tbody>
-<tr><td>互联网（<code>INTERNET</code>）</td><td>Google 登录、Google Drive 同步和备份、展示广告、核对高级版许可名单</td></tr>
+<tr><td>互联网（<code>INTERNET</code>）</td><td>Google 登录、Google Drive 同步和备份、展示广告、核对高级版许可名单、从图片或文字导入日程</td></tr>
 <tr><td>网络状态（<code>ACCESS_NETWORK_STATE</code>）</td><td>检查网络连接，以便在联网时发送自动同步</td></tr>
 <tr><td>通知（<code>POST_NOTIFICATIONS</code>，Android 13 及以上）</td><td>显示你设置的日程和待办提醒以及每日摘要通知；在你登录后或首次设置提醒时请求许可</td></tr>
 <tr><td>精确闹钟（<code>USE_EXACT_ALARM</code>；Android 12 上为 <code>SCHEDULE_EXACT_ALARM</code>）</td><td>在准确的时间发出通知</td></tr>
@@ -413,7 +467,7 @@
 </tbody></table></div>
 <p>当设备上没有 Google 账号时，本应用可能会打开系统的“添加帐号”界面；这不是一项权限，本应用也不会读取账号数据。为了确认能否连接互联网，本应用可能会向 Google 的连接检查地址（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）发送不含内容的请求。本应用不会在该请求中加入任何用户数据或账号信息。本应用不请求位置、通讯录、相机、麦克风或存储权限。</p>
 <h2>4. 第三方服务</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager；账号验证）、Google Drive API（将同步和备份文件存储在你自己的 Drive 的应用数据文件夹中，仅在你已开启实时同步或进行备份、恢复、重置前备份时）、Google AdMob（广告；收集广告 ID 及相关数据）、Google User Messaging Platform（检查你所在的地区是否需要广告同意，并在需要的地区显示广告同意界面）、Google Play Billing（高级版订阅的付款和购买核对）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用于提供高级版许可名单文件（2-6）；本应用不会在该请求中加入账号信息。本应用不使用任何其他分析或崩溃报告工具。所有网络流量均通过 HTTPS 加密。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager；账号验证）、Google Drive API（将同步和备份文件存储在你自己的 Drive 的应用数据文件夹中，仅在你已开启实时同步或进行备份、恢复、重置前备份时）、Google AdMob（广告；收集广告 ID 及相关数据）、Google User Messaging Platform（检查你所在的地区是否需要广告同意，并在需要的地区显示广告同意界面）、Google Play Billing（高级版订阅的付款和购买核对）、Firebase AI Logic（Gemini API；从你选择的图片或文字中查找日程，仅在你使用“从图片或文字导入”时（2-7））、Firebase App Check 与 Google Play Integrity（确认请求来自正版应用）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用于提供高级版许可名单文件（2-6）；本应用不会在该请求中加入账号信息。本应用不使用任何其他分析或崩溃报告工具。所有网络流量均通过 HTTPS 加密。</p>
 <h2>5. 保留和删除</h2>
 <ul>
   <li>设备上的账号信息（电子邮件、姓名）：<strong>退出登录</strong>后即被移除。</li>
@@ -435,7 +489,7 @@
 <p><strong>forj. Calendar</strong>（以下稱「本應用程式」）尊重你的隱私。本政策說明本應用程式處理哪些資訊、這些資訊儲存在何處，以及如何刪除這些資訊。</p>
 <ul>
   <li>生效日期：2026-11-11</li>
-  <li>最後更新日期：2026-11-24</li>
+  <li>最後更新日期：2026-12-20</li>
   <li>開發者：XXVION Studio</li>
   <li>聯絡方式：xxvion.studio@gmail.com</li>
 </ul>
@@ -444,6 +498,7 @@
   <li>開發者<strong>未營運任何伺服器</strong>來接收或儲存你的資訊。你的行事曆資料絕不會傳送給開發者。</li>
   <li>你輸入的內容（行程、待辦等）儲存在<strong>你的裝置上</strong>；如果開啟即時同步或進行備份，則僅儲存在<strong>你自己的 Google Drive 的應用程式專用資料夾</strong>中。</li>
   <li>本應用程式無法存取你的 Google Drive 中的任何其他檔案（僅要求應用程式資料資料夾的權限範圍）。</li>
+  <li>只有在你使用<strong>「從圖片或文字匯入」</strong>功能時，你選擇的圖片或文字才會傳送到 Google 的 AI 服務，用於從中尋找行程（2-7）。此時開發者同樣不會收到這些內容。</li>
 </ul>
 <h2>2. 我們處理的資訊</h2>
 <h3>2-1. Google 帳戶資訊（登入）</h3>
@@ -481,9 +536,21 @@
   <li>你的裝置上僅儲存結果（是否已授予進階版）和上次確認的時間，登出時會被重設。</li>
   <li>該檔案發布在 GitHub Pages 上，因此下載時，連線所需的資訊（例如你的 IP 位址）可能會傳遞給 GitHub。</li>
 </ul>
+<h3>2-7. 從圖片或文字匯入行程</h3>
+<p>此功能會從你選擇的一張圖片或你貼上的文字中尋找行程。只有在你輕觸「尋找行程」時，你選擇的圖片（縮小尺寸後的副本）或你輸入的文字，才會連同解讀日期所需的今天的日期、裝置的時區和應用程式語言，一起傳送到 Google 的 Firebase AI Logic（Gemini API）。</p>
+<ul>
+  <li>不會傳送你的帳戶資訊（電子郵件地址、姓名）以及本應用程式中已儲存的行程和待辦。</li>
+  <li>圖片來自 Android 相片挑選工具或其他應用程式的分享選單；本應用程式只會讀取你選擇的那一項，不會要求儲存空間（相片）權限。</li>
+  <li>本應用程式不會保留你傳送的圖片或文字。只有你在確認後儲存的行程，才會作為行程（2-2）儲存在你的裝置上。</li>
+  <li>開發者不會收到或儲存這些圖片、文字及其結果。</li>
+  <li>Google 會使用這些內容產生結果；根據其付費服務條款，Google 不會將其用於改善自家產品（包括訓練 AI 模型）。但為了偵測濫用行為和履行法律義務，Google 可能會在有限的期間內保留這些內容。詳情請參閱 Gemini API 附加服務條款（<a href="https://ai.google.dev/gemini-api/terms）。">https://ai.google.dev/gemini-api/terms）。</a></li>
+  <li>為確認要求來自正版應用程式，本應用程式使用 Firebase App Check（Google Play Integrity）。在此過程中，有關你的裝置和應用程式是否為正版的資訊會傳送給 Google。</li>
+  <li>使用次數（當天和當月的使用次數，以及透過觀看廣告獲得的次數）只會儲存在你的裝置上。</li>
+  <li>請勿將包含身分證件號碼、密碼或金融資訊等敏感內容的圖片或文字放入此功能。</li>
+</ul>
 <h2>3. 權限</h2>
 <div class="table"><table><thead><tr><th>權限</th><th>用途</th></tr></thead><tbody>
-<tr><td>網際網路（<code>INTERNET</code>）</td><td>Google 登入、Google Drive 同步和備份、顯示廣告、確認進階版許可名單</td></tr>
+<tr><td>網際網路（<code>INTERNET</code>）</td><td>Google 登入、Google Drive 同步和備份、顯示廣告、確認進階版許可名單、從圖片或文字匯入行程</td></tr>
 <tr><td>網路狀態（<code>ACCESS_NETWORK_STATE</code>）</td><td>檢查連線狀態，以便在連線時傳送自動同步</td></tr>
 <tr><td>通知（<code>POST_NOTIFICATIONS</code>，Android 13 以上）</td><td>顯示你設定的行程和待辦提醒以及每日摘要通知；在你登入後或首次設定提醒時要求許可</td></tr>
 <tr><td>精確鬧鐘（<code>USE_EXACT_ALARM</code>；Android 12 上為 <code>SCHEDULE_EXACT_ALARM</code>）</td><td>在準確的時間發出通知</td></tr>
@@ -495,7 +562,7 @@
 </tbody></table></div>
 <p>當裝置上沒有 Google 帳戶時，本應用程式可能會開啟系統的「新增帳戶」畫面；這不是一項權限，本應用程式也不會讀取帳戶資料。為了確認能否連上網際網路，本應用程式可能會向 Google 的連線檢查位址（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）傳送不含內容的要求。本應用程式不會在該要求中加入任何使用者資料或帳戶資訊。本應用程式不要求位置、聯絡人、相機、麥克風或儲存空間權限。</p>
 <h2>4. 第三方服務</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager；帳戶驗證）、Google Drive API（將同步和備份檔案儲存在你自己的 Drive 的應用程式資料資料夾中，僅在你已開啟即時同步或進行備份、還原、重設前備份時）、Google AdMob（廣告；收集廣告 ID 及相關資料）、Google User Messaging Platform（檢查你所在的地區是否需要廣告同意，並在需要的地區顯示廣告同意畫面）、Google Play Billing（進階版訂閱的付款和購買確認）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用於提供進階版許可名單檔案（2-6）；本應用程式不會在該要求中加入帳戶資訊。本應用程式不使用任何其他分析或當機回報工具。所有網路流量均透過 HTTPS 加密。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager；帳戶驗證）、Google Drive API（將同步和備份檔案儲存在你自己的 Drive 的應用程式資料資料夾中，僅在你已開啟即時同步或進行備份、還原、重設前備份時）、Google AdMob（廣告；收集廣告 ID 及相關資料）、Google User Messaging Platform（檢查你所在的地區是否需要廣告同意，並在需要的地區顯示廣告同意畫面）、Google Play Billing（進階版訂閱的付款和購買確認）、Firebase AI Logic（Gemini API；從你選擇的圖片或文字中尋找行程，只有在你使用「從圖片或文字匯入」時（2-7））、Firebase App Check 與 Google Play Integrity（確認要求來自正版應用程式）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用於提供進階版許可名單檔案（2-6）；本應用程式不會在該要求中加入帳戶資訊。本應用程式不使用任何其他分析或當機回報工具。所有網路流量均透過 HTTPS 加密。</p>
 <h2>5. 保留和刪除</h2>
 <ul>
   <li>裝置上的帳戶資訊（電子郵件、姓名）：<strong>登出</strong>後即會移除。</li>
@@ -517,7 +584,7 @@
 <p><strong>forj. Calendar</strong> (“la App”) respeta tu privacidad. Esta política explica qué información trata la App, dónde se almacena y cómo puedes eliminarla.</p>
 <ul>
   <li>Fecha de entrada en vigor: 2026-11-11</li>
-  <li>Última actualización: 2026-11-24</li>
+  <li>Última actualización: 2026-12-20</li>
   <li>Desarrollador: XXVION Studio</li>
   <li>Contacto: xxvion.studio@gmail.com</li>
 </ul>
@@ -526,6 +593,7 @@
   <li>El desarrollador <strong>no opera ningún servidor</strong> que reciba o almacene tu información. Tus datos de calendario nunca se envían al desarrollador.</li>
   <li>Lo que introduces (eventos, tareas, etc.) se almacena <strong>en tu dispositivo</strong> y, si activas la sincronización en tiempo real o haces una copia de seguridad, únicamente en la <strong>carpeta específica de la app de tu propio Google Drive</strong>.</li>
   <li>La App no puede acceder a ningún otro archivo de tu Google Drive (solo solicita el ámbito de la carpeta de datos de la app).</li>
+  <li>Solo cuando usas <strong>«Importar desde imagen o texto»</strong>, la imagen o el texto que eliges se envía al servicio de IA de Google para buscar eventos en él (2-7). Tampoco en ese caso el desarrollador recibe ese contenido.</li>
 </ul>
 <h2>2. Información que tratamos</h2>
 <h3>2-1. Información de la cuenta de Google (inicio de sesión)</h3>
@@ -563,9 +631,21 @@
   <li>En tu dispositivo solo se almacenan el resultado (si se ha concedido Premium) y la hora de la última comprobación, y se restablecen cuando cierras sesión.</li>
   <li>El archivo está publicado en GitHub Pages, por lo que la información necesaria para la conexión, como tu dirección IP, puede transmitirse a GitHub cuando se descarga.</li>
 </ul>
+<h3>2-7. Importar eventos desde una imagen o un texto</h3>
+<p>Esta función busca eventos en una imagen que eliges o en un texto que pegas. Solo cuando tocas «Buscar eventos», la imagen que elegiste (una copia de tamaño reducido) o el texto que introdujiste se envía a Firebase AI Logic (Gemini API) de Google, junto con la fecha de hoy, la zona horaria de tu dispositivo y el idioma de la App, que son necesarios para interpretar las fechas.</p>
+<ul>
+  <li>No se envían los datos de tu cuenta (correo electrónico, nombre) ni los eventos y tareas ya guardados en la App.</li>
+  <li>La imagen procede del selector de fotos de Android o del menú Compartir de otra app; la App lee únicamente el elemento que elegiste y no solicita el permiso de almacenamiento (fotos).</li>
+  <li>La App no conserva la imagen ni el texto que enviaste. Solo los eventos encontrados que revisas y guardas se almacenan en tu dispositivo como eventos (2-2).</li>
+  <li>El desarrollador no recibe ni almacena la imagen, el texto ni los resultados.</li>
+  <li>Google usa este contenido para generar el resultado y, según las condiciones de su servicio de pago, no lo usa para mejorar sus productos (incluido el entrenamiento de modelos de IA). Google puede conservarlo durante un periodo limitado para detectar usos indebidos y cumplir obligaciones legales. Consulta las Condiciones de Servicio Adicionales de la API de Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
+  <li>Para confirmar que una solicitud procede de la App auténtica, la App usa Firebase App Check (Google Play Integrity). En este proceso se transmite a Google información sobre si tu dispositivo y la App son auténticos.</li>
+  <li>Los recuentos de uso (usos de ese día y de ese mes, y usos obtenidos al ver anuncios) se almacenan únicamente en tu dispositivo.</li>
+  <li>No introduzcas en esta función imágenes ni textos que contengan información sensible, como números de documentos de identidad, contraseñas o datos financieros.</li>
+</ul>
 <h2>3. Permisos</h2>
 <div class="table"><table><thead><tr><th>Permiso</th><th>Finalidad</th></tr></thead><tbody>
-<tr><td>Internet (<code>INTERNET</code>)</td><td>Inicio de sesión con Google, sincronización y copia de seguridad en Google Drive, mostrar anuncios, comprobar la lista de permitidos de Premium</td></tr>
+<tr><td>Internet (<code>INTERNET</code>)</td><td>Inicio de sesión con Google, sincronización y copia de seguridad en Google Drive, mostrar anuncios, comprobar la lista de permitidos de Premium, importar eventos desde una imagen o un texto</td></tr>
 <tr><td>Estado de la red (<code>ACCESS_NETWORK_STATE</code>)</td><td>Comprobar la conectividad para enviar la sincronización automática cuando haya conexión</td></tr>
 <tr><td>Notificaciones (<code>POST_NOTIFICATIONS</code>, Android 13 o superior)</td><td>Mostrar los recordatorios de eventos y tareas que configuras y la notificación del resumen diario; se solicita después de que inicies sesión o la primera vez que configuras un recordatorio</td></tr>
 <tr><td>Alarmas exactas (<code>USE_EXACT_ALARM</code>; <code>SCHEDULE_EXACT_ALARM</code> en Android 12)</td><td>Entregar las notificaciones a la hora exacta</td></tr>
@@ -577,7 +657,7 @@
 </tbody></table></div>
 <p>La App puede abrir la pantalla del sistema “Añadir cuenta” cuando no hay ninguna cuenta de Google en el dispositivo; esto no es un permiso y la App no lee datos de la cuenta. Para comprobar si hay acceso a Internet, la App puede enviar una solicitud sin contenido a las direcciones de comprobación de conectividad de Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). La App no incluye datos del usuario ni información de la cuenta en esta solicitud. La App no solicita permisos de ubicación, contactos, cámara, micrófono ni almacenamiento.</p>
 <h2>4. Servicios de terceros</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; verificación de la cuenta), Google Drive API (almacena los archivos de sincronización y de copia de seguridad en la carpeta de datos de la app de tu propio Drive, solo cuando has activado la sincronización en tiempo real o cuando haces una copia de seguridad, restauras o haces una copia de seguridad antes de un restablecimiento), Google AdMob (anuncios; recopila el ID de publicidad y datos relacionados), Google User Messaging Platform (comprueba si en tu región se requiere el consentimiento de anuncios y muestra la pantalla de consentimiento de anuncios donde se requiere), Google Play Billing (pago de la suscripción Premium y comprobación de compras). Todos proporcionados por Google LLC. GitHub Pages, proporcionado por GitHub, Inc., sirve el archivo de la lista de permitidos de Premium (2-6); la App no incluye información de la cuenta en esa solicitud. La App no utiliza ninguna otra herramienta de analítica ni de informes de fallos. Todo el tráfico de red está cifrado con HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; verificación de la cuenta), Google Drive API (almacena los archivos de sincronización y de copia de seguridad en la carpeta de datos de la app de tu propio Drive, solo cuando has activado la sincronización en tiempo real o cuando haces una copia de seguridad, restauras o haces una copia de seguridad antes de un restablecimiento), Google AdMob (anuncios; recopila el ID de publicidad y datos relacionados), Google User Messaging Platform (comprueba si en tu región se requiere el consentimiento de anuncios y muestra la pantalla de consentimiento de anuncios donde se requiere), Google Play Billing (pago de la suscripción Premium y comprobación de compras), Firebase AI Logic (Gemini API; busca eventos en la imagen o el texto que eliges, solo cuando usas «Importar desde imagen o texto» (2-7)), Firebase App Check con Google Play Integrity (confirma que las solicitudes proceden de la App auténtica). Todos proporcionados por Google LLC. GitHub Pages, proporcionado por GitHub, Inc., sirve el archivo de la lista de permitidos de Premium (2-6); la App no incluye información de la cuenta en esa solicitud. La App no utiliza ninguna otra herramienta de analítica ni de informes de fallos. Todo el tráfico de red está cifrado con HTTPS.</p>
 <h2>5. Conservación y eliminación</h2>
 <ul>
   <li>Información de la cuenta en el dispositivo (correo electrónico, nombre): se elimina cuando <strong>cierras sesión</strong>.</li>
@@ -599,7 +679,7 @@
 <p><strong>forj. Calendar</strong> („die App“) respektiert deine Privatsphäre. Diese Datenschutzerklärung erläutert, welche Informationen die App verarbeitet, wo sie gespeichert werden und wie du sie löschen kannst.</p>
 <ul>
   <li>Datum des Inkrafttretens: 2026-11-11</li>
-  <li>Zuletzt aktualisiert: 2026-11-24</li>
+  <li>Zuletzt aktualisiert: 2026-12-20</li>
   <li>Entwickler: XXVION Studio</li>
   <li>Kontakt: xxvion.studio@gmail.com</li>
 </ul>
@@ -608,6 +688,7 @@
   <li>Der Entwickler <strong>betreibt keinen Server</strong>, der deine Informationen empfängt oder speichert. Deine Kalenderdaten werden niemals an den Entwickler gesendet.</li>
   <li>Was du eingibst (Termine, To-dos usw.), wird <strong>auf deinem Gerät</strong> gespeichert und, wenn du die Echtzeit-Synchronisierung aktivierst oder eine Sicherung erstellst, ausschließlich im <strong>App-spezifischen Ordner deines eigenen Google Drive</strong>.</li>
   <li>Die App kann auf keine anderen Dateien in deinem Google Drive zugreifen (sie fordert ausschließlich den Zugriffsbereich für den App-Datenordner an).</li>
+  <li>Nur wenn du <strong>„Aus Bild oder Text importieren“</strong> verwendest, wird das von dir gewählte Bild oder der Text an den KI-Dienst von Google gesendet, um darin Termine zu finden (2-7). Auch dann erhält der Entwickler diese Inhalte nicht.</li>
 </ul>
 <h2>2. Informationen, die wir verarbeiten</h2>
 <h3>2-1. Google-Kontoinformationen (Anmeldung)</h3>
@@ -645,9 +726,21 @@
   <li>Auf deinem Gerät werden nur das Ergebnis (ob Premium gewährt ist) und der Zeitpunkt der letzten Prüfung gespeichert; beim Abmelden werden sie zurückgesetzt.</li>
   <li>Die Datei ist auf GitHub Pages veröffentlicht, sodass beim Herunterladen für die Verbindung erforderliche Informationen wie deine IP-Adresse an GitHub übermittelt werden können.</li>
 </ul>
+<h3>2-7. Termine aus einem Bild oder Text importieren</h3>
+<p>Diese Funktion sucht Termine in einem Bild, das du auswählst, oder in einem Text, den du einfügst. Nur wenn du auf „Termine suchen“ tippst, wird das gewählte Bild (eine verkleinerte Kopie) oder der eingegebene Text an Firebase AI Logic (Gemini API) von Google gesendet, zusammen mit dem heutigen Datum, der Zeitzone deines Geräts und der Sprache der App, die zur Deutung von Datumsangaben nötig sind.</p>
+<ul>
+  <li>Deine Kontoinformationen (E-Mail-Adresse, Name) sowie die bereits in der App gespeicherten Termine und To-dos werden nicht gesendet.</li>
+  <li>Das Bild stammt aus der Android-Fotoauswahl oder aus dem Teilen-Menü einer anderen App; die App liest nur das eine von dir gewählte Element und fordert keine Speicherberechtigung (Fotos) an.</li>
+  <li>Die App bewahrt das gesendete Bild oder den Text nicht auf. Nur die gefundenen Termine, die du prüfst und speicherst, werden als Termine (2-2) auf deinem Gerät gespeichert.</li>
+  <li>Der Entwickler erhält oder speichert weder das Bild noch den Text noch die Ergebnisse.</li>
+  <li>Google verwendet diese Inhalte, um das Ergebnis zu erzeugen, und nutzt sie gemäß den Bedingungen seines kostenpflichtigen Dienstes nicht zur Verbesserung seiner Produkte (einschließlich des Trainings von KI-Modellen). Google kann sie für einen begrenzten Zeitraum aufbewahren, um Missbrauch zu erkennen und gesetzliche Pflichten zu erfüllen. Siehe die Zusätzlichen Nutzungsbedingungen für die Gemini API (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
+  <li>Um zu bestätigen, dass eine Anfrage von der echten App stammt, verwendet die App Firebase App Check (Google Play Integrity). Dabei werden Informationen darüber, ob dein Gerät und die App echt sind, an Google übermittelt.</li>
+  <li>Nutzungszähler (Nutzungen an diesem Tag und in diesem Monat sowie durch das Ansehen von Werbung erhaltene Nutzungen) werden nur auf deinem Gerät gespeichert.</li>
+  <li>Bitte gib in diese Funktion keine Bilder oder Texte mit sensiblen Informationen wie Ausweisnummern, Passwörtern oder Finanzdaten ein.</li>
+</ul>
 <h2>3. Berechtigungen</h2>
 <div class="table"><table><thead><tr><th>Berechtigung</th><th>Zweck</th></tr></thead><tbody>
-<tr><td>Internet (<code>INTERNET</code>)</td><td>Google-Anmeldung, Synchronisierung und Sicherung mit Google Drive, Anzeigen von Werbung, Prüfen der Premium-Freigabeliste</td></tr>
+<tr><td>Internet (<code>INTERNET</code>)</td><td>Google-Anmeldung, Synchronisierung und Sicherung mit Google Drive, Anzeigen von Werbung, Prüfen der Premium-Freigabeliste, Importieren von Terminen aus einem Bild oder Text</td></tr>
 <tr><td>Netzwerkstatus (<code>ACCESS_NETWORK_STATE</code>)</td><td>Die Verbindung prüfen, damit die automatische Synchronisierung gesendet wird, sobald das Gerät online ist</td></tr>
 <tr><td>Benachrichtigungen (<code>POST_NOTIFICATIONS</code>, ab Android 13)</td><td>Die von dir eingestellten Termin- und To-do-Erinnerungen und die Benachrichtigung „Tägliche Zusammenfassung“ anzeigen; wird abgefragt, nachdem du dich angemeldet hast oder wenn du zum ersten Mal eine Erinnerung einstellst</td></tr>
 <tr><td>Exakte Alarme (<code>USE_EXACT_ALARM</code>; unter Android 12 <code>SCHEDULE_EXACT_ALARM</code>)</td><td>Benachrichtigungen zur exakten Zeit zustellen</td></tr>
@@ -659,7 +752,7 @@
 </tbody></table></div>
 <p>Die App kann den Systembildschirm „Konto hinzufügen“ öffnen, wenn auf dem Gerät kein Google-Konto vorhanden ist; dies ist keine Berechtigung, und die App liest keine Kontodaten. Um festzustellen, ob das Internet erreichbar ist, kann die App eine Anfrage ohne Inhalt an die Adressen von Google zur Verbindungsprüfung senden (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). Die App fügt dieser Anfrage keine Nutzerdaten oder Kontoinformationen hinzu. Die App fordert keine Berechtigungen für Standort, Kontakte, Kamera, Mikrofon oder Speicher an.</p>
 <h2>4. Dienste von Drittanbietern</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; Kontobestätigung), Google Drive API (speichert die Synchronisierungs- und Sicherungsdateien im App-Datenordner deines eigenen Drive, nur wenn du die Echtzeit-Synchronisierung aktiviert hast oder wenn du sicherst, wiederherstellst oder vor dem Zurücksetzen sicherst), Google AdMob (Werbung; erhebt die Werbe-ID und zugehörige Daten), Google User Messaging Platform (prüft, ob in deiner Region eine Einwilligung für Werbung erforderlich ist, und zeigt dort, wo sie erforderlich ist, den Einwilligungsbildschirm für Werbung an), Google Play Billing (Zahlung für das Premium-Abo und Kaufprüfungen). Alle werden von Google LLC bereitgestellt. GitHub Pages, bereitgestellt von GitHub, Inc., liefert die Datei mit der Premium-Freigabeliste aus (2-6); die App fügt dieser Anfrage keine Kontoinformationen hinzu. Die App verwendet keine weiteren Analyse- oder Absturzberichtstools. Der gesamte Netzwerkverkehr ist mit HTTPS verschlüsselt.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; Kontobestätigung), Google Drive API (speichert die Synchronisierungs- und Sicherungsdateien im App-Datenordner deines eigenen Drive, nur wenn du die Echtzeit-Synchronisierung aktiviert hast oder wenn du sicherst, wiederherstellst oder vor dem Zurücksetzen sicherst), Google AdMob (Werbung; erhebt die Werbe-ID und zugehörige Daten), Google User Messaging Platform (prüft, ob in deiner Region eine Einwilligung für Werbung erforderlich ist, und zeigt dort, wo sie erforderlich ist, den Einwilligungsbildschirm für Werbung an), Google Play Billing (Zahlung für das Premium-Abo und Kaufprüfungen), Firebase AI Logic (Gemini API; findet Termine im gewählten Bild oder Text, nur wenn du „Aus Bild oder Text importieren“ verwendest (2-7)), Firebase App Check mit Google Play Integrity (bestätigt, dass Anfragen von der echten App stammen). Alle werden von Google LLC bereitgestellt. GitHub Pages, bereitgestellt von GitHub, Inc., liefert die Datei mit der Premium-Freigabeliste aus (2-6); die App fügt dieser Anfrage keine Kontoinformationen hinzu. Die App verwendet keine weiteren Analyse- oder Absturzberichtstools. Der gesamte Netzwerkverkehr ist mit HTTPS verschlüsselt.</p>
 <h2>5. Aufbewahrung und Löschung</h2>
 <ul>
   <li>Kontoinformationen auf dem Gerät (E-Mail-Adresse, Name): werden entfernt, wenn du dich <strong>abmeldest</strong>.</li>
@@ -681,7 +774,7 @@
 <p><strong>forj. Calendar</strong> (« l'Application ») respecte votre vie privée. La présente politique explique quelles informations l'Application traite, où elles sont stockées et comment vous pouvez les supprimer.</p>
 <ul>
   <li>Date d'entrée en vigueur : 2026-11-11</li>
-  <li>Dernière mise à jour : 2026-11-24</li>
+  <li>Dernière mise à jour : 2026-12-20</li>
   <li>Développeur : XXVION Studio</li>
   <li>Contact : xxvion.studio@gmail.com</li>
 </ul>
@@ -690,6 +783,7 @@
   <li>Le développeur <strong>n'exploite aucun serveur</strong> qui reçoive ou stocke vos informations. Vos données de calendrier ne sont jamais envoyées au développeur.</li>
   <li>Ce que vous saisissez (événements, tâches, etc.) est stocké <strong>sur votre appareil</strong> et, si vous activez la synchronisation en temps réel ou effectuez une sauvegarde, uniquement dans le <strong>dossier propre à l'application de votre propre Google Drive</strong>.</li>
   <li>L'Application ne peut accéder à aucun autre fichier de votre Google Drive (elle ne demande que l'autorisation d'accès au dossier de données de l'application).</li>
+  <li>Uniquement lorsque vous utilisez <strong>« Importer depuis une image ou un texte »</strong>, l'image ou le texte que vous choisissez est envoyé au service d'IA de Google pour y rechercher des événements (2-7). Dans ce cas non plus, le développeur ne reçoit pas ce contenu.</li>
 </ul>
 <h2>2. Informations que nous traitons</h2>
 <h3>2-1. Informations du compte Google (connexion)</h3>
@@ -727,9 +821,21 @@
   <li>Seuls le résultat (Premium accordé ou non) et l'heure de la dernière vérification sont stockés sur votre appareil, et ils sont réinitialisés lorsque vous vous déconnectez.</li>
   <li>Le fichier est publié sur GitHub Pages ; les informations nécessaires à la connexion, telles que votre adresse IP, peuvent donc être transmises à GitHub lors du téléchargement.</li>
 </ul>
+<h3>2-7. Importer des événements depuis une image ou un texte</h3>
+<p>Cette fonction recherche des événements dans une image que vous choisissez ou dans un texte que vous collez. Uniquement lorsque vous appuyez sur « Rechercher des événements », l'image choisie (une copie de taille réduite) ou le texte saisi est envoyé à Firebase AI Logic (Gemini API) de Google, avec la date du jour, le fuseau horaire de votre appareil et la langue de l'Application, nécessaires pour interpréter les dates.</p>
+<ul>
+  <li>Les informations de votre compte (adresse e-mail, nom) ainsi que les événements et tâches déjà enregistrés dans l'Application ne sont pas envoyés.</li>
+  <li>L'image provient du sélecteur de photos Android ou du menu Partager d'une autre application ; l'Application lit uniquement l'élément que vous avez choisi et ne demande pas l'autorisation de stockage (photos).</li>
+  <li>L'Application ne conserve ni l'image ni le texte envoyés. Seuls les événements trouvés que vous vérifiez et enregistrez sont stockés sur votre appareil en tant qu'événements (2-2).</li>
+  <li>Le développeur ne reçoit ni ne stocke l'image, le texte ou les résultats.</li>
+  <li>Google utilise ce contenu pour produire le résultat et, conformément aux conditions de son service payant, ne l'utilise pas pour améliorer ses produits (y compris l'entraînement de modèles d'IA). Google peut le conserver pendant une durée limitée afin de détecter les abus et de respecter ses obligations légales. Consultez les Conditions d'utilisation supplémentaires de l'API Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
+  <li>Pour confirmer qu'une requête provient de l'Application authentique, l'Application utilise Firebase App Check (Google Play Integrity). Au cours de ce processus, des informations indiquant si votre appareil et l'Application sont authentiques sont transmises à Google.</li>
+  <li>Les compteurs d'utilisation (utilisations du jour et du mois, et utilisations obtenues en regardant des annonces) sont stockés uniquement sur votre appareil.</li>
+  <li>Veuillez ne pas saisir dans cette fonction d'images ou de textes contenant des informations sensibles, telles que des numéros de pièces d'identité, des mots de passe ou des données financières.</li>
+</ul>
 <h2>3. Autorisations</h2>
 <div class="table"><table><thead><tr><th>Autorisation</th><th>Finalité</th></tr></thead><tbody>
-<tr><td>Internet (<code>INTERNET</code>)</td><td>Connexion Google, synchronisation et sauvegarde Google Drive, affichage des publicités, vérification de la liste d'autorisation Premium</td></tr>
+<tr><td>Internet (<code>INTERNET</code>)</td><td>Connexion Google, synchronisation et sauvegarde Google Drive, affichage des publicités, vérification de la liste d'autorisation Premium, importation d'événements depuis une image ou un texte</td></tr>
 <tr><td>État du réseau (<code>ACCESS_NETWORK_STATE</code>)</td><td>Vérifier la connectivité afin que la synchronisation automatique soit envoyée une fois en ligne</td></tr>
 <tr><td>Notifications (<code>POST_NOTIFICATIONS</code>, Android 13 et versions ultérieures)</td><td>Afficher les rappels d'événements et de tâches que vous définissez ainsi que la notification du résumé quotidien ; demandée après votre connexion ou lorsque vous définissez un rappel pour la première fois</td></tr>
 <tr><td>Alarmes exactes (<code>USE_EXACT_ALARM</code> ; <code>SCHEDULE_EXACT_ALARM</code> sous Android 12)</td><td>Délivrer les notifications à l'heure exacte</td></tr>
@@ -741,7 +847,7 @@
 </tbody></table></div>
 <p>L'Application peut ouvrir l'écran système « Ajouter un compte » lorsqu'aucun compte Google n'est présent sur l'appareil ; il ne s'agit pas d'une autorisation et l'Application ne lit pas les données du compte. Pour savoir si Internet est accessible, l'Application peut envoyer une requête sans contenu aux adresses de vérification de connectivité de Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). L'Application n'inclut aucune donnée utilisateur ni information de compte dans cette requête. L'Application ne demande pas d'autorisation d'accès à la localisation, aux contacts, à l'appareil photo, au micro ni au stockage.</p>
 <h2>4. Services tiers</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager ; vérification du compte), Google Drive API (stocke les fichiers de synchronisation et de sauvegarde dans le dossier de données de l'application de votre propre Drive, uniquement lorsque vous avez activé la synchronisation en temps réel ou lorsque vous sauvegardez, restaurez ou sauvegardez avant une réinitialisation), Google AdMob (publicités ; collecte l'identifiant publicitaire et des données associées), Google User Messaging Platform (vérifie si le consentement aux annonces est requis dans votre région et affiche l'écran de consentement aux annonces là où il l'est), Google Play Billing (paiement de l'abonnement Premium et vérification des achats). Tous sont fournis par Google LLC. GitHub Pages, fourni par GitHub, Inc., diffuse le fichier de liste d'autorisation Premium (2-6) ; l'Application n'inclut aucune information de compte dans cette requête. L'Application n'utilise aucun autre outil d'analyse ni de rapport de plantage. L'ensemble du trafic réseau est chiffré avec HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager ; vérification du compte), Google Drive API (stocke les fichiers de synchronisation et de sauvegarde dans le dossier de données de l'application de votre propre Drive, uniquement lorsque vous avez activé la synchronisation en temps réel ou lorsque vous sauvegardez, restaurez ou sauvegardez avant une réinitialisation), Google AdMob (publicités ; collecte l'identifiant publicitaire et des données associées), Google User Messaging Platform (vérifie si le consentement aux annonces est requis dans votre région et affiche l'écran de consentement aux annonces là où il l'est), Google Play Billing (paiement de l'abonnement Premium et vérification des achats), Firebase AI Logic (Gemini API ; recherche des événements dans l'image ou le texte que vous choisissez, uniquement lorsque vous utilisez « Importer depuis une image ou un texte » (2-7)), Firebase App Check avec Google Play Integrity (confirme que les requêtes proviennent de l'Application authentique). Tous sont fournis par Google LLC. GitHub Pages, fourni par GitHub, Inc., diffuse le fichier de liste d'autorisation Premium (2-6) ; l'Application n'inclut aucune information de compte dans cette requête. L'Application n'utilise aucun autre outil d'analyse ni de rapport de plantage. L'ensemble du trafic réseau est chiffré avec HTTPS.</p>
 <h2>5. Conservation et suppression</h2>
 <ul>
   <li>Informations du compte sur l'appareil (e-mail, nom) : supprimées lorsque vous vous <strong>déconnectez</strong>.</li>
@@ -763,7 +869,7 @@
 <p><strong>forj. Calendar</strong> (“o App”) respeita a sua privacidade. Esta política explica quais informações o App trata, onde elas ficam armazenadas e como você pode excluí-las.</p>
 <ul>
   <li>Data de vigência: 2026-11-11</li>
-  <li>Última atualização: 2026-11-24</li>
+  <li>Última atualização: 2026-12-20</li>
   <li>Desenvolvedor: XXVION Studio</li>
   <li>Contato: xxvion.studio@gmail.com</li>
 </ul>
@@ -772,6 +878,7 @@
   <li>O desenvolvedor <strong>não opera nenhum servidor</strong> que receba ou armazene as suas informações. Seus dados de calendário nunca são enviados ao desenvolvedor.</li>
   <li>O que você insere (eventos, tarefas etc.) fica armazenado <strong>no seu dispositivo</strong> e, se você ativar a sincronização em tempo real ou fizer um backup, somente na <strong>pasta específica do app no seu próprio Google Drive</strong>.</li>
   <li>O App não pode acessar nenhum outro arquivo do seu Google Drive (ele solicita somente o escopo da pasta de dados do app).</li>
+  <li>Somente quando você usa <strong>"Importar de imagem ou texto"</strong>, a imagem ou o texto que você escolhe é enviado ao serviço de IA do Google para buscar eventos nele (2-7). Mesmo nesse caso, o desenvolvedor não recebe esse conteúdo.</li>
 </ul>
 <h2>2. Informações que tratamos</h2>
 <h3>2-1. Informações da Conta do Google (login)</h3>
@@ -809,9 +916,21 @@
   <li>Somente o resultado (se o Premium foi concedido) e o horário da última verificação ficam armazenados no seu dispositivo, e eles são redefinidos quando você sai da conta.</li>
   <li>O arquivo é publicado no GitHub Pages; por isso, as informações necessárias para a conexão, como o seu endereço IP, podem ser transmitidas ao GitHub quando ele é baixado.</li>
 </ul>
+<h3>2-7. Importar eventos de uma imagem ou de um texto</h3>
+<p>Este recurso busca eventos em uma imagem que você escolhe ou em um texto que você cola. Somente quando você toca em "Buscar eventos", a imagem escolhida (uma cópia em tamanho reduzido) ou o texto digitado é enviado ao Firebase AI Logic (Gemini API) do Google, junto com a data de hoje, o fuso horário do seu dispositivo e o idioma do App, necessários para interpretar as datas.</p>
+<ul>
+  <li>As informações da sua conta (e-mail, nome) e os eventos e tarefas já salvos no App não são enviados.</li>
+  <li>A imagem vem do seletor de fotos do Android ou do menu Compartilhar de outro app; o App lê apenas o item que você escolheu e não solicita a permissão de armazenamento (fotos).</li>
+  <li>O App não guarda a imagem nem o texto enviados. Somente os eventos encontrados que você revisa e salva são armazenados no seu dispositivo como eventos (2-2).</li>
+  <li>O desenvolvedor não recebe nem armazena a imagem, o texto ou os resultados.</li>
+  <li>O Google usa esse conteúdo para gerar o resultado e, de acordo com os termos do seu serviço pago, não o usa para melhorar seus produtos (incluindo o treinamento de modelos de IA). O Google pode mantê-lo por um período limitado para detectar uso indevido e cumprir obrigações legais. Consulte os Termos de Serviço Adicionais da API Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
+  <li>Para confirmar que uma solicitação vem do App autêntico, o App usa o Firebase App Check (Google Play Integrity). Nesse processo, informações sobre se o seu dispositivo e o App são autênticos são transmitidas ao Google.</li>
+  <li>As contagens de uso (usos naquele dia e naquele mês, e usos obtidos ao assistir a anúncios) são armazenadas somente no seu dispositivo.</li>
+  <li>Não coloque neste recurso imagens ou textos que contenham informações sensíveis, como números de documentos de identidade, senhas ou dados financeiros.</li>
+</ul>
 <h2>3. Permissões</h2>
 <div class="table"><table><thead><tr><th>Permissão</th><th>Finalidade</th></tr></thead><tbody>
-<tr><td>Internet (<code>INTERNET</code>)</td><td>Login do Google, sincronização e backup no Google Drive, exibição de anúncios, verificação da lista de permissão do Premium</td></tr>
+<tr><td>Internet (<code>INTERNET</code>)</td><td>Login do Google, sincronização e backup no Google Drive, exibição de anúncios, verificação da lista de permissão do Premium, importação de eventos de uma imagem ou de um texto</td></tr>
 <tr><td>Estado da rede (<code>ACCESS_NETWORK_STATE</code>)</td><td>Verificar a conectividade para que a sincronização automática seja enviada quando houver conexão</td></tr>
 <tr><td>Notificações (<code>POST_NOTIFICATIONS</code>, Android 13 ou superior)</td><td>Exibir os lembretes de eventos e tarefas que você define e a notificação do resumo diário; solicitada depois que você faz login ou quando você define um lembrete pela primeira vez</td></tr>
 <tr><td>Alarmes exatos (<code>USE_EXACT_ALARM</code>; <code>SCHEDULE_EXACT_ALARM</code> no Android 12)</td><td>Entregar as notificações no horário exato</td></tr>
@@ -823,7 +942,7 @@
 </tbody></table></div>
 <p>O App pode abrir a tela do sistema “Adicionar conta” quando não há nenhuma Conta do Google no dispositivo; isso não é uma permissão e o App não lê dados da conta. Para saber se a Internet está acessível, o App pode enviar uma solicitação sem conteúdo aos endereços de verificação de conectividade do Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). O App não coloca dados do usuário nem informações da conta nessa solicitação. O App não solicita permissões de localização, contatos, câmera, microfone ou armazenamento.</p>
 <h2>4. Serviços de terceiros</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; verificação da conta), Google Drive API (armazena os arquivos de sincronização e de backup na pasta de dados do app no seu próprio Drive, somente quando você ativou a sincronização em tempo real ou quando faz backup, restaura ou faz backup antes de uma redefinição), Google AdMob (anúncios; coleta o ID de publicidade e dados relacionados), Google User Messaging Platform (verifica se o consentimento de anúncios é exigido na sua região e mostra a tela de consentimento de anúncios onde ele é exigido), Google Play Billing (pagamento da assinatura Premium e verificação de compras). Todos fornecidos pela Google LLC. O GitHub Pages, fornecido pela GitHub, Inc., disponibiliza o arquivo da lista de permissão do Premium (2-6); o App não coloca informações da conta nessa solicitação. O App não usa nenhuma outra ferramenta de análise ou de relatório de falhas. Todo o tráfego de rede é criptografado com HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; verificação da conta), Google Drive API (armazena os arquivos de sincronização e de backup na pasta de dados do app no seu próprio Drive, somente quando você ativou a sincronização em tempo real ou quando faz backup, restaura ou faz backup antes de uma redefinição), Google AdMob (anúncios; coleta o ID de publicidade e dados relacionados), Google User Messaging Platform (verifica se o consentimento de anúncios é exigido na sua região e mostra a tela de consentimento de anúncios onde ele é exigido), Google Play Billing (pagamento da assinatura Premium e verificação de compras), Firebase AI Logic (Gemini API; busca eventos na imagem ou no texto que você escolhe, somente quando você usa "Importar de imagem ou texto" (2-7)), Firebase App Check com Google Play Integrity (confirma que as solicitações vêm do App autêntico). Todos fornecidos pela Google LLC. O GitHub Pages, fornecido pela GitHub, Inc., disponibiliza o arquivo da lista de permissão do Premium (2-6); o App não coloca informações da conta nessa solicitação. O App não usa nenhuma outra ferramenta de análise ou de relatório de falhas. Todo o tráfego de rede é criptografado com HTTPS.</p>
 <h2>5. Retenção e exclusão</h2>
 <ul>
   <li>Informações da conta no dispositivo (e-mail, nome): removidas quando você <strong>sai da conta</strong>.</li>
