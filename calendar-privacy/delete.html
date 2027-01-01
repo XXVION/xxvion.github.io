@@ -44,10 +44,10 @@
   <ol>
     <li>앱 하단 <strong>설정</strong> 탭 › <strong>데이터</strong> › <strong>전체 초기화</strong>.</li>
     <li>항목이 모두 선택된 창에서 <strong>전체 초기화</strong>를 누르고 한 번 더 확인하면 이 기기의 일정·프로젝트·TODO와 그룹·장소·인물이 모두 지워지고 기본 그룹 하나로 시작합니다. 실시간 동기화가 켜져 있으면 같은 계정의 다른 기기도 다음 동기화 때 비워집니다.</li>
-    <li>이어서 <strong>설정</strong> 탭 맨 위의 계정 카드 › <strong>로그아웃</strong>. 기기에 저장된 계정 정보(이메일·이름)가 지워집니다.</li>
+    <li>이어서 <strong>설정</strong> 탭 맨 위의 계정 카드 › <strong>로그아웃</strong>. 앱이 기기에 남은 데이터를 이용자의 Google Drive 앱 전용 폴더에 로그아웃 전 백업으로 올린 뒤 기기에서 지우고, 기기에 저장된 계정 정보(이메일·이름)도 지웁니다. 백업을 만들지 못하면 로그아웃되지 않으며, 이때 <strong>백업 없이 로그아웃</strong>을 고르면 백업 없이 지웁니다.</li>
   </ol>
-  <div class="note">Google Drive에 연결되어 있으면 전체 초기화는 실수를 되돌릴 수 있도록 지우기 직전 상태를 이용자의 Google Drive 앱 전용 폴더에 한 번 백업합니다. 그 백업까지 없애려면 아래 2번을 함께 진행하세요.</div>
-  <div class="note">앱 안에서 지운 항목은 화면에서 바로 사라지지만, 다른 기기에 삭제를 알리기 위해 기기의 앱 저장 공간에는 보이지 않는 상태로 남습니다(아래 보관 기간 참고). 기기에서 바로 완전히 지우려면 아래 3번을 진행하세요.</div>
+  <div class="note">Google Drive에 연결되어 있으면 전체 초기화는 실수를 되돌릴 수 있도록 지우기 직전 상태를 이용자의 Google Drive 앱 전용 폴더에 한 번 백업합니다. 로그아웃 전 백업도 같은 폴더에 저장됩니다. 이 백업들까지 없애려면 아래 2번을 함께 진행하세요.</div>
+  <div class="note">앱 안에서 지운 항목은 화면에서 바로 사라지지만, 다른 기기에 삭제를 알리기 위해 기기의 앱 저장 공간에는 보이지 않는 상태로 남습니다(아래 보관 기간 참고). 로그아웃한 뒤에도 로그아웃 전 백업을 다시 불러오기 위한 값(이메일 주소를 SHA-256으로 변환한 값)은 기기에 남습니다. 기기에서 바로 완전히 지우려면 아래 3번을 진행하세요.</div>
 
   <h2>2. Google Drive의 동기화·백업 파일 지우기</h2>
   <ol>
@@ -86,10 +86,10 @@
   <ol>
     <li>Bottom <strong>Settings</strong> tab › <strong>Data</strong> › <strong>Reset all</strong>.</li>
     <li>In the dialog, where every item is selected, tap <strong>Reset all</strong> and confirm once more. This erases all events, projects, TODOs, groups, places and people on this device and leaves one default group. If real-time sync is on, other devices on the same account are cleared at their next sync.</li>
-    <li>Then tap the account card at the top of the <strong>Settings</strong> tab › <strong>Sign out</strong> to remove the stored account info (email, name) from the device.</li>
+    <li>Then tap the account card at the top of the <strong>Settings</strong> tab › <strong>Sign out</strong>. The app uploads the data left on the device to your own Google Drive app-private folder as a backup before sign-out, then deletes it from the device and removes the stored account info (email, name). If the backup cannot be made, you are not signed out; choosing <strong>Sign out without backup</strong> then deletes the data without a backup.</li>
   </ol>
-  <div class="note">If the app is connected to Google Drive, "Reset all" first saves one backup of the current state to your own Google Drive app-private folder so a mistake can be undone. To remove that backup too, follow step 2.</div>
-  <div class="note">Items you delete in the app disappear from the screen right away, but to tell your other devices about the deletion they remain, hidden, in the app's storage on the device (see Retention below). To remove them from the device completely right away, follow step 3.</div>
+  <div class="note">If the app is connected to Google Drive, "Reset all" first saves one backup of the current state to your own Google Drive app-private folder so a mistake can be undone. The backup before sign-out is saved to the same folder. To remove these backups too, follow step 2.</div>
+  <div class="note">Items you delete in the app disappear from the screen right away, but to tell your other devices about the deletion they remain, hidden, in the app's storage on the device (see Retention below). After you sign out, a value used to load the backup before sign-out again (your email address converted with SHA-256) also stays on the device. To remove them from the device completely right away, follow step 3.</div>
 
   <h2>2. Delete the sync and backup files in Google Drive</h2>
   <ol>
@@ -127,10 +127,10 @@
   <ol>
     <li>下部の<strong>設定</strong>タブ › <strong>データ</strong> › <strong>すべて初期化</strong>。</li>
     <li>すべての項目が選択された状態のダイアログで<strong>すべて初期化</strong>をタップし、もう一度確認します。このデバイス上のすべての予定、プロジェクト、ToDo、グループ、場所、人物が消去され、デフォルトのグループが 1 つ残ります。リアルタイム同期がオンの場合、同じアカウントのほかのデバイスも次回の同期時に消去されます。</li>
-    <li>続いて、<strong>設定</strong>タブの一番上にあるアカウントカード › <strong>ログアウト</strong>をタップすると、保存されているアカウント情報（メールアドレス、名前）がデバイスから削除されます。</li>
+    <li>続いて、<strong>設定</strong>タブの一番上にあるアカウントカード › <strong>ログアウト</strong>をタップします。アプリは、デバイスに残っているデータをログアウト前のバックアップとしてご自身の Google Drive のアプリ専用フォルダにアップロードしたうえでデバイスから削除し、保存されているアカウント情報（メールアドレス、名前）も削除します。バックアップを作成できない場合はログアウトされません。その際に<strong>バックアップせずにログアウト</strong>を選ぶと、バックアップなしで削除されます。</li>
   </ol>
-  <div class="note">アプリが Google Drive に接続されている場合、「すべて初期化」は、誤操作を元に戻せるよう、まず現在の状態のバックアップを 1 つ、ご自身の Google Drive のアプリ専用フォルダに保存します。このバックアップも削除するには、手順 2 を行ってください。</div>
-  <div class="note">アプリ内で削除した項目は画面からすぐに消えますが、ほかのデバイスに削除を伝えるため、非表示の状態でデバイス上のアプリのストレージに残ります（下記の「保存期間」を参照）。デバイスからすぐに完全に削除するには、手順 3 を行ってください。</div>
+  <div class="note">アプリが Google Drive に接続されている場合、「すべて初期化」は、誤操作を元に戻せるよう、まず現在の状態のバックアップを 1 つ、ご自身の Google Drive のアプリ専用フォルダに保存します。ログアウト前のバックアップも同じフォルダに保存されます。これらのバックアップも削除するには、手順 2 を行ってください。</div>
+  <div class="note">アプリ内で削除した項目は画面からすぐに消えますが、ほかのデバイスに削除を伝えるため、非表示の状態でデバイス上のアプリのストレージに残ります（下記の「保存期間」を参照）。また、ログアウト後も、ログアウト前のバックアップを再び読み込むための値（メールアドレスを SHA-256 で変換した値）がデバイスに残ります。デバイスからすぐに完全に削除するには、手順 3 を行ってください。</div>
 
   <h2>2. Google Drive の同期ファイルとバックアップファイルを削除する</h2>
   <ol>
@@ -164,10 +164,10 @@
   <ol>
     <li>底部<strong>设置</strong>标签页 › <strong>数据</strong> › <strong>全部重置</strong>。</li>
     <li>在所有项目均已选中的对话框中，点按<strong>全部重置</strong>并再次确认。这会清除此设备上的所有日程、项目、待办、分组、地点和人物，并保留一个默认分组。如果已开启实时同步，同一账号下的其他设备会在下次同步时被清空。</li>
-    <li>然后点按<strong>设置</strong>标签页顶部的账号卡片 › <strong>退出登录</strong>，即可从设备中移除已存储的账号信息（电子邮件、姓名）。</li>
+    <li>然后点按<strong>设置</strong>标签页顶部的账号卡片 › <strong>退出登录</strong>。应用会将设备上剩余的数据作为退出登录前的备份上传到你自己的 Google Drive 应用专用文件夹，然后将其从设备上删除，并移除已存储的账号信息（电子邮件、姓名）。如果无法完成备份，则不会退出登录；此时选择<strong>不备份直接退出</strong>，数据将在没有备份的情况下被删除。</li>
   </ol>
-  <div class="note">如果应用已连接到 Google Drive，“全部重置”会先将当前状态的一份备份保存到你自己的 Google Drive 应用专用文件夹，以便在误操作时可以撤销。如果还要移除这份备份，请按照第 2 步操作。</div>
-  <div class="note">你在应用内删除的项目会立即从界面上消失，但为了将删除操作告知你的其他设备，它们会以隐藏状态保留在设备上应用的存储空间中（参见下文“保留期限”）。如果要立即从设备上彻底移除它们，请按照第 3 步操作。</div>
+  <div class="note">如果应用已连接到 Google Drive，“全部重置”会先将当前状态的一份备份保存到你自己的 Google Drive 应用专用文件夹，以便在误操作时可以撤销。退出登录前的备份也保存在同一文件夹中。如果还要移除这些备份，请按照第 2 步操作。</div>
+  <div class="note">你在应用内删除的项目会立即从界面上消失，但为了将删除操作告知你的其他设备，它们会以隐藏状态保留在设备上应用的存储空间中（参见下文“保留期限”）。此外，退出登录后，用于重新载入退出登录前备份的值（电子邮件地址经 SHA-256 转换后得到的值）仍会保留在设备上。如果要立即从设备上彻底移除它们，请按照第 3 步操作。</div>
 
   <h2>2. 删除 Google Drive 中的同步和备份文件</h2>
   <ol>
@@ -201,10 +201,10 @@
   <ol>
     <li>底部<strong>設定</strong>分頁 › <strong>資料</strong> › <strong>全部重設</strong>。</li>
     <li>在所有項目均已選取的對話方塊中，輕觸<strong>全部重設</strong>並再次確認。這會清除此裝置上的所有行程、專案、待辦、群組、地點和人物，並保留一個預設群組。如果已開啟即時同步，同一帳戶下的其他裝置會在下次同步時被清空。</li>
-    <li>接著輕觸<strong>設定</strong>分頁頂端的帳戶卡片 › <strong>登出</strong>，即可從裝置中移除已儲存的帳戶資訊（電子郵件、姓名）。</li>
+    <li>接著輕觸<strong>設定</strong>分頁頂端的帳戶卡片 › <strong>登出</strong>。應用程式會將裝置上剩餘的資料作為登出前的備份上傳到你自己的 Google Drive 應用程式專用資料夾，然後將其從裝置上刪除，並移除已儲存的帳戶資訊（電子郵件、姓名）。如果無法完成備份，則不會登出；此時選擇<strong>不備份直接登出</strong>，資料將在沒有備份的情況下被刪除。</li>
   </ol>
-  <div class="note">如果應用程式已連結到 Google Drive，「全部重設」會先將目前狀態的一份備份儲存到你自己的 Google Drive 應用程式專用資料夾，以便在誤操作時可以復原。如果也要移除這份備份，請依照步驟 2 操作。</div>
-  <div class="note">你在應用程式內刪除的項目會立即從畫面上消失，但為了將刪除操作告知你的其他裝置，它們會以隱藏狀態保留在裝置上應用程式的儲存空間中（請參閱下文「保留期限」）。如果要立即從裝置上徹底移除它們，請依照步驟 3 操作。</div>
+  <div class="note">如果應用程式已連結到 Google Drive，「全部重設」會先將目前狀態的一份備份儲存到你自己的 Google Drive 應用程式專用資料夾，以便在誤操作時可以復原。登出前的備份也儲存在同一資料夾中。如果也要移除這些備份，請依照步驟 2 操作。</div>
+  <div class="note">你在應用程式內刪除的項目會立即從畫面上消失，但為了將刪除操作告知你的其他裝置，它們會以隱藏狀態保留在裝置上應用程式的儲存空間中（請參閱下文「保留期限」）。此外，登出後，用於重新載入登出前備份的值（電子郵件地址經 SHA-256 轉換後得到的值）仍會保留在裝置上。如果要立即從裝置上徹底移除它們，請依照步驟 3 操作。</div>
 
   <h2>2. 刪除 Google Drive 中的同步和備份檔案</h2>
   <ol>
@@ -239,10 +239,10 @@
   <ol>
     <li>Pestaña inferior <strong>Ajustes</strong> › <strong>Datos</strong> › <strong>Restablecer todo</strong>.</li>
     <li>En el cuadro de diálogo, donde todos los elementos están seleccionados, toca <strong>Restablecer todo</strong> y confirma una vez más. Esto borra todos los eventos, proyectos, tareas, grupos, lugares y personas de este dispositivo y deja un grupo predeterminado. Si la sincronización en tiempo real está activada, los demás dispositivos de la misma cuenta se vacían en su siguiente sincronización.</li>
-    <li>Después, toca la tarjeta de la cuenta situada en la parte superior de la pestaña <strong>Ajustes</strong> › <strong>Cerrar sesión</strong> para eliminar del dispositivo la información de la cuenta almacenada (correo electrónico, nombre).</li>
+    <li>Después, toca la tarjeta de la cuenta situada en la parte superior de la pestaña <strong>Ajustes</strong> › <strong>Cerrar sesión</strong>. La app sube los datos que quedan en el dispositivo a la carpeta privada de la app de tu propio Google Drive como copia de seguridad previa al cierre de sesión, después los elimina del dispositivo y elimina también la información de la cuenta almacenada (correo electrónico, nombre). Si no se puede hacer la copia de seguridad, no se cierra la sesión; si entonces eliges <strong>Cerrar sesión sin copia</strong>, los datos se eliminan sin copia de seguridad.</li>
   </ol>
-  <div class="note">Si la app está conectada a Google Drive, “Restablecer todo” guarda primero una copia de seguridad del estado actual en la carpeta privada de la app de tu propio Google Drive para que se pueda deshacer un error. Para eliminar también esa copia de seguridad, sigue el paso 2.</div>
-  <div class="note">Los elementos que eliminas en la app desaparecen de la pantalla de inmediato, pero, para informar a tus otros dispositivos de la eliminación, permanecen ocultos en el almacenamiento de la app en el dispositivo (consulta Conservación más abajo). Para eliminarlos por completo del dispositivo de inmediato, sigue el paso 3.</div>
+  <div class="note">Si la app está conectada a Google Drive, “Restablecer todo” guarda primero una copia de seguridad del estado actual en la carpeta privada de la app de tu propio Google Drive para que se pueda deshacer un error. La copia de seguridad previa al cierre de sesión se guarda en la misma carpeta. Para eliminar también esas copias de seguridad, sigue el paso 2.</div>
+  <div class="note">Los elementos que eliminas en la app desaparecen de la pantalla de inmediato, pero, para informar a tus otros dispositivos de la eliminación, permanecen ocultos en el almacenamiento de la app en el dispositivo (consulta Conservación más abajo). Después de cerrar sesión, también permanece en el dispositivo un valor que sirve para volver a cargar la copia de seguridad previa al cierre de sesión (tu dirección de correo electrónico convertida con SHA-256). Para eliminarlos por completo del dispositivo de inmediato, sigue el paso 3.</div>
 
   <h2>2. Eliminar los archivos de sincronización y de copia de seguridad en Google Drive</h2>
   <ol>
@@ -281,10 +281,10 @@
   <ol>
     <li>Unten der Tab <strong>Einstellungen</strong> › <strong>Daten</strong> › <strong>Alles zurücksetzen</strong>.</li>
     <li>Tippe im Dialog, in dem alle Einträge ausgewählt sind, auf <strong>Alles zurücksetzen</strong> und bestätige noch einmal. Dadurch werden alle Termine, Projekte, To-dos, Gruppen, Orte und Personen auf diesem Gerät gelöscht, und es bleibt eine Standardgruppe übrig. Ist die Echtzeit-Synchronisierung aktiviert, werden andere Geräte desselben Kontos bei ihrer nächsten Synchronisierung geleert.</li>
-    <li>Tippe anschließend auf die Kontokarte oben im Tab <strong>Einstellungen</strong> › <strong>Abmelden</strong>, um die gespeicherten Kontoinformationen (E-Mail-Adresse, Name) vom Gerät zu entfernen.</li>
+    <li>Tippe anschließend auf die Kontokarte oben im Tab <strong>Einstellungen</strong> › <strong>Abmelden</strong>. Die App lädt die auf dem Gerät verbliebenen Daten als Sicherung vor dem Abmelden in den App-eigenen Ordner deines eigenen Google Drive hoch, löscht sie anschließend vom Gerät und entfernt auch die gespeicherten Kontoinformationen (E-Mail-Adresse, Name). Kann die Sicherung nicht erstellt werden, wirst du nicht abgemeldet; wählst du dann <strong>Ohne Sicherung abmelden</strong>, werden die Daten ohne Sicherung gelöscht.</li>
   </ol>
-  <div class="note">Wenn die App mit Google Drive verbunden ist, speichert „Alles zurücksetzen“ zuerst eine Sicherung des aktuellen Stands im App-eigenen Ordner deines eigenen Google Drive, damit sich ein Versehen rückgängig machen lässt. Um auch diese Sicherung zu entfernen, folge Schritt 2.</div>
-  <div class="note">Elemente, die du in der App löschst, verschwinden sofort vom Bildschirm, bleiben aber, um deine anderen Geräte über die Löschung zu informieren, ausgeblendet im Speicher der App auf dem Gerät (siehe „Aufbewahrung“ unten). Um sie sofort vollständig vom Gerät zu entfernen, folge Schritt 3.</div>
+  <div class="note">Wenn die App mit Google Drive verbunden ist, speichert „Alles zurücksetzen“ zuerst eine Sicherung des aktuellen Stands im App-eigenen Ordner deines eigenen Google Drive, damit sich ein Versehen rückgängig machen lässt. Die Sicherung vor dem Abmelden wird im selben Ordner gespeichert. Um auch diese Sicherungen zu entfernen, folge Schritt 2.</div>
+  <div class="note">Elemente, die du in der App löschst, verschwinden sofort vom Bildschirm, bleiben aber, um deine anderen Geräte über die Löschung zu informieren, ausgeblendet im Speicher der App auf dem Gerät (siehe „Aufbewahrung“ unten). Nach dem Abmelden bleibt außerdem ein Wert auf dem Gerät, mit dem die Sicherung vor dem Abmelden wieder geladen werden kann (deine mit SHA-256 umgewandelte E-Mail-Adresse). Um all das sofort vollständig vom Gerät zu entfernen, folge Schritt 3.</div>
 
   <h2>2. Die Synchronisierungs- und Sicherungsdateien in Google Drive löschen</h2>
   <ol>
@@ -323,10 +323,10 @@
   <ol>
     <li>Onglet <strong>Paramètres</strong> en bas › <strong>Données</strong> › <strong>Tout réinitialiser</strong>.</li>
     <li>Dans la boîte de dialogue, où tous les éléments sont sélectionnés, appuyez sur <strong>Tout réinitialiser</strong> et confirmez une nouvelle fois. Cette action efface tous les événements, projets, tâches, groupes, lieux et personnes de cet appareil et laisse un groupe par défaut. Si la synchronisation en temps réel est activée, les autres appareils du même compte sont vidés lors de leur prochaine synchronisation.</li>
-    <li>Appuyez ensuite sur la carte du compte en haut de l'onglet <strong>Paramètres</strong> › <strong>Se déconnecter</strong> pour supprimer de l'appareil les informations de compte stockées (e-mail, nom).</li>
+    <li>Appuyez ensuite sur la carte du compte en haut de l'onglet <strong>Paramètres</strong> › <strong>Se déconnecter</strong>. L'application envoie les données restant sur l'appareil dans le dossier privé de l'application de votre propre Google Drive, sous la forme d'une sauvegarde avant déconnexion, puis les supprime de l'appareil et supprime aussi les informations de compte stockées (e-mail, nom). Si la sauvegarde ne peut pas être effectuée, vous n'êtes pas déconnecté ; si vous choisissez alors <strong>Se déconnecter sans sauvegarde</strong>, les données sont supprimées sans sauvegarde.</li>
   </ol>
-  <div class="note">Si l'application est connectée à Google Drive, « Tout réinitialiser » enregistre d'abord une sauvegarde de l'état actuel dans le dossier privé de l'application de votre propre Google Drive, afin qu'une erreur puisse être annulée. Pour supprimer également cette sauvegarde, suivez l'étape 2.</div>
-  <div class="note">Les éléments que vous supprimez dans l'application disparaissent immédiatement de l'écran, mais, afin d'informer vos autres appareils de la suppression, ils restent masqués dans le stockage de l'application sur l'appareil (voir Conservation ci-dessous). Pour les supprimer complètement de l'appareil sans attendre, suivez l'étape 3.</div>
+  <div class="note">Si l'application est connectée à Google Drive, « Tout réinitialiser » enregistre d'abord une sauvegarde de l'état actuel dans le dossier privé de l'application de votre propre Google Drive, afin qu'une erreur puisse être annulée. La sauvegarde avant déconnexion est enregistrée dans le même dossier. Pour supprimer également ces sauvegardes, suivez l'étape 2.</div>
+  <div class="note">Les éléments que vous supprimez dans l'application disparaissent immédiatement de l'écran, mais, afin d'informer vos autres appareils de la suppression, ils restent masqués dans le stockage de l'application sur l'appareil (voir Conservation ci-dessous). Après la déconnexion, une valeur servant à recharger la sauvegarde avant déconnexion (votre adresse e-mail convertie avec SHA-256) reste également sur l'appareil. Pour les supprimer complètement de l'appareil sans attendre, suivez l'étape 3.</div>
 
   <h2>2. Supprimer les fichiers de synchronisation et de sauvegarde dans Google Drive</h2>
   <ol>
@@ -365,10 +365,10 @@
   <ol>
     <li>Guia <strong>Ajustes</strong> na parte inferior › <strong>Dados</strong> › <strong>Redefinir tudo</strong>.</li>
     <li>Na caixa de diálogo, em que todos os itens estão selecionados, toque em <strong>Redefinir tudo</strong> e confirme mais uma vez. Isso apaga todos os eventos, projetos, tarefas, grupos, locais e pessoas deste dispositivo e deixa um grupo padrão. Se a sincronização em tempo real estiver ativada, os outros dispositivos da mesma conta serão esvaziados na próxima sincronização deles.</li>
-    <li>Depois, toque no cartão da conta no topo da guia <strong>Ajustes</strong> › <strong>Sair</strong> para remover do dispositivo as informações da conta armazenadas (e-mail, nome).</li>
+    <li>Depois, toque no cartão da conta no topo da guia <strong>Ajustes</strong> › <strong>Sair</strong>. O app envia os dados que restam no dispositivo para a pasta privada do app no seu próprio Google Drive, como um backup anterior à saída da conta, depois os exclui do dispositivo e remove também as informações da conta armazenadas (e-mail, nome). Se não for possível fazer o backup, você não sai da conta; se então você escolher <strong>Sair sem backup</strong>, os dados são excluídos sem backup.</li>
   </ol>
-  <div class="note">Se o app estiver conectado ao Google Drive, “Redefinir tudo” primeiro salva um backup do estado atual na pasta privada do app no seu próprio Google Drive, para que um engano possa ser desfeito. Para remover também esse backup, siga a etapa 2.</div>
-  <div class="note">Os itens que você exclui no app desaparecem da tela na hora, mas, para informar os seus outros dispositivos sobre a exclusão, permanecem ocultos no armazenamento do app no dispositivo (consulte Retenção abaixo). Para removê-los completamente do dispositivo na hora, siga a etapa 3.</div>
+  <div class="note">Se o app estiver conectado ao Google Drive, “Redefinir tudo” primeiro salva um backup do estado atual na pasta privada do app no seu próprio Google Drive, para que um engano possa ser desfeito. O backup anterior à saída da conta é salvo na mesma pasta. Para remover também esses backups, siga a etapa 2.</div>
+  <div class="note">Os itens que você exclui no app desaparecem da tela na hora, mas, para informar os seus outros dispositivos sobre a exclusão, permanecem ocultos no armazenamento do app no dispositivo (consulte Retenção abaixo). Depois que você sai da conta, um valor usado para carregar de novo o backup anterior à saída da conta (o seu endereço de e-mail convertido com SHA-256) também permanece no dispositivo. Para removê-los completamente do dispositivo na hora, siga a etapa 3.</div>
 
   <h2>2. Excluir os arquivos de sincronização e de backup no Google Drive</h2>
   <ol>

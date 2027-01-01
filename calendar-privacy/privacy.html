@@ -85,7 +85,7 @@
 <p><strong>포지 캘린더(forj. Calendar)</strong> (이하 "앱")는 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 다루고, 어디에 보관하며, 어떻게 지울 수 있는지 설명합니다.</p>
 <ul>
   <li>시행일: 2026-11-11</li>
-  <li>최종 개정일: 2026-12-20</li>
+  <li>최종 개정일: 2027-01-01</li>
   <li>개발자: XXVION Studio</li>
   <li>문의: xxvion.studio@gmail.com</li>
 </ul>
@@ -93,7 +93,7 @@
 <h2>1. 핵심 요약</h2>
 <ul>
   <li>앱 개발자는 이용자의 정보를 받거나 보관하는 <strong>서버를 운영하지 않습니다.</strong> 이용자의 일정 데이터는 개발자에게 전송되지 않습니다.</li>
-  <li>일정·TODO 등 이용자가 입력한 내용은 <strong>이용자의 기기</strong>에 저장되고, 실시간 동기화를 켜거나 백업을 하면 <strong>이용자 본인의 Google Drive "앱 전용 폴더"</strong> 에만 저장됩니다.</li>
+  <li>일정·TODO 등 이용자가 입력한 내용은 <strong>이용자의 기기</strong>에 저장되고, 실시간 동기화를 켜거나 백업을 하거나 로그아웃하면 <strong>이용자 본인의 Google Drive "앱 전용 폴더"</strong> 에만 저장됩니다.</li>
   <li>앱은 이용자 Google Drive의 다른 파일에는 접근할 수 없습니다(앱 전용 폴더 권한만 요청).</li>
   <li><strong>"이미지·글에서 가져오기"</strong> 기능을 쓸 때에만, 이용자가 고른 이미지나 글이 일정을 찾기 위해 Google의 AI 서비스로 전송됩니다(2-7). 이때에도 개발자는 그 내용을 받지 않습니다.</li>
 </ul>
@@ -107,7 +107,7 @@
 <ul>
   <li>이용자가 계정 화면에서 표시 이름을 바꾸면 바꾼 이름도 기기에만 저장되고, 로그아웃하면 지워집니다.</li>
   <li>앱은 프로필 사진을 사용하거나 저장하지 않습니다.</li>
-  <li>앱은 로그인용 인증 토큰(ID 토큰)을 사용하거나 저장하지 않습니다. Google Drive 접근 토큰은 실시간 동기화·백업·복원을 처음 쓸 때 따로 동의를 받아 발급되며, Google Drive와 통신하는 데만 쓰고 기기 저장 공간에 저장하거나 개발자에게 보내지 않습니다.</li>
+  <li>앱은 로그인용 인증 토큰(ID 토큰)을 사용하거나 저장하지 않습니다. Google Drive 접근 토큰은 실시간 동기화·백업·복원을 처음 쓸 때, 또는 Drive 권한이 아직 없는 상태에서 로그아웃할 때(로그아웃 전 백업을 만들기 위해) 따로 동의를 받아 발급되며, Google Drive와 통신하는 데만 쓰고 기기 저장 공간에 저장하거나 개발자에게 보내지 않습니다.</li>
   <li>위 정보는 개발자에게 전송되지 않습니다.</li>
 </ul>
 <h3>2-2. 이용자가 입력한 내용</h3>
@@ -117,11 +117,12 @@
 <tr><td>그룹</td><td>이름, 색</td></tr>
 <tr><td>프로젝트</td><td>이름, 색, 메모, 기간, 보관·표시 여부</td></tr>
 <tr><td>장소</td><td>이용자가 입력한 장소 이름</td></tr>
+<tr><td>인물</td><td>일정에 함께하는 사람의 이름 (이용자가 입력)</td></tr>
 </tbody></table></div>
 <ul>
   <li>이 내용은 이용자 기기의 앱 저장 공간에 저장됩니다.</li>
-  <li><strong>실시간 동기화</strong>를 켜거나 <strong>백업</strong>을 하면 이용자 본인의 Google Drive 앱 전용 폴더에 파일로 저장됩니다 (동기화 파일 1개, 백업 파일 1개, 초기화할 때 만드는 초기화 전 백업 파일 1개). 이 파일에는 위 내용과 함께, 앱이 기기마다 무작위로 만드는 <strong>기기 식별자</strong>(어느 기기에서 올렸는지 구분하는 값)가 들어갑니다. 앱 설정(2-3)과 계정 정보(2-1)는 이 파일에 들어가지 않습니다.</li>
-  <li>예전 버전에서 등록한 인물(이름)이 있으면 기기와 위 파일에 남아 있을 수 있습니다. 지금 버전에는 인물을 입력하는 화면이 없으며, 초기화의 "인물" 항목으로 지울 수 있습니다.</li>
+  <li><strong>실시간 동기화</strong>를 켜거나 <strong>백업</strong>을 하거나 로그아웃하면 이용자 본인의 Google Drive 앱 전용 폴더에 파일로 저장됩니다 (동기화 파일 1개, 백업 파일 1개, 초기화할 때 만드는 초기화 전 백업 파일 1개, 로그아웃할 때 만드는 로그아웃 전 백업 파일 기기마다 1개). 이 파일에는 위 내용과 함께, 앱이 기기마다 무작위로 만드는 <strong>기기 식별자</strong>(어느 기기에서 올렸는지 구분하는 값)가 들어갑니다. 로그아웃 전 백업 파일은 파일 이름에도 이 기기 식별자가 들어갑니다. 앱 설정(2-3)과 계정 정보(2-1)는 이 파일에 들어가지 않습니다.</li>
+  <li>일정에는 <strong>인물</strong>(함께하는 사람)의 이름을 넣을 수 있습니다. 이용자가 직접 입력하거나, "이미지·글에서 가져오기"(2-7)가 찾아낸 이름을 이용자가 확인해 저장합니다. 이 이름은 기기와 위 파일에 저장되며, 초기화의 "인물" 항목으로 지울 수 있습니다.</li>
   <li>일정·TODO 알림과 홈 화면 위젯은 기기에 저장된 일정·TODO의 제목 등을 기기 화면(알림, 홈 화면)에 표시합니다.</li>
   <li>개발자는 이 내용에 접근할 수 없습니다.</li>
 </ul>
@@ -148,6 +149,7 @@
   <li>개발자는 보낸 이미지·글과 그 결과를 받거나 저장하지 않습니다.</li>
   <li>Google은 이 내용을 결과를 만드는 데 쓰며, 유료 서비스 약관에 따라 자사 제품 개선(AI 모델 학습 포함)에는 쓰지 않습니다. 다만 오용을 찾아내고 법적 의무를 지키기 위해 제한된 기간 동안 보관할 수 있습니다. 자세한 내용은 Gemini API 추가 서비스 약관(<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>)을 참고하세요.</li>
   <li>요청이 정식 앱에서 온 것인지 확인하기 위해 Firebase App Check(Google Play Integrity)를 사용합니다. 이 과정에서 기기와 앱이 정상인지에 관한 정보가 Google에 전달됩니다.</li>
+  <li>이 기능을 켤지와 사용 한도는 개발자가 게시한 설정 파일(<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>)로 정합니다. 앱은 로그인 여부와 관계없이, 앱을 시작하거나 다시 열 때와 가져오기 화면을 열 때 이 파일을 내려받습니다. 이 요청에는 이용자 정보가 들어가지 않습니다. 이 파일은 GitHub Pages에 게시되어 있어, 내려받을 때 IP 주소 등 통신에 필요한 정보가 GitHub에 전달될 수 있습니다.</li>
   <li>사용 횟수(그날·그달에 쓴 횟수, 광고를 보고 얻은 횟수)는 이용자 기기에만 저장됩니다.</li>
   <li>주민등록번호, 비밀번호, 금융 정보처럼 민감한 내용이 든 이미지나 글은 이 기능에 넣지 마세요.</li>
 </ul>
@@ -171,22 +173,22 @@
 <h2>4. 제3자 서비스</h2>
 <div class="table"><table><thead><tr><th>서비스</th><th>제공자</th><th>처리 내용</th></tr></thead><tbody>
 <tr><td>Google 로그인 (Google Identity Services · Credential Manager)</td><td>Google LLC</td><td>계정 확인</td></tr>
-<tr><td>Google Drive API</td><td>Google LLC</td><td>이용자 본인 Drive 앱 전용 폴더에 동기화·백업 파일 저장 (이용자가 실시간 동기화를 켰거나 백업·복원·초기화 전 백업을 할 때만)</td></tr>
+<tr><td>Google Drive API</td><td>Google LLC</td><td>이용자 본인 Drive 앱 전용 폴더에 동기화·백업 파일 저장 (이용자가 실시간 동기화를 켰거나 백업·복원·초기화 전 백업을 할 때, 로그아웃할 때(로그아웃 전 백업)만). Drive 권한이 로그인한 계정의 것인지 확인하기 위해, 앱은 권한을 준 계정의 이메일 주소를 Google Drive에 한 번 물어 기기 안에서 비교할 수 있습니다(다른 곳으로 보내거나 저장하지 않습니다)</td></tr>
 <tr><td>Google AdMob</td><td>Google LLC</td><td>광고 표시·측정 (광고 ID 등 수집)</td></tr>
 <tr><td>Google User Messaging Platform</td><td>Google LLC</td><td>광고 동의가 필요한 지역인지 확인하고, 필요한 지역에서 광고 동의 화면을 표시</td></tr>
 <tr><td>Google Play 결제</td><td>Google LLC</td><td>유료 상품(프리미엄 구독) 결제, 구매 내역 확인</td></tr>
 <tr><td>Firebase AI Logic (Gemini API)</td><td>Google LLC</td><td>이용자가 고른 이미지·글에서 일정 찾기 ("이미지·글에서 가져오기"를 쓸 때만, 2-7)</td></tr>
 <tr><td>Firebase App Check (Google Play Integrity)</td><td>Google LLC</td><td>요청이 정식 앱에서 온 것인지 확인</td></tr>
-<tr><td>GitHub Pages</td><td>GitHub, Inc.</td><td>프리미엄 허용 목록 파일 제공(2-6). 앱은 이 요청에 계정 정보를 넣지 않습니다</td></tr>
+<tr><td>GitHub Pages</td><td>GitHub, Inc.</td><td>프리미엄 허용 목록 파일(2-6)과 가져오기 설정 파일(2-7) 제공. 앱은 이 요청에 계정 정보를 넣지 않습니다</td></tr>
 </tbody></table></div>
 <p>앱은 위 서비스 외에 별도의 분석·충돌 보고 도구를 쓰지 않습니다.</p>
 <p>모든 통신은 HTTPS로 암호화됩니다.</p>
 <h2>5. 보관 기간과 삭제</h2>
 <div class="table"><table><thead><tr><th>정보</th><th>삭제 방법</th></tr></thead><tbody>
-<tr><td>기기의 계정 정보(이메일·이름)</td><td>앱에서 <strong>로그아웃</strong>하면 기기에서 지워집니다</td></tr>
-<tr><td>기기의 일정 데이터</td><td>로그아웃해도 기기에 남습니다. <strong>앱을 삭제</strong>하거나 기기 설정 › 앱 › 포지 캘린더 › 저장공간 › <strong>데이터 삭제</strong>로 지울 수 있습니다</td></tr>
+<tr><td>기기의 계정 정보(이메일·이름)</td><td>앱에서 <strong>로그아웃</strong>하면 기기에서 지워집니다. 다만 로그아웃 전 백업을 다시 불러오기 위한 값은 아래 '기기의 일정 데이터'에 적은 대로 남습니다</td></tr>
+<tr><td>기기의 일정 데이터</td><td>앱에서 <strong>로그아웃</strong>하면 앱이 기기의 데이터를 이용자 본인의 Google Drive 앱 전용 폴더에 "로그아웃 전 백업" 파일로 올린 뒤 기기에서 지웁니다. 그 기기에서 같은 계정으로 다시 로그인하면 다시 불러옵니다. 백업을 만들지 못하면 아무것도 지우지 않고 로그아웃하지 않습니다. 이용자가 "백업 없이 로그아웃"을 고르면 기기의 데이터를 백업 없이 지웁니다. <strong>앱을 삭제</strong>하거나 기기 설정 › 앱 › 포지 캘린더 › 저장공간 › <strong>데이터 삭제</strong>로도 지울 수 있습니다. 로그아웃 전 백업을 다시 불러오기 위해, 백업을 올린 계정을 구분하는 값(이메일 주소를 SHA-256으로 변환한 값이며, 주소 원문이 아닙니다)은 로그아웃한 뒤에도 기기에 남습니다. 이 값은 그 계정으로 다시 로그인해 백업을 불러오면 지워지고, 앱 삭제나 데이터 삭제로도 지워집니다</td></tr>
 <tr><td>Google Drive의 동기화·백업 파일</td><td>이용자의 Google 계정에서 지울 수 있습니다: Google Drive(웹) › 설정 › <strong>앱 관리</strong> › forj. Calendar › <strong>숨겨진 앱 데이터 삭제</strong>. 실시간 동기화를 켜 둔 채 지우면 다음 동기화 때 파일이 다시 만들어지므로, 먼저 모든 기기에서 앱의 설정 › 데이터 › <strong>실시간 동기화</strong>를 끈 뒤 지우세요</td></tr>
-<tr><td>앱 안에서 지운 항목</td><td>앱 안에서 지운 항목(초기화로 지운 것 포함)은 화면에서 바로 사라지지만, 다른 기기에 삭제를 알리기 위해 기기의 앱 저장 공간에는 삭제 시각과 함께 보이지 않는 상태로 남습니다. 지운 지 90일이 지난 항목은 앱이 실행 중일 때 하루에 한 번 그 내용을 기기에서 완전히 지웁니다. 실시간 동기화를 쓰지 않거나 로그아웃한 경우에도 같습니다. 다만 지운 항목이 다른 기기에서 다시 나타나지 않도록, 내용 없이 항목 종류·식별자·삭제 시각만 담은 삭제 기록은 기간 제한 없이 기기에 남습니다. 이 기록은 위의 앱 삭제나 데이터 삭제로 지울 수 있습니다. Google Drive의 동기화·백업 파일에는 지운 항목의 내용 없이 항목 종류·식별자·삭제 시각만 담은 삭제 기록이 들어가며, 동기화 파일의 삭제 기록도 기간 제한 없이 남습니다(위의 숨겨진 앱 데이터 삭제로 지울 수 있습니다). 백업 파일과 초기화 전 백업 파일에는 백업한 시점에 기기에 있던 삭제 기록이 들어가며, 다음 백업이 덮어쓸 때까지 남습니다</td></tr>
+<tr><td>앱 안에서 지운 항목</td><td>앱 안에서 지운 항목(초기화로 지운 것 포함)은 화면에서 바로 사라지지만, 다른 기기에 삭제를 알리기 위해 기기의 앱 저장 공간에는 삭제 시각과 함께 보이지 않는 상태로 남습니다. 지운 지 90일이 지난 항목은 앱이 실행 중일 때 하루에 한 번 그 내용을 기기에서 완전히 지웁니다. 실시간 동기화를 쓰지 않아도 같습니다. 다만 지운 항목이 다른 기기에서 다시 나타나지 않도록, 내용 없이 항목 종류·식별자·삭제 시각만 담은 삭제 기록은 기간 제한 없이 기기에 남습니다. 이 기록은 위의 앱 삭제나 데이터 삭제로 지울 수 있습니다. 로그아웃하면 이 삭제 기록도 기기에서 지워집니다(로그아웃 전 백업 파일에 들어갑니다). Google Drive의 동기화·백업 파일에는 지운 항목의 내용 없이 항목 종류·식별자·삭제 시각만 담은 삭제 기록이 들어가며, 동기화 파일의 삭제 기록도 기간 제한 없이 남습니다(위의 숨겨진 앱 데이터 삭제로 지울 수 있습니다). 백업 파일, 초기화 전 백업 파일, 로그아웃 전 백업 파일에는 백업한 시점에 기기에 있던 삭제 기록이 들어가며, 다음 백업이 덮어쓸 때까지 남습니다</td></tr>
 </tbody></table></div>
 <ul>
   <li>앱은 Android 자동 백업과 기기 간 데이터 이전을 사용하지 않습니다. 앱을 다시 설치하면 빈 상태로 시작하며, Google Drive에 저장해 둔 이전 데이터는 이용자가 로그인한 뒤 설정 › 데이터에서 "복원"을 하거나 "실시간 동기화"를 켜야 돌아옵니다.</li>
@@ -204,14 +206,14 @@
 <p><strong>forj. Calendar</strong> ("the App") respects your privacy. This policy explains what information the App handles, where it is stored, and how you can delete it.</p>
 <ul>
   <li>Effective date: 2026-11-11</li>
-  <li>Last updated: 2026-12-20</li>
+  <li>Last updated: 2027-01-01</li>
   <li>Developer: XXVION Studio</li>
   <li>Contact: xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. Summary</h2>
 <ul>
   <li>The developer does <strong>not operate any server</strong> that receives or stores your information. Your calendar data is never sent to the developer.</li>
-  <li>What you enter (events, TODOs, etc.) is stored <strong>on your device</strong>, and, if you turn on real-time sync or make a backup, only in the <strong>app-specific folder of your own Google Drive</strong>.</li>
+  <li>What you enter (events, TODOs, etc.) is stored <strong>on your device</strong>, and, if you turn on real-time sync, make a backup or sign out, only in the <strong>app-specific folder of your own Google Drive</strong>.</li>
   <li>The App cannot access any other files in your Google Drive (it requests the app-data folder scope only).</li>
   <li>Only when you use <strong>"Import from image or text"</strong>, the image or text you choose is sent to Google's AI service to find events in it (2-7). The developer does not receive that content either.</li>
 </ul>
@@ -225,15 +227,15 @@
 <ul>
   <li>If you change your display name on the Account screen, the changed name is also stored only on your device and is removed when you sign out.</li>
   <li>The App does not use or store your profile photo.</li>
-  <li>The App does not use or store the sign-in authentication token (ID token). The Google Drive access token is issued after you give separate consent the first time you use real-time sync, backup or restore; it is used only to communicate with Google Drive and is not saved to device storage or sent to the developer.</li>
+  <li>The App does not use or store the sign-in authentication token (ID token). The Google Drive access token is issued after you give separate consent the first time you use real-time sync, backup or restore, or when you sign out while the App does not yet have Drive permission (to make the backup before sign-out); it is used only to communicate with Google Drive and is not saved to device storage or sent to the developer.</li>
   <li>This information is not sent to the developer.</li>
 </ul>
 <h3>2-2. Content you enter</h3>
-<p>Events (title, date and time, repeat rule, place, memo, reminders, completion), TODOs (title, date and time, repeat rule, place, memo, reminder, completion), groups (name, color), projects (name, color, memo, period, archive and display options), and places you type (name).</p>
+<p>Events (title, date and time, repeat rule, place, memo, reminders, completion), TODOs (title, date and time, repeat rule, place, memo, reminder, completion), groups (name, color), projects (name, color, memo, period, archive and display options), places you type (name), and people attending an event (the names you enter).</p>
 <ul>
   <li>Stored in the App's private storage on your device.</li>
-  <li>If you turn on <strong>real-time sync</strong> or make a <strong>backup</strong>, it is saved as files (one sync file, one backup file, and one backup-before-reset file created when you reset) in the app-data folder of your own Google Drive. These files also contain a random <strong>device identifier</strong> generated by the App to tell devices apart. App settings (2-3) and account information (2-1) are not included in these files.</li>
-  <li>If you registered people (names) in an earlier version, they may remain on your device and in the files above. The current version has no screen for entering people; you can delete them with the "People" item of Reset.</li>
+  <li>If you turn on <strong>real-time sync</strong>, make a <strong>backup</strong> or sign out, it is saved as files (one sync file, one backup file, one backup-before-reset file created when you reset, and one backup-before-sign-out file per device created when you sign out) in the app-data folder of your own Google Drive. These files also contain a random <strong>device identifier</strong> generated by the App to tell devices apart. The name of the backup-before-sign-out file also contains this device identifier. App settings (2-3) and account information (2-1) are not included in these files.</li>
+  <li>You can add the names of the <strong>people attending</strong> an event. You type them yourself, or "Import from image or text" (2-7) finds them and you review and save them. These names are stored on your device and in the files above; you can delete them with the "People" item of Reset.</li>
   <li>Event and TODO notifications and home-screen widgets show the titles and related details of the events and TODOs stored on your device on the device screen (notifications, home screen).</li>
   <li>The developer cannot access this content.</li>
 </ul>
@@ -260,6 +262,7 @@
   <li>The developer does not receive or store the image, the text or the results.</li>
   <li>Google uses this content to produce the result and, under the terms of its paid service, does not use it to improve its products (including training AI models). Google may keep it for a limited period to detect misuse and to meet legal obligations. See the Gemini API Additional Terms of Service (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
   <li>To confirm that a request comes from the genuine App, the App uses Firebase App Check (Google Play Integrity). In this process, information about whether your device and the App are genuine is passed to Google.</li>
+  <li>Whether this feature is turned on and its usage limits are set by a settings file published by the developer (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>). The App downloads it when the App starts or comes back to the foreground and when you open the import screen, whether or not you are signed in. The request contains no information about you. The file is published on GitHub Pages, so information needed for the connection, such as your IP address, may be passed to GitHub when it is downloaded.</li>
   <li>Usage counts (uses that day and that month, and uses earned by watching ads) are stored only on your device.</li>
   <li>Please do not put images or text containing sensitive information, such as ID numbers, passwords or financial details, into this feature.</li>
 </ul>
@@ -277,13 +280,13 @@
 </tbody></table></div>
 <p>The App may open the system "Add account" screen when no Google account is on the device; this is not a permission and the App does not read account data. To see whether the internet is reachable, the App may send a content-less request to Google's connectivity-check addresses (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). The App puts no user data or account information in this request. The App does not request location, contacts, camera, microphone or storage permissions.</p>
 <h2>4. Third-party services</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; account verification), Google Drive API (stores the sync and backup files in the app-data folder of your own Drive, only when you have turned on real-time sync or when you back up, restore or back up before a reset), Google AdMob (ads; collects the advertising ID and related data), Google User Messaging Platform (checks whether ad consent is required in your region and shows the ad consent screen where it is), Google Play Billing (payment for the Premium subscription and purchase checks), Firebase AI Logic (Gemini API; finds events in the image or text you choose, only when you use "Import from image or text" (2-7)), Firebase App Check with Google Play Integrity (confirms that requests come from the genuine App). All provided by Google LLC. GitHub Pages, provided by GitHub, Inc., serves the Premium allow-list file (2-6); the App puts no account information in that request. The App uses no other analytics or crash-reporting tools. All network traffic is encrypted with HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; account verification), Google Drive API (stores the sync and backup files in the app-data folder of your own Drive, only when you have turned on real-time sync, when you back up, restore or back up before a reset, or when you sign out (the backup before sign-out); to make sure the Drive permission belongs to the signed-in account, the App may ask Google Drive once for the email address of the account that granted the permission and compares it on your device; the address is not sent anywhere else or stored), Google AdMob (ads; collects the advertising ID and related data), Google User Messaging Platform (checks whether ad consent is required in your region and shows the ad consent screen where it is), Google Play Billing (payment for the Premium subscription and purchase checks), Firebase AI Logic (Gemini API; finds events in the image or text you choose, only when you use "Import from image or text" (2-7)), Firebase App Check with Google Play Integrity (confirms that requests come from the genuine App). All provided by Google LLC. GitHub Pages, provided by GitHub, Inc., serves the Premium allow-list file (2-6) and the import settings file (2-7); the App puts no account information in these requests. The App uses no other analytics or crash-reporting tools. All network traffic is encrypted with HTTPS.</p>
 <h2>5. Retention and deletion</h2>
 <ul>
-  <li>Account info on the device (email, name): removed when you <strong>sign out</strong>.</li>
-  <li>Calendar data on the device: stays after sign-out; removed when you <strong>uninstall the App</strong> or clear its data (Settings › Apps › forj. Calendar › Storage › Clear data).</li>
+  <li>Account info on the device (email, name): removed when you <strong>sign out</strong>. However, the value used to load the backup before sign-out again stays on the device, as described under "Calendar data on the device" below.</li>
+  <li>Calendar data on the device: when you <strong>sign out</strong> in the App, the App uploads the data on the device to the app-data folder of your own Google Drive as the backup-before-sign-out file and then deletes it from the device. When you sign in again with the same account on that device, the App loads it back. If the backup cannot be made, nothing is deleted and you are not signed out; if you choose "Sign out without backup", the data on the device is deleted without a backup. The data is also removed when you <strong>uninstall the App</strong> or clear its data (Settings › Apps › forj. Calendar › Storage › Clear data). To load the backup again, a value that identifies the account that uploaded it (the email address converted with SHA-256, not the address itself) stays on the device after sign-out; it is removed when that account signs in again and the backup is loaded, or when you uninstall the App or clear its data.</li>
   <li>Sync and backup files in Google Drive: delete them from your Google account — Google Drive (web) › Settings › <strong>Manage apps</strong> › forj. Calendar › <strong>Delete hidden app data</strong>. Turn off Settings › Data › <strong>Real-time sync</strong> in the App on all your devices first; if sync stays on, the file is created again at the next sync.</li>
-  <li>Items you delete in the App (including items erased by Reset): they disappear from the screen right away, but to tell your other devices about the deletion they remain in the App's storage on the device, hidden, together with the deletion time. Once a day while the App is running, the App permanently removes from the device the content of items deleted more than 90 days ago. This also applies if you do not use real-time sync or are signed out. However, so that deleted items do not reappear on your other devices, a deletion record containing only the item type, identifier and deletion time, without its content, stays on the device with no time limit. You can remove these records by uninstalling the App or clearing its data as described above. The sync and backup files in Google Drive contain deletion records with only the item type, identifier and deletion time, without the deleted item's content, and the deletion records in the sync file also stay there with no time limit (you can remove them with Delete hidden app data as described above). The backup file and the backup-before-reset file contain the deletion records that were on the device when the backup was made, and they stay there until the next backup overwrites the file.</li>
+  <li>Items you delete in the App (including items erased by Reset): they disappear from the screen right away, but to tell your other devices about the deletion they remain in the App's storage on the device, hidden, together with the deletion time. Once a day while the App is running, the App permanently removes from the device the content of items deleted more than 90 days ago. This also applies if you do not use real-time sync. However, so that deleted items do not reappear on your other devices, a deletion record containing only the item type, identifier and deletion time, without its content, stays on the device with no time limit. You can remove these records by uninstalling the App or clearing its data as described above. When you sign out, these deletion records are removed from the device too (they are included in the backup-before-sign-out file). The sync and backup files in Google Drive contain deletion records with only the item type, identifier and deletion time, without the deleted item's content, and the deletion records in the sync file also stay there with no time limit (you can remove them with Delete hidden app data as described above). The backup file, the backup-before-reset file and the backup-before-sign-out file contain the deletion records that were on the device when the backup was made, and they stay there until the next backup overwrites the file.</li>
   <li>The App does not use Android Auto Backup or device-to-device transfer. A reinstall starts empty; earlier data that you saved to Google Drive comes back only after you sign in and choose "Restore" in Settings › Data or turn on "Real-time sync".</li>
   <li>The developer stores no user data on any server, so there is no data to request deletion of from the developer. However, if the developer has granted Premium to your account, a converted value of your email address is in the allow-list (2-6); to have it removed from the list, contact the address below. Questions: xxvion.studio@gmail.com</li>
 </ul>
@@ -299,14 +302,14 @@
 <p><strong>forj. Calendar</strong>（以下「本アプリ」）は、ユーザーのプライバシーを尊重します。本ポリシーでは、本アプリがどのような情報を取り扱い、どこに保存し、どのように削除できるかを説明します。</p>
 <ul>
   <li>施行日：2026-11-11</li>
-  <li>最終更新日：2026-12-20</li>
+  <li>最終更新日：2027-01-01</li>
   <li>開発者：XXVION Studio</li>
   <li>お問い合わせ：xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. 概要</h2>
 <ul>
   <li>開発者は、ユーザーの情報を受け取ったり保存したりする<strong>サーバーを一切運営していません。</strong> ユーザーのカレンダーデータが開発者に送信されることはありません。</li>
-  <li>入力した内容（予定、ToDo など）は<strong>お使いのデバイス</strong>に保存され、リアルタイム同期をオンにするかバックアップを作成した場合は、<strong>ご自身の Google Drive のアプリ専用フォルダ</strong>にのみ保存されます。</li>
+  <li>入力した内容（予定、ToDo など）は<strong>お使いのデバイス</strong>に保存され、リアルタイム同期をオンにするか、バックアップを作成するか、ログアウトした場合は、<strong>ご自身の Google Drive のアプリ専用フォルダ</strong>にのみ保存されます。</li>
   <li>本アプリは、ご自身の Google Drive 内のほかのファイルにはアクセスできません（アプリデータフォルダのスコープのみを要求します）。</li>
   <li><strong>「画像・テキストから取り込む」</strong>機能を使うときに限り、選んだ画像またはテキストが、予定を探すために Google の AI サービスへ送信されます（2-7）。この場合も、開発者がその内容を受け取ることはありません。</li>
 </ul>
@@ -320,15 +323,15 @@
 <ul>
   <li>「アカウント」画面で表示名を変更した場合、変更後の名前もお使いのデバイスにのみ保存され、ログアウトすると削除されます。</li>
   <li>本アプリは、プロフィール写真を使用することも保存することもありません。</li>
-  <li>本アプリは、ログイン用の認証トークン（ID トークン）を使用することも保存することもありません。Google Drive のアクセストークンは、リアルタイム同期、バックアップ、または復元を初めて使用するときに、別途同意をいただいたうえで発行されます。このトークンは Google Drive との通信にのみ使用され、デバイスのストレージに保存されることも、開発者に送信されることもありません。</li>
+  <li>本アプリは、ログイン用の認証トークン（ID トークン）を使用することも保存することもありません。Google Drive のアクセストークンは、リアルタイム同期、バックアップ、または復元を初めて使用するとき、あるいは Drive の権限がまだない状態でログアウトするとき（ログアウト前のバックアップを作成するため）に、別途同意をいただいたうえで発行されます。このトークンは Google Drive との通信にのみ使用され、デバイスのストレージに保存されることも、開発者に送信されることもありません。</li>
   <li>これらの情報は開発者に送信されません。</li>
 </ul>
 <h3>2-2. 入力した内容</h3>
-<p>予定（タイトル、日時、繰り返しルール、場所、メモ、通知、完了状態）、ToDo（タイトル、日時、繰り返しルール、場所、メモ、通知、完了状態）、グループ（名前、色）、プロジェクト（名前、色、メモ、期間、アーカイブと表示の設定）、入力した場所（名前）。</p>
+<p>予定（タイトル、日時、繰り返しルール、場所、メモ、通知、完了状態）、ToDo（タイトル、日時、繰り返しルール、場所、メモ、通知、完了状態）、グループ（名前、色）、プロジェクト（名前、色、メモ、期間、アーカイブと表示の設定）、入力した場所（名前）、予定に一緒に参加する人（入力した名前）。</p>
 <ul>
   <li>お使いのデバイス上の、本アプリ専用のストレージに保存されます。</li>
-  <li><strong>リアルタイム同期</strong>をオンにするか<strong>バックアップ</strong>を作成すると、ご自身の Google Drive のアプリデータフォルダにファイル（同期ファイル 1 つ、バックアップファイル 1 つ、初期化時に作成される初期化前バックアップファイル 1 つ）として保存されます。これらのファイルには、デバイスを区別するために本アプリが生成するランダムな<strong>デバイス識別子</strong>も含まれます。アプリの設定（2-3）とアカウント情報（2-1）は、これらのファイルに含まれません。</li>
-  <li>以前のバージョンで人物（名前）を登録していた場合、それらがお使いのデバイスと上記のファイルに残っていることがあります。現在のバージョンには人物を入力する画面はありません。「初期化」の「人物」項目で削除できます。</li>
+  <li><strong>リアルタイム同期</strong>をオンにするか、<strong>バックアップ</strong>を作成するか、ログアウトすると、ご自身の Google Drive のアプリデータフォルダにファイル（同期ファイル 1 つ、バックアップファイル 1 つ、初期化時に作成される初期化前バックアップファイル 1 つ、ログアウト時に作成されるログアウト前バックアップファイルがデバイスごとに 1 つ）として保存されます。これらのファイルには、デバイスを区別するために本アプリが生成するランダムな<strong>デバイス識別子</strong>も含まれます。ログアウト前バックアップファイルは、ファイル名にもこのデバイス識別子が含まれます。アプリの設定（2-3）とアカウント情報（2-1）は、これらのファイルに含まれません。</li>
+  <li>予定には、一緒に参加する人の名前を入れることができます。ユーザーが自分で入力するか、「画像・テキストから取り込む」（2-7）が見つけた名前をユーザーが確認して保存します。これらの名前はお使いのデバイスと上記のファイルに保存され、「初期化」の「人物」項目で削除できます。</li>
   <li>予定と ToDo の通知およびホーム画面ウィジェットは、お使いのデバイスに保存されている予定と ToDo のタイトルや関連する詳細を、デバイスの画面（通知、ホーム画面）に表示します。</li>
   <li>開発者はこの内容にアクセスできません。</li>
 </ul>
@@ -353,8 +356,9 @@
   <li>画像は Android の写真選択ツール、またはほかのアプリの共有メニューから受け取ります。本アプリは選んだ 1 件だけを読み取り、ストレージ（写真）の権限は要求しません。</li>
   <li>本アプリは送信した画像やテキストを保管しません。見つかった予定のうち、ユーザーが確認して保存したものだけが、予定（2-2）としてデバイスに保存されます。</li>
   <li>開発者は、送信された画像、テキスト、その結果を受け取ることも保存することもありません。</li>
-  <li>Google はこの内容を結果の生成に使用し、有料サービスの規約に基づき、自社製品の改善（AI モデルの学習を含む）には使用しません。ただし、不正利用の検出と法的義務の遵守のために、限られた期間保持することがあります。詳しくは Gemini API 追加利用規約（<a href="https://ai.google.dev/gemini-api/terms）をご覧ください。">https://ai.google.dev/gemini-api/terms）をご覧ください。</a></li>
+  <li>Google はこの内容を結果の生成に使用し、有料サービスの規約に基づき、自社製品の改善（AI モデルの学習を含む）には使用しません。ただし、不正利用の検出と法的義務の遵守のために、限られた期間保持することがあります。詳しくは Gemini API 追加利用規約 (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>) をご覧ください。</li>
   <li>リクエストが正規のアプリからのものかどうかを確認するために、Firebase App Check（Google Play Integrity）を使用します。この過程で、デバイスとアプリが正規のものかどうかに関する情報が Google に渡されます。</li>
+  <li>この機能を有効にするかどうかと利用回数の上限は、開発者が公開している設定ファイル (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) で決まります。本アプリは、ログインしているかどうかにかかわらず、起動時またはフォアグラウンドに戻ったとき、および取り込み画面を開いたときに、このファイルをダウンロードします。このリクエストにユーザーの情報は含まれません。このファイルは GitHub Pages で公開されているため、ダウンロードの際に、IP アドレスなど接続に必要な情報が GitHub に渡されることがあります。</li>
   <li>利用回数（その日・その月に使った回数、広告の視聴で得た回数）は、お使いのデバイスにのみ保存されます。</li>
   <li>身分証明書の番号、パスワード、金融情報など、機微な内容を含む画像やテキストは、この機能に入れないでください。</li>
 </ul>
@@ -372,13 +376,13 @@
 </tbody></table></div>
 <p>デバイスに Google アカウントがない場合、本アプリはシステムの「アカウントを追加」画面を開くことがあります。これは権限ではなく、本アプリがアカウントデータを読み取ることはありません。インターネットに接続できるかどうかを確認するため、本アプリは Google の接続確認用アドレス（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）に内容のないリクエストを送信することがあります。本アプリは、このリクエストにユーザーデータやアカウント情報を含めません。本アプリは、位置情報、連絡先、カメラ、マイク、ストレージの権限を要求しません。</p>
 <h2>4. 第三者サービス</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager。アカウントの確認）、Google Drive API（同期ファイルとバックアップファイルをご自身の Drive のアプリデータフォルダに保存。リアルタイム同期をオンにしている場合、またはバックアップ、復元、初期化前のバックアップを行う場合のみ）、Google AdMob（広告。広告 ID および関連データを収集）、Google User Messaging Platform（お住まいの地域で広告の同意が必要かどうかを確認し、必要な地域では広告の同意画面を表示）、Google Play Billing（プレミアムの定期購入の支払いと購入の確認）、Firebase AI Logic（Gemini API。選んだ画像・テキストから予定を探します。「画像・テキストから取り込む」を使うときのみ（2-7））、Firebase App Check と Google Play Integrity（リクエストが正規のアプリからのものかどうかを確認）。いずれも Google LLC が提供しています。GitHub, Inc. が提供する GitHub Pages は、プレミアム許可リストファイル（2-6）を配信します。本アプリは、このリクエストにアカウント情報を含めません。本アプリは、これら以外の分析ツールやクラッシュレポートツールを使用していません。すべてのネットワーク通信は HTTPS で暗号化されます。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager。アカウントの確認）、Google Drive API（同期ファイルとバックアップファイルをご自身の Drive のアプリデータフォルダに保存。リアルタイム同期をオンにしている場合、バックアップ、復元、初期化前のバックアップを行う場合、およびログアウトする場合（ログアウト前のバックアップ）のみ。Drive の権限がログイン中のアカウントのものであることを確かめるため、本アプリは、権限を付与したアカウントのメールアドレスを Google Drive に 1 回問い合わせ、デバイス上で照合することがあります。このアドレスがほかの場所に送信されたり保存されたりすることはありません）、Google AdMob（広告。広告 ID および関連データを収集）、Google User Messaging Platform（お住まいの地域で広告の同意が必要かどうかを確認し、必要な地域では広告の同意画面を表示）、Google Play Billing（プレミアムの定期購入の支払いと購入の確認）、Firebase AI Logic（Gemini API。選んだ画像・テキストから予定を探します。「画像・テキストから取り込む」を使うときのみ（2-7））、Firebase App Check と Google Play Integrity（リクエストが正規のアプリからのものかどうかを確認）。いずれも Google LLC が提供しています。GitHub, Inc. が提供する GitHub Pages は、プレミアム許可リストファイル（2-6）と取り込みの設定ファイル（2-7）を配信します。本アプリは、これらのリクエストにアカウント情報を含めません。本アプリは、これら以外の分析ツールやクラッシュレポートツールを使用していません。すべてのネットワーク通信は HTTPS で暗号化されます。</p>
 <h2>5. 保存期間と削除</h2>
 <ul>
-  <li>デバイス上のアカウント情報（メールアドレス、名前）：<strong>ログアウト</strong>すると削除されます。</li>
-  <li>デバイス上のカレンダーデータ：ログアウト後も残ります。<strong>本アプリをアンインストール</strong>するか、データを削除（設定 › アプリ › forj. Calendar › ストレージ › データを削除）すると削除されます。</li>
+  <li>デバイス上のアカウント情報（メールアドレス、名前）：<strong>ログアウト</strong>すると削除されます。ただし、ログアウト前のバックアップを再び読み込むための値は、下記の「デバイス上のカレンダーデータ」に記載のとおり残ります。</li>
+  <li>デバイス上のカレンダーデータ：本アプリで<strong>ログアウト</strong>すると、本アプリはデバイス上のデータをログアウト前バックアップファイルとしてご自身の Google Drive のアプリデータフォルダにアップロードしたうえで、デバイスから削除します。そのデバイスで同じアカウントにもう一度ログインすると、データが再び読み込まれます。バックアップを作成できない場合は、何も削除されず、ログアウトも行われません。「バックアップせずにログアウト」を選んだ場合は、デバイス上のデータがバックアップなしで削除されます。<strong>本アプリをアンインストール</strong>するか、データを削除（設定 › アプリ › forj. Calendar › ストレージ › データを削除）した場合も削除されます。バックアップを再び読み込めるよう、アップロードしたアカウントを識別する値（メールアドレスを SHA-256 で変換した値で、アドレスそのものではありません）は、ログアウト後もデバイスに残ります。この値は、そのアカウントでもう一度ログインしてバックアップが読み込まれたとき、または本アプリのアンインストールやデータの削除によって削除されます。</li>
   <li>Google Drive 内の同期ファイルとバックアップファイル：ご自身の Google アカウントから削除してください：Google Drive（ウェブ）› 設定 › <strong>アプリの管理</strong> › forj. Calendar › <strong>非表示のアプリデータを削除</strong>（Delete hidden app data）。先に、すべてのデバイスで本アプリの設定 › データ › <strong>リアルタイム同期</strong>をオフにしてください。オンのまま削除すると、次の同期でファイルが再び作成されます。</li>
-  <li>本アプリ内で削除した項目（「初期化」で消去した項目を含む）：画面からはすぐに消えますが、ほかのデバイスに削除を伝えるため、削除時刻とともに、非表示の状態でデバイス上の本アプリのストレージに残ります。本アプリは実行中に 1 日に 1 回、削除から 90 日を超えた項目の内容をデバイスから完全に削除します。リアルタイム同期を使用していない場合やログアウトしている場合も同じです。ただし、削除した項目がほかのデバイスで再び表示されないよう、内容を含まず項目の種類、識別子、削除時刻のみを記録した削除の記録は、期間の制限なくデバイスに残ります。この記録は、上記のとおり本アプリをアンインストールするかデータを削除することで削除できます。 Google Drive 内の同期ファイルとバックアップファイルには、削除した項目の内容を含まず、項目の種類、識別子、削除時刻のみを記録した削除の記録が含まれ、同期ファイル内の削除の記録も期間の制限なく残ります（上記の「非表示のアプリデータを削除」で削除できます）。バックアップファイルと初期化前バックアップファイルには、バックアップ作成時にデバイスにあった削除の記録が含まれ、次のバックアップでファイルが上書きされるまで残ります。</li>
+  <li>本アプリ内で削除した項目（「初期化」で消去した項目を含む）：画面からはすぐに消えますが、ほかのデバイスに削除を伝えるため、削除時刻とともに、非表示の状態でデバイス上の本アプリのストレージに残ります。本アプリは実行中に 1 日に 1 回、削除から 90 日を超えた項目の内容をデバイスから完全に削除します。リアルタイム同期を使用していない場合も同じです。ただし、削除した項目がほかのデバイスで再び表示されないよう、内容を含まず項目の種類、識別子、削除時刻のみを記録した削除の記録は、期間の制限なくデバイスに残ります。この記録は、上記のとおり本アプリをアンインストールするかデータを削除することで削除できます。ログアウトすると、この削除の記録もデバイスから削除されます（ログアウト前バックアップファイルには含まれます）。 Google Drive 内の同期ファイルとバックアップファイルには、削除した項目の内容を含まず、項目の種類、識別子、削除時刻のみを記録した削除の記録が含まれ、同期ファイル内の削除の記録も期間の制限なく残ります（上記の「非表示のアプリデータを削除」で削除できます）。バックアップファイル、初期化前バックアップファイル、ログアウト前バックアップファイルには、バックアップ作成時にデバイスにあった削除の記録が含まれ、次のバックアップでファイルが上書きされるまで残ります。</li>
   <li>本アプリは Android Auto Backup やデバイス間のデータ転送を使用しません。再インストールすると空の状態で始まります。Google Drive に保存していた以前のデータは、ログインしたうえで、設定 › データで「復元」を選ぶか「リアルタイム同期」をオンにした場合にのみ戻ります。</li>
   <li>開発者はいかなるサーバーにもユーザーデータを保存していないため、開発者に削除を依頼するデータはありません。ただし、開発者がお使いのアカウントにプレミアムを付与している場合は、メールアドレスを変換した値が許可リスト（2-6）に含まれています。リストからの削除をご希望の場合は、下記のアドレスまでご連絡ください。ご質問：xxvion.studio@gmail.com</li>
 </ul>
@@ -394,14 +398,14 @@
 <p><strong>forj. Calendar</strong>（以下简称“本应用”）尊重你的隐私。本政策说明本应用处理哪些信息、这些信息存储在何处，以及如何删除这些信息。</p>
 <ul>
   <li>生效日期：2026-11-11</li>
-  <li>最后更新日期：2026-12-20</li>
+  <li>最后更新日期：2027-01-01</li>
   <li>开发者：XXVION Studio</li>
   <li>联系方式：xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. 摘要</h2>
 <ul>
   <li>开发者<strong>不运营任何服务器</strong>来接收或存储你的信息。你的日历数据绝不会发送给开发者。</li>
-  <li>你输入的内容（日程、待办等）存储在<strong>你的设备上</strong>；如果开启实时同步或进行备份，则仅存储在<strong>你自己的 Google Drive 的应用专用文件夹</strong>中。</li>
+  <li>你输入的内容（日程、待办等）存储在<strong>你的设备上</strong>；如果开启实时同步、进行备份或退出登录，则仅存储在<strong>你自己的 Google Drive 的应用专用文件夹</strong>中。</li>
   <li>本应用无法访问你的 Google Drive 中的任何其他文件（仅请求应用数据文件夹的权限范围）。</li>
   <li>仅当你使用<strong>“从图片或文字导入”</strong>功能时，你选择的图片或文字才会发送到 Google 的 AI 服务，用于从中查找日程（2-7）。此时开发者同样不会收到这些内容。</li>
 </ul>
@@ -415,15 +419,15 @@
 <ul>
   <li>如果你在“账号”界面更改显示名称，更改后的名称同样仅存储在你的设备上，并在退出登录时移除。</li>
   <li>本应用不使用也不存储你的个人资料照片。</li>
-  <li>本应用不使用也不存储登录用的身份验证令牌（ID 令牌）。Google Drive 访问令牌在你首次使用实时同步、备份或恢复时，经你另行同意后签发；该令牌仅用于与 Google Drive 通信，不会保存到设备存储空间，也不会发送给开发者。</li>
+  <li>本应用不使用也不存储登录用的身份验证令牌（ID 令牌）。Google Drive 访问令牌在你首次使用实时同步、备份或恢复时，或在尚无 Drive 权限的情况下退出登录时（为了创建退出登录前的备份），经你另行同意后签发；该令牌仅用于与 Google Drive 通信，不会保存到设备存储空间，也不会发送给开发者。</li>
   <li>这些信息不会发送给开发者。</li>
 </ul>
 <h3>2-2. 你输入的内容</h3>
-<p>日程（标题、日期和时间、重复规则、地点、备注、提醒、完成状态）、待办（标题、日期和时间、重复规则、地点、备注、提醒、完成状态）、分组（名称、颜色）、项目（名称、颜色、备注、期间、归档和显示选项），以及你输入的地点（名称）。</p>
+<p>日程（标题、日期和时间、重复规则、地点、备注、提醒、完成状态）、待办（标题、日期和时间、重复规则、地点、备注、提醒、完成状态）、分组（名称、颜色）、项目（名称、颜色、备注、期间、归档和显示选项）、你输入的地点（名称），以及一同参加日程的人（你输入的姓名）。</p>
 <ul>
   <li>存储在你设备上本应用的私有存储空间中。</li>
-  <li>如果开启<strong>实时同步</strong>或进行<strong>备份</strong>，这些内容会以文件形式（一个同步文件、一个备份文件，以及重置时创建的一个重置前备份文件）保存在你自己的 Google Drive 的应用数据文件夹中。这些文件还包含本应用为区分设备而生成的随机<strong>设备标识符</strong>。应用设置（2-3）和账号信息（2-1）不包含在这些文件中。</li>
-  <li>如果你在早期版本中登记过人物（姓名），这些人物可能仍保留在你的设备和上述文件中。当前版本没有输入人物的界面；你可以通过“重置”中的“人物”项将其删除。</li>
+  <li>如果开启<strong>实时同步</strong>、进行<strong>备份</strong>或退出登录，这些内容会以文件形式（一个同步文件、一个备份文件、重置时创建的一个重置前备份文件，以及退出登录时创建的退出登录前备份文件，每台设备一个）保存在你自己的 Google Drive 的应用数据文件夹中。这些文件还包含本应用为区分设备而生成的随机<strong>设备标识符</strong>。退出登录前备份文件的文件名中也包含该设备标识符。应用设置（2-3）和账号信息（2-1）不包含在这些文件中。</li>
+  <li>你可以在日程中填写一同参加的人的姓名。这些姓名由你自行输入，或由“从图片或文字导入”（2-7）找出并经你确认后保存。它们存储在你的设备和上述文件中；你可以通过“重置”中的“人物”项将其删除。</li>
   <li>日程和待办的通知以及主屏幕小组件会在设备屏幕（通知、主屏幕）上显示存储在你设备上的日程和待办的标题及相关详情。</li>
   <li>开发者无法访问这些内容。</li>
 </ul>
@@ -448,8 +452,9 @@
   <li>图片来自 Android 照片选择器或其他应用的分享菜单；本应用只读取你选择的那一项，不会请求存储（照片）权限。</li>
   <li>本应用不会保留你发送的图片或文字。只有你在核对后保存的日程，才会作为日程（2-2）保存在你的设备上。</li>
   <li>开发者不会收到或存储这些图片、文字及其结果。</li>
-  <li>Google 会使用这些内容生成结果；根据其付费服务条款，Google 不会将其用于改进自身产品（包括训练 AI 模型）。但为了检测滥用行为和履行法律义务，Google 可能会在有限的期限内保留这些内容。详情请参阅 Gemini API 附加服务条款（<a href="https://ai.google.dev/gemini-api/terms）。">https://ai.google.dev/gemini-api/terms）。</a></li>
+  <li>Google 会使用这些内容生成结果；根据其付费服务条款，Google 不会将其用于改进自身产品（包括训练 AI 模型）。但为了检测滥用行为和履行法律义务，Google 可能会在有限的期限内保留这些内容。详情请参阅 Gemini API 附加服务条款 (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>)。</li>
   <li>为确认请求来自正版应用，本应用使用 Firebase App Check（Google Play Integrity）。在此过程中，有关你的设备和应用是否为正版的信息会传送给 Google。</li>
+  <li>此功能是否开启及其使用次数上限，由开发者发布的配置文件 (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) 决定。无论你是否已登录，本应用都会在启动或返回前台时以及你打开导入界面时下载该文件。该请求不包含任何用户信息。该文件发布在 GitHub Pages 上，因此下载时，连接所需的信息（例如你的 IP 地址）可能会传递给 GitHub。</li>
   <li>使用次数（当天和当月的使用次数，以及通过观看广告获得的次数）仅保存在你的设备上。</li>
   <li>请勿将包含身份证件号码、密码或金融信息等敏感内容的图片或文字放入此功能。</li>
 </ul>
@@ -467,13 +472,13 @@
 </tbody></table></div>
 <p>当设备上没有 Google 账号时，本应用可能会打开系统的“添加帐号”界面；这不是一项权限，本应用也不会读取账号数据。为了确认能否连接互联网，本应用可能会向 Google 的连接检查地址（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）发送不含内容的请求。本应用不会在该请求中加入任何用户数据或账号信息。本应用不请求位置、通讯录、相机、麦克风或存储权限。</p>
 <h2>4. 第三方服务</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager；账号验证）、Google Drive API（将同步和备份文件存储在你自己的 Drive 的应用数据文件夹中，仅在你已开启实时同步或进行备份、恢复、重置前备份时）、Google AdMob（广告；收集广告 ID 及相关数据）、Google User Messaging Platform（检查你所在的地区是否需要广告同意，并在需要的地区显示广告同意界面）、Google Play Billing（高级版订阅的付款和购买核对）、Firebase AI Logic（Gemini API；从你选择的图片或文字中查找日程，仅在你使用“从图片或文字导入”时（2-7））、Firebase App Check 与 Google Play Integrity（确认请求来自正版应用）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用于提供高级版许可名单文件（2-6）；本应用不会在该请求中加入账号信息。本应用不使用任何其他分析或崩溃报告工具。所有网络流量均通过 HTTPS 加密。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager；账号验证）、Google Drive API（将同步和备份文件存储在你自己的 Drive 的应用数据文件夹中，仅在你已开启实时同步，进行备份、恢复、重置前备份，或退出登录（退出登录前备份）时；为确认 Drive 权限属于已登录的账号，本应用可能会向 Google Drive 询问一次授予该权限的账号的电子邮件地址，并在你的设备上进行比对，该地址不会发送到其他任何地方，也不会被存储）、Google AdMob（广告；收集广告 ID 及相关数据）、Google User Messaging Platform（检查你所在的地区是否需要广告同意，并在需要的地区显示广告同意界面）、Google Play Billing（高级版订阅的付款和购买核对）、Firebase AI Logic（Gemini API；从你选择的图片或文字中查找日程，仅在你使用“从图片或文字导入”时（2-7））、Firebase App Check 与 Google Play Integrity（确认请求来自正版应用）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用于提供高级版许可名单文件（2-6）和导入功能的配置文件（2-7）；本应用不会在这些请求中加入账号信息。本应用不使用任何其他分析或崩溃报告工具。所有网络流量均通过 HTTPS 加密。</p>
 <h2>5. 保留和删除</h2>
 <ul>
-  <li>设备上的账号信息（电子邮件、姓名）：<strong>退出登录</strong>后即被移除。</li>
-  <li>设备上的日历数据：退出登录后仍会保留；<strong>卸载本应用</strong>或清除其数据（设置 › 应用 › forj. Calendar › 存储 › 清除数据）后即被移除。</li>
+  <li>设备上的账号信息（电子邮件、姓名）：<strong>退出登录</strong>后即被移除。但用于重新载入退出登录前备份的值会按下文“设备上的日历数据”所述保留。</li>
+  <li>设备上的日历数据：当你在本应用内<strong>退出登录</strong>时，本应用会将设备上的数据作为退出登录前备份文件上传到你自己的 Google Drive 的应用数据文件夹，然后将其从设备上删除。在该设备上用同一账号重新登录后，这些数据会重新载入。如果无法完成备份，则不会删除任何内容，也不会退出登录；如果你选择“不备份直接退出”，设备上的数据将在没有备份的情况下被删除。<strong>卸载本应用</strong>或清除其数据（设置 › 应用 › forj. Calendar › 存储 › 清除数据）后，数据同样会被移除。为了能重新载入该备份，用于识别上传备份的账号的值（电子邮件地址经 SHA-256 转换后得到的值，而非地址本身）在退出登录后仍会保留在设备上；当该账号重新登录并载入备份后，或者卸载本应用、清除其数据后，该值即被移除。</li>
   <li>Google Drive 中的同步和备份文件：请从你的 Google 账号中删除：Google Drive（网页版）› 设置 › <strong>管理应用</strong> › forj. Calendar › <strong>删除隐藏的应用数据</strong>（Delete hidden app data）。请先在所有设备上关闭本应用的设置 › 数据 › <strong>实时同步</strong>；如果保持开启就删除，下次同步时文件会重新生成。</li>
-  <li>你在本应用内删除的项目（包括通过“重置”清除的项目）：它们会立即从界面上消失，但为了将删除操作告知你的其他设备，它们会连同删除时间一起以隐藏状态保留在设备上本应用的存储空间中。本应用在运行期间每天一次从设备上永久移除删除已超过 90 天的项目的内容。即使你不使用实时同步或已退出登录，也是如此。但为了避免已删除的项目在你的其他设备上重新出现，只包含项目类型、标识符和删除时间、不含内容的删除记录会无限期保留在设备上。你可以按上文所述卸载本应用或清除其数据来移除这些记录。 Google Drive 中的同步和备份文件包含只记录项目类型、标识符和删除时间、不含已删除项目内容的删除记录，并且同步文件中的删除记录也会无限期保留（可按上文所述通过“删除隐藏的应用数据”移除）。备份文件和重置前备份文件包含进行备份时设备上的删除记录，这些记录会一直保留到下一次备份覆盖该文件为止。</li>
+  <li>你在本应用内删除的项目（包括通过“重置”清除的项目）：它们会立即从界面上消失，但为了将删除操作告知你的其他设备，它们会连同删除时间一起以隐藏状态保留在设备上本应用的存储空间中。本应用在运行期间每天一次从设备上永久移除删除已超过 90 天的项目的内容。即使你不使用实时同步，也是如此。但为了避免已删除的项目在你的其他设备上重新出现，只包含项目类型、标识符和删除时间、不含内容的删除记录会无限期保留在设备上。你可以按上文所述卸载本应用或清除其数据来移除这些记录。退出登录时，这些删除记录也会从设备上移除（它们包含在退出登录前备份文件中）。 Google Drive 中的同步和备份文件包含只记录项目类型、标识符和删除时间、不含已删除项目内容的删除记录，并且同步文件中的删除记录也会无限期保留（可按上文所述通过“删除隐藏的应用数据”移除）。备份文件、重置前备份文件和退出登录前备份文件包含进行备份时设备上的删除记录，这些记录会一直保留到下一次备份覆盖该文件为止。</li>
   <li>本应用不使用 Android Auto Backup 或设备间数据迁移。重新安装后会从空白状态开始；你保存到 Google Drive 的早期数据，只有在你登录并在设置 › 数据中选择“恢复”或开启“实时同步”后才会恢复。</li>
   <li>开发者不在任何服务器上存储用户数据，因此没有可向开发者请求删除的数据。但是，如果开发者已向你的账号授予高级版，你的电子邮件地址的转换值会包含在许可名单（2-6）中；如需从名单中移除，请联系下方的地址。如有疑问：xxvion.studio@gmail.com</li>
 </ul>
@@ -489,14 +494,14 @@
 <p><strong>forj. Calendar</strong>（以下稱「本應用程式」）尊重你的隱私。本政策說明本應用程式處理哪些資訊、這些資訊儲存在何處，以及如何刪除這些資訊。</p>
 <ul>
   <li>生效日期：2026-11-11</li>
-  <li>最後更新日期：2026-12-20</li>
+  <li>最後更新日期：2027-01-01</li>
   <li>開發者：XXVION Studio</li>
   <li>聯絡方式：xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. 摘要</h2>
 <ul>
   <li>開發者<strong>未營運任何伺服器</strong>來接收或儲存你的資訊。你的行事曆資料絕不會傳送給開發者。</li>
-  <li>你輸入的內容（行程、待辦等）儲存在<strong>你的裝置上</strong>；如果開啟即時同步或進行備份，則僅儲存在<strong>你自己的 Google Drive 的應用程式專用資料夾</strong>中。</li>
+  <li>你輸入的內容（行程、待辦等）儲存在<strong>你的裝置上</strong>；如果開啟即時同步、進行備份或登出，則僅儲存在<strong>你自己的 Google Drive 的應用程式專用資料夾</strong>中。</li>
   <li>本應用程式無法存取你的 Google Drive 中的任何其他檔案（僅要求應用程式資料資料夾的權限範圍）。</li>
   <li>只有在你使用<strong>「從圖片或文字匯入」</strong>功能時，你選擇的圖片或文字才會傳送到 Google 的 AI 服務，用於從中尋找行程（2-7）。此時開發者同樣不會收到這些內容。</li>
 </ul>
@@ -510,15 +515,15 @@
 <ul>
   <li>如果你在「帳戶」畫面變更顯示名稱，變更後的名稱同樣僅儲存在你的裝置上，並在登出時移除。</li>
   <li>本應用程式不使用也不儲存你的個人資料相片。</li>
-  <li>本應用程式不使用也不儲存登入用的驗證權杖（ID 權杖）。Google Drive 存取權杖會在你首次使用即時同步、備份或還原時，經你另行同意後核發；該權杖僅用於與 Google Drive 通訊，不會儲存到裝置儲存空間，也不會傳送給開發者。</li>
+  <li>本應用程式不使用也不儲存登入用的驗證權杖（ID 權杖）。Google Drive 存取權杖會在你首次使用即時同步、備份或還原時，或在尚無 Drive 權限的情況下登出時（為了建立登出前的備份），經你另行同意後核發；該權杖僅用於與 Google Drive 通訊，不會儲存到裝置儲存空間，也不會傳送給開發者。</li>
   <li>這些資訊不會傳送給開發者。</li>
 </ul>
 <h3>2-2. 你輸入的內容</h3>
-<p>行程（標題、日期和時間、重複規則、地點、備註、提醒、完成狀態）、待辦（標題、日期和時間、重複規則、地點、備註、提醒、完成狀態）、群組（名稱、顏色）、專案（名稱、顏色、備註、期間、封存和顯示選項），以及你輸入的地點（名稱）。</p>
+<p>行程（標題、日期和時間、重複規則、地點、備註、提醒、完成狀態）、待辦（標題、日期和時間、重複規則、地點、備註、提醒、完成狀態）、群組（名稱、顏色）、專案（名稱、顏色、備註、期間、封存和顯示選項）、你輸入的地點（名稱），以及一同參加行程的人（你輸入的姓名）。</p>
 <ul>
   <li>儲存在你裝置上本應用程式的私人儲存空間中。</li>
-  <li>如果開啟<strong>即時同步</strong>或進行<strong>備份</strong>，這些內容會以檔案形式（一個同步檔案、一個備份檔案，以及重設時建立的一個重設前備份檔案）儲存在你自己的 Google Drive 的應用程式資料資料夾中。這些檔案還包含本應用程式為區分裝置而產生的隨機<strong>裝置識別碼</strong>。應用程式設定（2-3）和帳戶資訊（2-1）不包含在這些檔案中。</li>
-  <li>如果你在舊版本中登錄過人物（姓名），這些人物可能仍保留在你的裝置和上述檔案中。目前的版本沒有輸入人物的畫面；你可以透過「重設」中的「人物」項目將其刪除。</li>
+  <li>如果開啟<strong>即時同步</strong>、進行<strong>備份</strong>或登出，這些內容會以檔案形式（一個同步檔案、一個備份檔案、重設時建立的一個重設前備份檔案，以及登出時建立的登出前備份檔案，每部裝置一個）儲存在你自己的 Google Drive 的應用程式資料資料夾中。這些檔案還包含本應用程式為區分裝置而產生的隨機<strong>裝置識別碼</strong>。登出前備份檔案的檔案名稱中也包含該裝置識別碼。應用程式設定（2-3）和帳戶資訊（2-1）不包含在這些檔案中。</li>
+  <li>你可以在行程中填寫一同參加的人的姓名。這些姓名由你自行輸入，或由「從圖片或文字匯入」（2-7）找出並經你確認後儲存。它們儲存在你的裝置和上述檔案中；你可以透過「重設」中的「人物」項目將其刪除。</li>
   <li>行程和待辦的通知以及主畫面小工具會在裝置螢幕（通知、主畫面）上顯示儲存在你裝置上的行程和待辦的標題及相關詳細資料。</li>
   <li>開發者無法存取這些內容。</li>
 </ul>
@@ -543,8 +548,9 @@
   <li>圖片來自 Android 相片挑選工具或其他應用程式的分享選單；本應用程式只會讀取你選擇的那一項，不會要求儲存空間（相片）權限。</li>
   <li>本應用程式不會保留你傳送的圖片或文字。只有你在確認後儲存的行程，才會作為行程（2-2）儲存在你的裝置上。</li>
   <li>開發者不會收到或儲存這些圖片、文字及其結果。</li>
-  <li>Google 會使用這些內容產生結果；根據其付費服務條款，Google 不會將其用於改善自家產品（包括訓練 AI 模型）。但為了偵測濫用行為和履行法律義務，Google 可能會在有限的期間內保留這些內容。詳情請參閱 Gemini API 附加服務條款（<a href="https://ai.google.dev/gemini-api/terms）。">https://ai.google.dev/gemini-api/terms）。</a></li>
+  <li>Google 會使用這些內容產生結果；根據其付費服務條款，Google 不會將其用於改善自家產品（包括訓練 AI 模型）。但為了偵測濫用行為和履行法律義務，Google 可能會在有限的期間內保留這些內容。詳情請參閱 Gemini API 附加服務條款 (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>)。</li>
   <li>為確認要求來自正版應用程式，本應用程式使用 Firebase App Check（Google Play Integrity）。在此過程中，有關你的裝置和應用程式是否為正版的資訊會傳送給 Google。</li>
+  <li>此功能是否開啟及其使用次數上限，由開發者發布的設定檔 (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) 決定。無論你是否已登入，本應用程式都會在啟動或回到前景時以及你開啟匯入畫面時下載該檔案。該要求不包含任何使用者資訊。該檔案發布在 GitHub Pages 上，因此下載時，連線所需的資訊（例如你的 IP 位址）可能會傳遞給 GitHub。</li>
   <li>使用次數（當天和當月的使用次數，以及透過觀看廣告獲得的次數）只會儲存在你的裝置上。</li>
   <li>請勿將包含身分證件號碼、密碼或金融資訊等敏感內容的圖片或文字放入此功能。</li>
 </ul>
@@ -562,13 +568,13 @@
 </tbody></table></div>
 <p>當裝置上沒有 Google 帳戶時，本應用程式可能會開啟系統的「新增帳戶」畫面；這不是一項權限，本應用程式也不會讀取帳戶資料。為了確認能否連上網際網路，本應用程式可能會向 Google 的連線檢查位址（<code>connectivitycheck.gstatic.com/generate_204</code>、<code>www.google.com/generate_204</code>）傳送不含內容的要求。本應用程式不會在該要求中加入任何使用者資料或帳戶資訊。本應用程式不要求位置、聯絡人、相機、麥克風或儲存空間權限。</p>
 <h2>4. 第三方服務</h2>
-<p>Google Sign-In（Google Identity Services / Credential Manager；帳戶驗證）、Google Drive API（將同步和備份檔案儲存在你自己的 Drive 的應用程式資料資料夾中，僅在你已開啟即時同步或進行備份、還原、重設前備份時）、Google AdMob（廣告；收集廣告 ID 及相關資料）、Google User Messaging Platform（檢查你所在的地區是否需要廣告同意，並在需要的地區顯示廣告同意畫面）、Google Play Billing（進階版訂閱的付款和購買確認）、Firebase AI Logic（Gemini API；從你選擇的圖片或文字中尋找行程，只有在你使用「從圖片或文字匯入」時（2-7））、Firebase App Check 與 Google Play Integrity（確認要求來自正版應用程式）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用於提供進階版許可名單檔案（2-6）；本應用程式不會在該要求中加入帳戶資訊。本應用程式不使用任何其他分析或當機回報工具。所有網路流量均透過 HTTPS 加密。</p>
+<p>Google Sign-In（Google Identity Services / Credential Manager；帳戶驗證）、Google Drive API（將同步和備份檔案儲存在你自己的 Drive 的應用程式資料資料夾中，僅在你已開啟即時同步，進行備份、還原、重設前備份，或登出（登出前備份）時；為確認 Drive 權限屬於已登入的帳戶，本應用程式可能會向 Google Drive 詢問一次授予該權限的帳戶的電子郵件地址，並在你的裝置上進行比對，該地址不會傳送到其他任何地方，也不會被儲存）、Google AdMob（廣告；收集廣告 ID 及相關資料）、Google User Messaging Platform（檢查你所在的地區是否需要廣告同意，並在需要的地區顯示廣告同意畫面）、Google Play Billing（進階版訂閱的付款和購買確認）、Firebase AI Logic（Gemini API；從你選擇的圖片或文字中尋找行程，只有在你使用「從圖片或文字匯入」時（2-7））、Firebase App Check 與 Google Play Integrity（確認要求來自正版應用程式）。均由 Google LLC 提供。由 GitHub, Inc. 提供的 GitHub Pages 用於提供進階版許可名單檔案（2-6）和匯入功能的設定檔（2-7）；本應用程式不會在這些要求中加入帳戶資訊。本應用程式不使用任何其他分析或當機回報工具。所有網路流量均透過 HTTPS 加密。</p>
 <h2>5. 保留和刪除</h2>
 <ul>
-  <li>裝置上的帳戶資訊（電子郵件、姓名）：<strong>登出</strong>後即會移除。</li>
-  <li>裝置上的行事曆資料：登出後仍會保留；<strong>解除安裝本應用程式</strong>或清除其資料（設定 › 應用程式 › forj. Calendar › 儲存空間 › 清除資料）後即會移除。</li>
+  <li>裝置上的帳戶資訊（電子郵件、姓名）：<strong>登出</strong>後即會移除。但用於重新載入登出前備份的值會依下文「裝置上的行事曆資料」所述保留。</li>
+  <li>裝置上的行事曆資料：當你在本應用程式內<strong>登出</strong>時，本應用程式會將裝置上的資料作為登出前備份檔案上傳到你自己的 Google Drive 的應用程式資料資料夾，然後將其從裝置上刪除。在該裝置上用同一帳戶重新登入後，這些資料會重新載入。如果無法完成備份，則不會刪除任何內容，也不會登出；如果你選擇「不備份直接登出」，裝置上的資料將在沒有備份的情況下被刪除。<strong>解除安裝本應用程式</strong>或清除其資料（設定 › 應用程式 › forj. Calendar › 儲存空間 › 清除資料）後，資料同樣會移除。為了能重新載入該備份，用於識別上傳備份的帳戶的值（電子郵件地址經 SHA-256 轉換後得到的值，而非地址本身）在登出後仍會保留在裝置上；當該帳戶重新登入並載入備份後，或者解除安裝本應用程式、清除其資料後，該值即會移除。</li>
   <li>Google Drive 中的同步和備份檔案：請從你的 Google 帳戶中刪除：Google Drive（網頁版）› 設定 › <strong>管理應用程式</strong> › forj. Calendar › <strong>刪除隱藏的應用程式資料</strong>（Delete hidden app data）。請先在所有裝置上關閉本應用程式的設定 › 資料 › <strong>即時同步</strong>；如果保持開啟就刪除，下次同步時檔案會重新產生。</li>
-  <li>你在本應用程式內刪除的項目（包括透過「重設」清除的項目）：它們會立即從畫面上消失，但為了將刪除操作告知你的其他裝置，它們會連同刪除時間一起以隱藏狀態保留在裝置上本應用程式的儲存空間中。本應用程式在執行期間每天一次從裝置上永久移除刪除已超過 90 天的項目的內容。即使你不使用即時同步或已登出，也是如此。但為了避免已刪除的項目在你的其他裝置上重新出現，只包含項目類型、識別碼和刪除時間、不含內容的刪除記錄會無限期保留在裝置上。你可以依上文所述解除安裝本應用程式或清除其資料來移除這些記錄。 Google Drive 中的同步和備份檔案包含只記錄項目類型、識別碼和刪除時間、不含已刪除項目內容的刪除記錄，並且同步檔案中的刪除記錄也會無限期保留（可依上文所述透過「刪除隱藏的應用程式資料」移除）。備份檔案和重設前備份檔案包含進行備份時裝置上的刪除記錄，這些記錄會一直保留到下一次備份覆寫該檔案為止。</li>
+  <li>你在本應用程式內刪除的項目（包括透過「重設」清除的項目）：它們會立即從畫面上消失，但為了將刪除操作告知你的其他裝置，它們會連同刪除時間一起以隱藏狀態保留在裝置上本應用程式的儲存空間中。本應用程式在執行期間每天一次從裝置上永久移除刪除已超過 90 天的項目的內容。即使你不使用即時同步，也是如此。但為了避免已刪除的項目在你的其他裝置上重新出現，只包含項目類型、識別碼和刪除時間、不含內容的刪除記錄會無限期保留在裝置上。你可以依上文所述解除安裝本應用程式或清除其資料來移除這些記錄。登出時，這些刪除記錄也會從裝置上移除（它們包含在登出前備份檔案中）。 Google Drive 中的同步和備份檔案包含只記錄項目類型、識別碼和刪除時間、不含已刪除項目內容的刪除記錄，並且同步檔案中的刪除記錄也會無限期保留（可依上文所述透過「刪除隱藏的應用程式資料」移除）。備份檔案、重設前備份檔案和登出前備份檔案包含進行備份時裝置上的刪除記錄，這些記錄會一直保留到下一次備份覆寫該檔案為止。</li>
   <li>本應用程式不使用 Android Auto Backup 或裝置間資料轉移。重新安裝後會從空白狀態開始；你儲存到 Google Drive 的先前資料，只有在你登入並在設定 › 資料中選擇「還原」或開啟「即時同步」後才會恢復。</li>
   <li>開發者不在任何伺服器上儲存使用者資料，因此沒有可向開發者要求刪除的資料。不過，如果開發者已向你的帳戶授予進階版，你的電子郵件地址的轉換值會包含在許可名單（2-6）中；如需從名單中移除，請聯絡下方的地址。如有疑問：xxvion.studio@gmail.com</li>
 </ul>
@@ -584,14 +590,14 @@
 <p><strong>forj. Calendar</strong> (“la App”) respeta tu privacidad. Esta política explica qué información trata la App, dónde se almacena y cómo puedes eliminarla.</p>
 <ul>
   <li>Fecha de entrada en vigor: 2026-11-11</li>
-  <li>Última actualización: 2026-12-20</li>
+  <li>Última actualización: 2027-01-01</li>
   <li>Desarrollador: XXVION Studio</li>
   <li>Contacto: xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. Resumen</h2>
 <ul>
   <li>El desarrollador <strong>no opera ningún servidor</strong> que reciba o almacene tu información. Tus datos de calendario nunca se envían al desarrollador.</li>
-  <li>Lo que introduces (eventos, tareas, etc.) se almacena <strong>en tu dispositivo</strong> y, si activas la sincronización en tiempo real o haces una copia de seguridad, únicamente en la <strong>carpeta específica de la app de tu propio Google Drive</strong>.</li>
+  <li>Lo que introduces (eventos, tareas, etc.) se almacena <strong>en tu dispositivo</strong> y, si activas la sincronización en tiempo real, haces una copia de seguridad o cierras sesión, únicamente en la <strong>carpeta específica de la app de tu propio Google Drive</strong>.</li>
   <li>La App no puede acceder a ningún otro archivo de tu Google Drive (solo solicita el ámbito de la carpeta de datos de la app).</li>
   <li>Solo cuando usas <strong>«Importar desde imagen o texto»</strong>, la imagen o el texto que eliges se envía al servicio de IA de Google para buscar eventos en él (2-7). Tampoco en ese caso el desarrollador recibe ese contenido.</li>
 </ul>
@@ -605,15 +611,15 @@
 <ul>
   <li>Si cambias tu nombre visible en la pantalla Cuenta, el nombre cambiado también se almacena únicamente en tu dispositivo y se elimina cuando cierras sesión.</li>
   <li>La App no usa ni almacena tu foto de perfil.</li>
-  <li>La App no usa ni almacena el token de autenticación del inicio de sesión (token de ID). El token de acceso a Google Drive se emite después de que des tu consentimiento por separado la primera vez que usas la sincronización en tiempo real, la copia de seguridad o la restauración; se usa únicamente para comunicarse con Google Drive y no se guarda en el almacenamiento del dispositivo ni se envía al desarrollador.</li>
+  <li>La App no usa ni almacena el token de autenticación del inicio de sesión (token de ID). El token de acceso a Google Drive se emite después de que des tu consentimiento por separado la primera vez que usas la sincronización en tiempo real, la copia de seguridad o la restauración, o cuando cierras sesión sin que la App tenga todavía permiso de Drive (para hacer la copia de seguridad previa al cierre de sesión); se usa únicamente para comunicarse con Google Drive y no se guarda en el almacenamiento del dispositivo ni se envía al desarrollador.</li>
   <li>Esta información no se envía al desarrollador.</li>
 </ul>
 <h3>2-2. Contenido que introduces</h3>
-<p>Eventos (título, fecha y hora, regla de repetición, lugar, nota, recordatorios, estado de finalización), tareas (título, fecha y hora, regla de repetición, lugar, nota, recordatorio, estado de finalización), grupos (nombre, color), proyectos (nombre, color, nota, período, opciones de archivo y de visualización) y lugares que escribes (nombre).</p>
+<p>Eventos (título, fecha y hora, regla de repetición, lugar, nota, recordatorios, estado de finalización), tareas (título, fecha y hora, regla de repetición, lugar, nota, recordatorio, estado de finalización), grupos (nombre, color), proyectos (nombre, color, nota, período, opciones de archivo y de visualización), lugares que escribes (nombre) y personas que asisten a un evento (los nombres que introduces).</p>
 <ul>
   <li>Se almacena en el almacenamiento privado de la App en tu dispositivo.</li>
-  <li>Si activas la <strong>sincronización en tiempo real</strong> o haces una <strong>copia de seguridad</strong>, se guarda en forma de archivos (un archivo de sincronización, un archivo de copia de seguridad y un archivo de copia de seguridad previa al restablecimiento que se crea cuando restableces) en la carpeta de datos de la app de tu propio Google Drive. Estos archivos también contienen un <strong>identificador de dispositivo</strong> aleatorio que la App genera para distinguir los dispositivos. Los ajustes de la app (2-3) y la información de la cuenta (2-1) no se incluyen en estos archivos.</li>
-  <li>Si registraste personas (nombres) en una versión anterior, es posible que permanezcan en tu dispositivo y en los archivos anteriores. La versión actual no tiene ninguna pantalla para introducir personas; puedes eliminarlas con el elemento “Personas” de Restablecer.</li>
+  <li>Si activas la <strong>sincronización en tiempo real</strong>, haces una <strong>copia de seguridad</strong> o cierras sesión, se guarda en forma de archivos (un archivo de sincronización, un archivo de copia de seguridad, un archivo de copia de seguridad previa al restablecimiento que se crea cuando restableces y, por cada dispositivo, un archivo de copia de seguridad previa al cierre de sesión que se crea cuando cierras sesión) en la carpeta de datos de la app de tu propio Google Drive. Estos archivos también contienen un <strong>identificador de dispositivo</strong> aleatorio que la App genera para distinguir los dispositivos. El nombre del archivo de copia de seguridad previa al cierre de sesión también contiene este identificador de dispositivo. Los ajustes de la app (2-3) y la información de la cuenta (2-1) no se incluyen en estos archivos.</li>
+  <li>Puedes añadir a un evento los nombres de las personas que asisten. Los escribes tú, o bien «Importar desde imagen o texto» (2-7) los encuentra y tú los revisas y los guardas. Estos nombres se almacenan en tu dispositivo y en los archivos anteriores; puedes eliminarlos con el elemento “Personas” de Restablecer.</li>
   <li>Las notificaciones de eventos y tareas y los widgets de la pantalla de inicio muestran en la pantalla del dispositivo (notificaciones, pantalla de inicio) los títulos y los detalles relacionados de los eventos y las tareas almacenados en tu dispositivo.</li>
   <li>El desarrollador no puede acceder a este contenido.</li>
 </ul>
@@ -640,6 +646,7 @@
   <li>El desarrollador no recibe ni almacena la imagen, el texto ni los resultados.</li>
   <li>Google usa este contenido para generar el resultado y, según las condiciones de su servicio de pago, no lo usa para mejorar sus productos (incluido el entrenamiento de modelos de IA). Google puede conservarlo durante un periodo limitado para detectar usos indebidos y cumplir obligaciones legales. Consulta las Condiciones de Servicio Adicionales de la API de Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
   <li>Para confirmar que una solicitud procede de la App auténtica, la App usa Firebase App Check (Google Play Integrity). En este proceso se transmite a Google información sobre si tu dispositivo y la App son auténticos.</li>
+  <li>Un archivo de configuración publicado por el desarrollador (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) indica si esta función está activada y cuáles son sus límites de uso. La App lo descarga cuando se inicia o vuelve a primer plano y cuando abres la pantalla de importación, tanto si has iniciado sesión como si no. La solicitud no contiene ninguna información del usuario. El archivo está publicado en GitHub Pages, por lo que la información necesaria para la conexión, como tu dirección IP, puede transmitirse a GitHub cuando se descarga.</li>
   <li>Los recuentos de uso (usos de ese día y de ese mes, y usos obtenidos al ver anuncios) se almacenan únicamente en tu dispositivo.</li>
   <li>No introduzcas en esta función imágenes ni textos que contengan información sensible, como números de documentos de identidad, contraseñas o datos financieros.</li>
 </ul>
@@ -657,13 +664,13 @@
 </tbody></table></div>
 <p>La App puede abrir la pantalla del sistema “Añadir cuenta” cuando no hay ninguna cuenta de Google en el dispositivo; esto no es un permiso y la App no lee datos de la cuenta. Para comprobar si hay acceso a Internet, la App puede enviar una solicitud sin contenido a las direcciones de comprobación de conectividad de Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). La App no incluye datos del usuario ni información de la cuenta en esta solicitud. La App no solicita permisos de ubicación, contactos, cámara, micrófono ni almacenamiento.</p>
 <h2>4. Servicios de terceros</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; verificación de la cuenta), Google Drive API (almacena los archivos de sincronización y de copia de seguridad en la carpeta de datos de la app de tu propio Drive, solo cuando has activado la sincronización en tiempo real o cuando haces una copia de seguridad, restauras o haces una copia de seguridad antes de un restablecimiento), Google AdMob (anuncios; recopila el ID de publicidad y datos relacionados), Google User Messaging Platform (comprueba si en tu región se requiere el consentimiento de anuncios y muestra la pantalla de consentimiento de anuncios donde se requiere), Google Play Billing (pago de la suscripción Premium y comprobación de compras), Firebase AI Logic (Gemini API; busca eventos en la imagen o el texto que eliges, solo cuando usas «Importar desde imagen o texto» (2-7)), Firebase App Check con Google Play Integrity (confirma que las solicitudes proceden de la App auténtica). Todos proporcionados por Google LLC. GitHub Pages, proporcionado por GitHub, Inc., sirve el archivo de la lista de permitidos de Premium (2-6); la App no incluye información de la cuenta en esa solicitud. La App no utiliza ninguna otra herramienta de analítica ni de informes de fallos. Todo el tráfico de red está cifrado con HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; verificación de la cuenta), Google Drive API (almacena los archivos de sincronización y de copia de seguridad en la carpeta de datos de la app de tu propio Drive, solo cuando has activado la sincronización en tiempo real, cuando haces una copia de seguridad, restauras o haces una copia de seguridad antes de un restablecimiento, o cuando cierras sesión (la copia de seguridad previa al cierre de sesión); para asegurarse de que el permiso de Drive pertenece a la cuenta con la que se ha iniciado sesión, la App puede pedir una vez a Google Drive la dirección de correo electrónico de la cuenta que concedió el permiso y la compara en tu dispositivo; esa dirección no se envía a ningún otro lugar ni se almacena), Google AdMob (anuncios; recopila el ID de publicidad y datos relacionados), Google User Messaging Platform (comprueba si en tu región se requiere el consentimiento de anuncios y muestra la pantalla de consentimiento de anuncios donde se requiere), Google Play Billing (pago de la suscripción Premium y comprobación de compras), Firebase AI Logic (Gemini API; busca eventos en la imagen o el texto que eliges, solo cuando usas «Importar desde imagen o texto» (2-7)), Firebase App Check con Google Play Integrity (confirma que las solicitudes proceden de la App auténtica). Todos proporcionados por Google LLC. GitHub Pages, proporcionado por GitHub, Inc., sirve el archivo de la lista de permitidos de Premium (2-6) y el archivo de configuración de la importación (2-7); la App no incluye información de la cuenta en esas solicitudes. La App no utiliza ninguna otra herramienta de analítica ni de informes de fallos. Todo el tráfico de red está cifrado con HTTPS.</p>
 <h2>5. Conservación y eliminación</h2>
 <ul>
-  <li>Información de la cuenta en el dispositivo (correo electrónico, nombre): se elimina cuando <strong>cierras sesión</strong>.</li>
-  <li>Datos de calendario en el dispositivo: permanecen después de cerrar sesión; se eliminan cuando <strong>desinstalas la App</strong> o borras sus datos (Ajustes › Aplicaciones › forj. Calendar › Almacenamiento › Borrar datos).</li>
+  <li>Información de la cuenta en el dispositivo (correo electrónico, nombre): se elimina cuando <strong>cierras sesión</strong>. No obstante, el valor que sirve para volver a cargar la copia de seguridad previa al cierre de sesión permanece, como se describe más abajo en “Datos de calendario en el dispositivo”.</li>
+  <li>Datos de calendario en el dispositivo: cuando <strong>cierras sesión</strong> en la App, la App sube los datos del dispositivo a la carpeta de datos de la app de tu propio Google Drive como archivo de copia de seguridad previa al cierre de sesión y después los elimina del dispositivo. Cuando vuelves a iniciar sesión con la misma cuenta en ese dispositivo, la App los vuelve a cargar. Si no se puede hacer la copia de seguridad, no se elimina nada y no se cierra la sesión; si eliges “Cerrar sesión sin copia”, los datos del dispositivo se eliminan sin copia de seguridad. Los datos también se eliminan cuando <strong>desinstalas la App</strong> o borras sus datos (Ajustes › Aplicaciones › forj. Calendar › Almacenamiento › Borrar datos). Para poder volver a cargar la copia de seguridad, un valor que identifica la cuenta que la subió (la dirección de correo electrónico convertida con SHA-256, no la dirección en sí) permanece en el dispositivo después de cerrar sesión; se elimina cuando esa cuenta vuelve a iniciar sesión y se carga la copia de seguridad, o cuando desinstalas la App o borras sus datos.</li>
   <li>Archivos de sincronización y de copia de seguridad en Google Drive: elimínalos desde tu cuenta de Google — Google Drive (web) › Configuración › <strong>Gestionar aplicaciones</strong> › forj. Calendar › <strong>Eliminar datos de aplicaciones ocultos</strong> (Delete hidden app data). Primero desactiva Ajustes › Datos › <strong>Sincronización en tiempo real</strong> en la App en todos tus dispositivos; si sigue activada, el archivo se vuelve a crear en la siguiente sincronización.</li>
-  <li>Elementos que eliminas en la App (incluidos los borrados con Restablecer): desaparecen de la pantalla de inmediato, pero, para informar a tus otros dispositivos de la eliminación, permanecen ocultos en el almacenamiento de la App en el dispositivo, junto con la hora de eliminación. Una vez al día, mientras la App se está ejecutando, la App elimina definitivamente del dispositivo el contenido de los elementos eliminados hace más de 90 días. Lo mismo ocurre si no usas la sincronización en tiempo real o has cerrado sesión. Sin embargo, para que los elementos eliminados no vuelvan a aparecer en tus otros dispositivos, un registro de eliminación que solo contiene el tipo de elemento, el identificador y la hora de eliminación, sin su contenido, permanece en el dispositivo sin límite de tiempo. Puedes eliminar estos registros desinstalando la App o borrando sus datos como se describe más arriba. Los archivos de sincronización y de copia de seguridad de Google Drive contienen registros de eliminación con solo el tipo de elemento, el identificador y la hora de eliminación, sin el contenido del elemento eliminado, y los registros de eliminación del archivo de sincronización también permanecen sin límite de tiempo (puedes eliminarlos con Eliminar datos de aplicaciones ocultos, como se describe más arriba). El archivo de copia de seguridad y el archivo de copia de seguridad previa al restablecimiento contienen los registros de eliminación que había en el dispositivo cuando se hizo la copia de seguridad, y permanecen allí hasta que la siguiente copia de seguridad sobrescribe el archivo.</li>
+  <li>Elementos que eliminas en la App (incluidos los borrados con Restablecer): desaparecen de la pantalla de inmediato, pero, para informar a tus otros dispositivos de la eliminación, permanecen ocultos en el almacenamiento de la App en el dispositivo, junto con la hora de eliminación. Una vez al día, mientras la App se está ejecutando, la App elimina definitivamente del dispositivo el contenido de los elementos eliminados hace más de 90 días. Lo mismo ocurre si no usas la sincronización en tiempo real. Sin embargo, para que los elementos eliminados no vuelvan a aparecer en tus otros dispositivos, un registro de eliminación que solo contiene el tipo de elemento, el identificador y la hora de eliminación, sin su contenido, permanece en el dispositivo sin límite de tiempo. Puedes eliminar estos registros desinstalando la App o borrando sus datos como se describe más arriba. Cuando cierras sesión, estos registros de eliminación también se eliminan del dispositivo (se incluyen en el archivo de copia de seguridad previa al cierre de sesión). Los archivos de sincronización y de copia de seguridad de Google Drive contienen registros de eliminación con solo el tipo de elemento, el identificador y la hora de eliminación, sin el contenido del elemento eliminado, y los registros de eliminación del archivo de sincronización también permanecen sin límite de tiempo (puedes eliminarlos con Eliminar datos de aplicaciones ocultos, como se describe más arriba). El archivo de copia de seguridad, el archivo de copia de seguridad previa al restablecimiento y el archivo de copia de seguridad previa al cierre de sesión contienen los registros de eliminación que había en el dispositivo cuando se hizo la copia de seguridad, y permanecen allí hasta que la siguiente copia de seguridad sobrescribe el archivo.</li>
   <li>La App no utiliza Android Auto Backup ni la transferencia de dispositivo a dispositivo. Tras una reinstalación, empieza vacía; los datos anteriores que guardaste en Google Drive solo vuelven después de que inicies sesión y elijas “Restaurar” en Ajustes › Datos o actives “Sincronización en tiempo real”.</li>
   <li>El desarrollador no almacena datos de usuario en ningún servidor, por lo que no hay datos cuya eliminación se pueda solicitar al desarrollador. No obstante, si el desarrollador ha concedido Premium a tu cuenta, un valor convertido de tu dirección de correo electrónico figura en la lista de permitidos (2-6); para que se elimine de la lista, escribe a la dirección que aparece más abajo. Preguntas: xxvion.studio@gmail.com</li>
 </ul>
@@ -679,14 +686,14 @@
 <p><strong>forj. Calendar</strong> („die App“) respektiert deine Privatsphäre. Diese Datenschutzerklärung erläutert, welche Informationen die App verarbeitet, wo sie gespeichert werden und wie du sie löschen kannst.</p>
 <ul>
   <li>Datum des Inkrafttretens: 2026-11-11</li>
-  <li>Zuletzt aktualisiert: 2026-12-20</li>
+  <li>Zuletzt aktualisiert: 2027-01-01</li>
   <li>Entwickler: XXVION Studio</li>
   <li>Kontakt: xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. Zusammenfassung</h2>
 <ul>
   <li>Der Entwickler <strong>betreibt keinen Server</strong>, der deine Informationen empfängt oder speichert. Deine Kalenderdaten werden niemals an den Entwickler gesendet.</li>
-  <li>Was du eingibst (Termine, To-dos usw.), wird <strong>auf deinem Gerät</strong> gespeichert und, wenn du die Echtzeit-Synchronisierung aktivierst oder eine Sicherung erstellst, ausschließlich im <strong>App-spezifischen Ordner deines eigenen Google Drive</strong>.</li>
+  <li>Was du eingibst (Termine, To-dos usw.), wird <strong>auf deinem Gerät</strong> gespeichert und, wenn du die Echtzeit-Synchronisierung aktivierst, eine Sicherung erstellst oder dich abmeldest, ausschließlich im <strong>App-spezifischen Ordner deines eigenen Google Drive</strong>.</li>
   <li>Die App kann auf keine anderen Dateien in deinem Google Drive zugreifen (sie fordert ausschließlich den Zugriffsbereich für den App-Datenordner an).</li>
   <li>Nur wenn du <strong>„Aus Bild oder Text importieren“</strong> verwendest, wird das von dir gewählte Bild oder der Text an den KI-Dienst von Google gesendet, um darin Termine zu finden (2-7). Auch dann erhält der Entwickler diese Inhalte nicht.</li>
 </ul>
@@ -700,15 +707,15 @@
 <ul>
   <li>Wenn du deinen Anzeigenamen auf dem Bildschirm „Konto“ änderst, wird auch der geänderte Name nur auf deinem Gerät gespeichert und beim Abmelden entfernt.</li>
   <li>Die App verwendet oder speichert dein Profilbild nicht.</li>
-  <li>Die App verwendet oder speichert das Authentifizierungstoken der Anmeldung (ID-Token) nicht. Das Zugriffstoken für Google Drive wird ausgestellt, nachdem du gesondert eingewilligt hast, wenn du die Echtzeit-Synchronisierung, die Sicherung oder die Wiederherstellung zum ersten Mal verwendest; es wird nur zur Kommunikation mit Google Drive verwendet und weder im Gerätespeicher gespeichert noch an den Entwickler gesendet.</li>
+  <li>Die App verwendet oder speichert das Authentifizierungstoken der Anmeldung (ID-Token) nicht. Das Zugriffstoken für Google Drive wird ausgestellt, nachdem du gesondert eingewilligt hast, wenn du die Echtzeit-Synchronisierung, die Sicherung oder die Wiederherstellung zum ersten Mal verwendest oder wenn du dich abmeldest und die App noch keine Drive-Berechtigung hat (um die Sicherung vor dem Abmelden zu erstellen); es wird nur zur Kommunikation mit Google Drive verwendet und weder im Gerätespeicher gespeichert noch an den Entwickler gesendet.</li>
   <li>Diese Informationen werden nicht an den Entwickler gesendet.</li>
 </ul>
 <h3>2-2. Inhalte, die du eingibst</h3>
-<p>Termine (Titel, Datum und Uhrzeit, Wiederholungsregel, Ort, Notiz, Erinnerungen, Erledigt-Status), To-dos (Titel, Datum und Uhrzeit, Wiederholungsregel, Ort, Notiz, Erinnerung, Erledigt-Status), Gruppen (Name, Farbe), Projekte (Name, Farbe, Notiz, Zeitraum, Archivierungs- und Anzeigeoptionen) und Orte, die du eingibst (Name).</p>
+<p>Termine (Titel, Datum und Uhrzeit, Wiederholungsregel, Ort, Notiz, Erinnerungen, Erledigt-Status), To-dos (Titel, Datum und Uhrzeit, Wiederholungsregel, Ort, Notiz, Erinnerung, Erledigt-Status), Gruppen (Name, Farbe), Projekte (Name, Farbe, Notiz, Zeitraum, Archivierungs- und Anzeigeoptionen), Orte, die du eingibst (Name), und Personen, die an einem Termin teilnehmen (die Namen, die du eingibst).</p>
 <ul>
   <li>Werden im privaten Speicher der App auf deinem Gerät gespeichert.</li>
-  <li>Wenn du die <strong>Echtzeit-Synchronisierung</strong> aktivierst oder eine <strong>Sicherung</strong> erstellst, werden sie als Dateien (eine Synchronisierungsdatei, eine Sicherungsdatei und eine Sicherungsdatei vor dem Zurücksetzen, die beim Zurücksetzen erstellt wird) im App-Datenordner deines eigenen Google Drive gespeichert. Diese Dateien enthalten außerdem eine zufällige <strong>Gerätekennung</strong>, die die App erzeugt, um Geräte voneinander zu unterscheiden. App-Einstellungen (2-3) und Kontoinformationen (2-1) sind in diesen Dateien nicht enthalten.</li>
-  <li>Wenn du in einer früheren Version Personen (Namen) angelegt hast, können sie auf deinem Gerät und in den oben genannten Dateien verbleiben. Die aktuelle Version hat keinen Bildschirm zum Eingeben von Personen; du kannst sie mit dem Eintrag „Personen“ unter „Zurücksetzen“ löschen.</li>
+  <li>Wenn du die <strong>Echtzeit-Synchronisierung</strong> aktivierst, eine <strong>Sicherung</strong> erstellst oder dich abmeldest, werden sie als Dateien (eine Synchronisierungsdatei, eine Sicherungsdatei, eine Sicherungsdatei vor dem Zurücksetzen, die beim Zurücksetzen erstellt wird, und je Gerät eine Sicherungsdatei vor dem Abmelden, die beim Abmelden erstellt wird) im App-Datenordner deines eigenen Google Drive gespeichert. Diese Dateien enthalten außerdem eine zufällige <strong>Gerätekennung</strong>, die die App erzeugt, um Geräte voneinander zu unterscheiden. Auch der Name der Sicherungsdatei vor dem Abmelden enthält diese Gerätekennung. App-Einstellungen (2-3) und Kontoinformationen (2-1) sind in diesen Dateien nicht enthalten.</li>
+  <li>Du kannst zu einem Termin die Namen der Personen angeben, die daran teilnehmen. Du gibst sie selbst ein, oder „Aus Bild oder Text importieren“ (2-7) findet sie und du prüfst und speicherst sie. Diese Namen werden auf deinem Gerät und in den oben genannten Dateien gespeichert; du kannst sie mit dem Eintrag „Personen“ unter „Zurücksetzen“ löschen.</li>
   <li>Termin- und To-do-Benachrichtigungen sowie Widgets auf dem Startbildschirm zeigen die Titel und zugehörigen Details der auf deinem Gerät gespeicherten Termine und To-dos auf dem Bildschirm des Geräts an (Benachrichtigungen, Startbildschirm).</li>
   <li>Der Entwickler kann nicht auf diese Inhalte zugreifen.</li>
 </ul>
@@ -735,6 +742,7 @@
   <li>Der Entwickler erhält oder speichert weder das Bild noch den Text noch die Ergebnisse.</li>
   <li>Google verwendet diese Inhalte, um das Ergebnis zu erzeugen, und nutzt sie gemäß den Bedingungen seines kostenpflichtigen Dienstes nicht zur Verbesserung seiner Produkte (einschließlich des Trainings von KI-Modellen). Google kann sie für einen begrenzten Zeitraum aufbewahren, um Missbrauch zu erkennen und gesetzliche Pflichten zu erfüllen. Siehe die Zusätzlichen Nutzungsbedingungen für die Gemini API (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
   <li>Um zu bestätigen, dass eine Anfrage von der echten App stammt, verwendet die App Firebase App Check (Google Play Integrity). Dabei werden Informationen darüber, ob dein Gerät und die App echt sind, an Google übermittelt.</li>
+  <li>Ob diese Funktion eingeschaltet ist und welche Nutzungsgrenzen gelten, legt eine vom Entwickler veröffentlichte Konfigurationsdatei (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) fest. Die App lädt sie herunter, wenn sie startet oder in den Vordergrund zurückkehrt und wenn du den Import-Bildschirm öffnest, unabhängig davon, ob du angemeldet bist. Die Anfrage enthält keine Informationen über dich. Die Datei ist auf GitHub Pages veröffentlicht, sodass beim Herunterladen für die Verbindung erforderliche Informationen wie deine IP-Adresse an GitHub übermittelt werden können.</li>
   <li>Nutzungszähler (Nutzungen an diesem Tag und in diesem Monat sowie durch das Ansehen von Werbung erhaltene Nutzungen) werden nur auf deinem Gerät gespeichert.</li>
   <li>Bitte gib in diese Funktion keine Bilder oder Texte mit sensiblen Informationen wie Ausweisnummern, Passwörtern oder Finanzdaten ein.</li>
 </ul>
@@ -752,13 +760,13 @@
 </tbody></table></div>
 <p>Die App kann den Systembildschirm „Konto hinzufügen“ öffnen, wenn auf dem Gerät kein Google-Konto vorhanden ist; dies ist keine Berechtigung, und die App liest keine Kontodaten. Um festzustellen, ob das Internet erreichbar ist, kann die App eine Anfrage ohne Inhalt an die Adressen von Google zur Verbindungsprüfung senden (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). Die App fügt dieser Anfrage keine Nutzerdaten oder Kontoinformationen hinzu. Die App fordert keine Berechtigungen für Standort, Kontakte, Kamera, Mikrofon oder Speicher an.</p>
 <h2>4. Dienste von Drittanbietern</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; Kontobestätigung), Google Drive API (speichert die Synchronisierungs- und Sicherungsdateien im App-Datenordner deines eigenen Drive, nur wenn du die Echtzeit-Synchronisierung aktiviert hast oder wenn du sicherst, wiederherstellst oder vor dem Zurücksetzen sicherst), Google AdMob (Werbung; erhebt die Werbe-ID und zugehörige Daten), Google User Messaging Platform (prüft, ob in deiner Region eine Einwilligung für Werbung erforderlich ist, und zeigt dort, wo sie erforderlich ist, den Einwilligungsbildschirm für Werbung an), Google Play Billing (Zahlung für das Premium-Abo und Kaufprüfungen), Firebase AI Logic (Gemini API; findet Termine im gewählten Bild oder Text, nur wenn du „Aus Bild oder Text importieren“ verwendest (2-7)), Firebase App Check mit Google Play Integrity (bestätigt, dass Anfragen von der echten App stammen). Alle werden von Google LLC bereitgestellt. GitHub Pages, bereitgestellt von GitHub, Inc., liefert die Datei mit der Premium-Freigabeliste aus (2-6); die App fügt dieser Anfrage keine Kontoinformationen hinzu. Die App verwendet keine weiteren Analyse- oder Absturzberichtstools. Der gesamte Netzwerkverkehr ist mit HTTPS verschlüsselt.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; Kontobestätigung), Google Drive API (speichert die Synchronisierungs- und Sicherungsdateien im App-Datenordner deines eigenen Drive, nur wenn du die Echtzeit-Synchronisierung aktiviert hast, wenn du sicherst, wiederherstellst oder vor dem Zurücksetzen sicherst, oder wenn du dich abmeldest (Sicherung vor dem Abmelden); um sicherzustellen, dass die Drive-Berechtigung zum angemeldeten Konto gehört, kann die App Google Drive einmal nach der E-Mail-Adresse des Kontos fragen, das die Berechtigung erteilt hat, und vergleicht sie auf deinem Gerät; die Adresse wird an keine andere Stelle gesendet und nicht gespeichert), Google AdMob (Werbung; erhebt die Werbe-ID und zugehörige Daten), Google User Messaging Platform (prüft, ob in deiner Region eine Einwilligung für Werbung erforderlich ist, und zeigt dort, wo sie erforderlich ist, den Einwilligungsbildschirm für Werbung an), Google Play Billing (Zahlung für das Premium-Abo und Kaufprüfungen), Firebase AI Logic (Gemini API; findet Termine im gewählten Bild oder Text, nur wenn du „Aus Bild oder Text importieren“ verwendest (2-7)), Firebase App Check mit Google Play Integrity (bestätigt, dass Anfragen von der echten App stammen). Alle werden von Google LLC bereitgestellt. GitHub Pages, bereitgestellt von GitHub, Inc., liefert die Datei mit der Premium-Freigabeliste (2-6) und die Konfigurationsdatei für den Import (2-7) aus; die App fügt diesen Anfragen keine Kontoinformationen hinzu. Die App verwendet keine weiteren Analyse- oder Absturzberichtstools. Der gesamte Netzwerkverkehr ist mit HTTPS verschlüsselt.</p>
 <h2>5. Aufbewahrung und Löschung</h2>
 <ul>
-  <li>Kontoinformationen auf dem Gerät (E-Mail-Adresse, Name): werden entfernt, wenn du dich <strong>abmeldest</strong>.</li>
-  <li>Kalenderdaten auf dem Gerät: bleiben nach dem Abmelden erhalten; werden entfernt, wenn du <strong>die App deinstallierst</strong> oder ihre Daten löschst (Einstellungen › Apps › forj. Calendar › Speicher › Daten löschen).</li>
+  <li>Kontoinformationen auf dem Gerät (E-Mail-Adresse, Name): werden entfernt, wenn du dich <strong>abmeldest</strong>. Der Wert, mit dem die Sicherung vor dem Abmelden wieder geladen werden kann, bleibt jedoch erhalten, wie unten unter „Kalenderdaten auf dem Gerät“ beschrieben.</li>
+  <li>Kalenderdaten auf dem Gerät: Wenn du dich in der App <strong>abmeldest</strong>, lädt die App die Daten auf dem Gerät als Sicherungsdatei vor dem Abmelden in den App-Datenordner deines eigenen Google Drive hoch und löscht sie anschließend vom Gerät. Wenn du dich auf diesem Gerät wieder mit demselben Konto anmeldest, lädt die App sie wieder auf das Gerät. Kann die Sicherung nicht erstellt werden, wird nichts gelöscht und du wirst nicht abgemeldet; wenn du „Ohne Sicherung abmelden“ wählst, werden die Daten auf dem Gerät ohne Sicherung gelöscht. Die Daten werden auch entfernt, wenn du <strong>die App deinstallierst</strong> oder ihre Daten löschst (Einstellungen › Apps › forj. Calendar › Speicher › Daten löschen). Damit die Sicherung wieder geladen werden kann, bleibt nach dem Abmelden ein Wert auf dem Gerät, der das Konto kennzeichnet, das sie hochgeladen hat (die mit SHA-256 umgewandelte E-Mail-Adresse, nicht die Adresse selbst); er wird entfernt, wenn sich dieses Konto wieder anmeldet und die Sicherung geladen wird, oder wenn du die App deinstallierst oder ihre Daten löschst.</li>
   <li>Synchronisierungs- und Sicherungsdateien in Google Drive: Lösche sie über dein Google-Konto – Google Drive (Web) › Einstellungen › <strong>Apps verwalten</strong> › forj. Calendar › <strong>Verborgene App-Daten löschen</strong> (Delete hidden app data). Schalte zuerst auf allen Geräten in der App Einstellungen › Daten › <strong>Echtzeit-Synchronisierung</strong> aus; bleibt sie eingeschaltet, wird die Datei bei der nächsten Synchronisierung neu erstellt.</li>
-  <li>Elemente, die du in der App löschst (einschließlich der durch „Zurücksetzen“ gelöschten): Sie verschwinden sofort vom Bildschirm, bleiben aber, um deine anderen Geräte über die Löschung zu informieren, zusammen mit dem Löschzeitpunkt ausgeblendet im Speicher der App auf dem Gerät. Einmal täglich, während die App läuft, entfernt die App den Inhalt der Elemente, die vor mehr als 90 Tagen gelöscht wurden, endgültig vom Gerät. Das gilt auch, wenn du die Echtzeit-Synchronisierung nicht verwendest oder abgemeldet bist. Damit gelöschte Elemente auf deinen anderen Geräten nicht wieder erscheinen, bleibt jedoch ein Löscheintrag, der nur Elementtyp, Kennung und Löschzeitpunkt ohne Inhalt enthält, zeitlich unbegrenzt auf dem Gerät. Du kannst diese Einträge entfernen, indem du die App deinstallierst oder ihre Daten löschst, wie oben beschrieben. Die Synchronisierungs- und Sicherungsdateien in Google Drive enthalten Löscheinträge mit nur Elementtyp, Kennung und Löschzeitpunkt, ohne den Inhalt des gelöschten Elements, und die Löscheinträge in der Synchronisierungsdatei bleiben ebenfalls zeitlich unbegrenzt (du kannst sie wie oben beschrieben über „Verborgene App-Daten löschen“ entfernen). Die Sicherungsdatei und die Sicherungsdatei vor dem Zurücksetzen enthalten die Löscheinträge, die sich beim Erstellen der Sicherung auf dem Gerät befanden, und sie bleiben dort, bis die nächste Sicherung die Datei überschreibt.</li>
+  <li>Elemente, die du in der App löschst (einschließlich der durch „Zurücksetzen“ gelöschten): Sie verschwinden sofort vom Bildschirm, bleiben aber, um deine anderen Geräte über die Löschung zu informieren, zusammen mit dem Löschzeitpunkt ausgeblendet im Speicher der App auf dem Gerät. Einmal täglich, während die App läuft, entfernt die App den Inhalt der Elemente, die vor mehr als 90 Tagen gelöscht wurden, endgültig vom Gerät. Das gilt auch, wenn du die Echtzeit-Synchronisierung nicht verwendest. Damit gelöschte Elemente auf deinen anderen Geräten nicht wieder erscheinen, bleibt jedoch ein Löscheintrag, der nur Elementtyp, Kennung und Löschzeitpunkt ohne Inhalt enthält, zeitlich unbegrenzt auf dem Gerät. Du kannst diese Einträge entfernen, indem du die App deinstallierst oder ihre Daten löschst, wie oben beschrieben. Wenn du dich abmeldest, werden auch diese Löscheinträge vom Gerät entfernt (sie sind in der Sicherungsdatei vor dem Abmelden enthalten). Die Synchronisierungs- und Sicherungsdateien in Google Drive enthalten Löscheinträge mit nur Elementtyp, Kennung und Löschzeitpunkt, ohne den Inhalt des gelöschten Elements, und die Löscheinträge in der Synchronisierungsdatei bleiben ebenfalls zeitlich unbegrenzt (du kannst sie wie oben beschrieben über „Verborgene App-Daten löschen“ entfernen). Die Sicherungsdatei, die Sicherungsdatei vor dem Zurücksetzen und die Sicherungsdatei vor dem Abmelden enthalten die Löscheinträge, die sich beim Erstellen der Sicherung auf dem Gerät befanden, und sie bleiben dort, bis die nächste Sicherung die Datei überschreibt.</li>
   <li>Die App verwendet weder Android Auto Backup noch die Übertragung von Gerät zu Gerät. Nach einer Neuinstallation startet sie leer; frühere Daten, die du in Google Drive gespeichert hast, kommen erst zurück, nachdem du dich angemeldet und unter Einstellungen › Daten „Wiederherstellen“ gewählt oder „Echtzeit-Synchronisierung“ aktiviert hast.</li>
   <li>Der Entwickler speichert keine Nutzerdaten auf einem Server, daher gibt es keine Daten, deren Löschung du beim Entwickler beantragen könntest. Wenn der Entwickler deinem Konto jedoch Premium gewährt hat, steht ein umgewandelter Wert deiner E-Mail-Adresse in der Freigabeliste (2-6); wenn du möchtest, dass er aus der Liste entfernt wird, wende dich an die unten stehende Adresse. Fragen: xxvion.studio@gmail.com</li>
 </ul>
@@ -774,14 +782,14 @@
 <p><strong>forj. Calendar</strong> (« l'Application ») respecte votre vie privée. La présente politique explique quelles informations l'Application traite, où elles sont stockées et comment vous pouvez les supprimer.</p>
 <ul>
   <li>Date d'entrée en vigueur : 2026-11-11</li>
-  <li>Dernière mise à jour : 2026-12-20</li>
+  <li>Dernière mise à jour : 2027-01-01</li>
   <li>Développeur : XXVION Studio</li>
   <li>Contact : xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. Résumé</h2>
 <ul>
   <li>Le développeur <strong>n'exploite aucun serveur</strong> qui reçoive ou stocke vos informations. Vos données de calendrier ne sont jamais envoyées au développeur.</li>
-  <li>Ce que vous saisissez (événements, tâches, etc.) est stocké <strong>sur votre appareil</strong> et, si vous activez la synchronisation en temps réel ou effectuez une sauvegarde, uniquement dans le <strong>dossier propre à l'application de votre propre Google Drive</strong>.</li>
+  <li>Ce que vous saisissez (événements, tâches, etc.) est stocké <strong>sur votre appareil</strong> et, si vous activez la synchronisation en temps réel, effectuez une sauvegarde ou vous déconnectez, uniquement dans le <strong>dossier propre à l'application de votre propre Google Drive</strong>.</li>
   <li>L'Application ne peut accéder à aucun autre fichier de votre Google Drive (elle ne demande que l'autorisation d'accès au dossier de données de l'application).</li>
   <li>Uniquement lorsque vous utilisez <strong>« Importer depuis une image ou un texte »</strong>, l'image ou le texte que vous choisissez est envoyé au service d'IA de Google pour y rechercher des événements (2-7). Dans ce cas non plus, le développeur ne reçoit pas ce contenu.</li>
 </ul>
@@ -795,15 +803,15 @@
 <ul>
   <li>Si vous modifiez votre nom affiché sur l'écran Compte, le nom modifié est lui aussi stocké uniquement sur votre appareil et supprimé lorsque vous vous déconnectez.</li>
   <li>L'Application n'utilise ni ne stocke votre photo de profil.</li>
-  <li>L'Application n'utilise ni ne stocke le jeton d'authentification de connexion (jeton d'identité). Le jeton d'accès à Google Drive est émis après que vous avez donné un consentement distinct, la première fois que vous utilisez la synchronisation en temps réel, la sauvegarde ou la restauration ; il sert uniquement à communiquer avec Google Drive et n'est ni enregistré dans le stockage de l'appareil ni envoyé au développeur.</li>
+  <li>L'Application n'utilise ni ne stocke le jeton d'authentification de connexion (jeton d'identité). Le jeton d'accès à Google Drive est émis après que vous avez donné un consentement distinct, la première fois que vous utilisez la synchronisation en temps réel, la sauvegarde ou la restauration, ou lorsque vous vous déconnectez alors que l'Application n'a pas encore l'autorisation Drive (pour effectuer la sauvegarde avant déconnexion) ; il sert uniquement à communiquer avec Google Drive et n'est ni enregistré dans le stockage de l'appareil ni envoyé au développeur.</li>
   <li>Ces informations ne sont pas envoyées au développeur.</li>
 </ul>
 <h3>2-2. Contenu que vous saisissez</h3>
-<p>Événements (titre, date et heure, règle de répétition, lieu, note, rappels, état d'achèvement), tâches (titre, date et heure, règle de répétition, lieu, note, rappel, état d'achèvement), groupes (nom, couleur), projets (nom, couleur, note, période, options d'archivage et d'affichage) et lieux que vous saisissez (nom).</p>
+<p>Événements (titre, date et heure, règle de répétition, lieu, note, rappels, état d'achèvement), tâches (titre, date et heure, règle de répétition, lieu, note, rappel, état d'achèvement), groupes (nom, couleur), projets (nom, couleur, note, période, options d'archivage et d'affichage), lieux que vous saisissez (nom) et personnes participant à un événement (les noms que vous saisissez).</p>
 <ul>
   <li>Stocké dans l'espace de stockage privé de l'Application sur votre appareil.</li>
-  <li>Si vous activez la <strong>synchronisation en temps réel</strong> ou effectuez une <strong>sauvegarde</strong>, il est enregistré sous forme de fichiers (un fichier de synchronisation, un fichier de sauvegarde et un fichier de sauvegarde avant réinitialisation créé lorsque vous réinitialisez) dans le dossier de données de l'application de votre propre Google Drive. Ces fichiers contiennent également un <strong>identifiant d'appareil</strong> aléatoire généré par l'Application pour distinguer les appareils. Les paramètres de l'application (2-3) et les informations du compte (2-1) ne sont pas inclus dans ces fichiers.</li>
-  <li>Si vous avez enregistré des personnes (noms) dans une version antérieure, elles peuvent subsister sur votre appareil et dans les fichiers ci-dessus. La version actuelle ne comporte aucun écran de saisie de personnes ; vous pouvez les supprimer avec l'élément « Personnes » de Réinitialiser.</li>
+  <li>Si vous activez la <strong>synchronisation en temps réel</strong>, effectuez une <strong>sauvegarde</strong> ou vous déconnectez, il est enregistré sous forme de fichiers (un fichier de synchronisation, un fichier de sauvegarde, un fichier de sauvegarde avant réinitialisation créé lorsque vous réinitialisez et, pour chaque appareil, un fichier de sauvegarde avant déconnexion créé lorsque vous vous déconnectez) dans le dossier de données de l'application de votre propre Google Drive. Ces fichiers contiennent également un <strong>identifiant d'appareil</strong> aléatoire généré par l'Application pour distinguer les appareils. Le nom du fichier de sauvegarde avant déconnexion contient lui aussi cet identifiant d'appareil. Les paramètres de l'application (2-3) et les informations du compte (2-1) ne sont pas inclus dans ces fichiers.</li>
+  <li>Vous pouvez ajouter à un événement les noms des personnes qui y participent. Vous les saisissez vous-même, ou bien « Importer depuis une image ou un texte » (2-7) les trouve et vous les vérifiez puis les enregistrez. Ces noms sont stockés sur votre appareil et dans les fichiers ci-dessus ; vous pouvez les supprimer avec l'élément « Personnes » de Réinitialiser.</li>
   <li>Les notifications d'événements et de tâches ainsi que les widgets de l'écran d'accueil affichent sur l'écran de l'appareil (notifications, écran d'accueil) les titres et les détails associés des événements et des tâches stockés sur votre appareil.</li>
   <li>Le développeur ne peut pas accéder à ce contenu.</li>
 </ul>
@@ -830,6 +838,7 @@
   <li>Le développeur ne reçoit ni ne stocke l'image, le texte ou les résultats.</li>
   <li>Google utilise ce contenu pour produire le résultat et, conformément aux conditions de son service payant, ne l'utilise pas pour améliorer ses produits (y compris l'entraînement de modèles d'IA). Google peut le conserver pendant une durée limitée afin de détecter les abus et de respecter ses obligations légales. Consultez les Conditions d'utilisation supplémentaires de l'API Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
   <li>Pour confirmer qu'une requête provient de l'Application authentique, l'Application utilise Firebase App Check (Google Play Integrity). Au cours de ce processus, des informations indiquant si votre appareil et l'Application sont authentiques sont transmises à Google.</li>
+  <li>Un fichier de configuration publié par le développeur (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) indique si cette fonction est activée et quelles sont ses limites d'utilisation. L'Application le télécharge lorsqu'elle démarre ou revient au premier plan et lorsque vous ouvrez l'écran d'importation, que vous soyez connecté ou non. La requête ne contient aucune information vous concernant. Le fichier est publié sur GitHub Pages ; les informations nécessaires à la connexion, telles que votre adresse IP, peuvent donc être transmises à GitHub lors du téléchargement.</li>
   <li>Les compteurs d'utilisation (utilisations du jour et du mois, et utilisations obtenues en regardant des annonces) sont stockés uniquement sur votre appareil.</li>
   <li>Veuillez ne pas saisir dans cette fonction d'images ou de textes contenant des informations sensibles, telles que des numéros de pièces d'identité, des mots de passe ou des données financières.</li>
 </ul>
@@ -847,13 +856,13 @@
 </tbody></table></div>
 <p>L'Application peut ouvrir l'écran système « Ajouter un compte » lorsqu'aucun compte Google n'est présent sur l'appareil ; il ne s'agit pas d'une autorisation et l'Application ne lit pas les données du compte. Pour savoir si Internet est accessible, l'Application peut envoyer une requête sans contenu aux adresses de vérification de connectivité de Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). L'Application n'inclut aucune donnée utilisateur ni information de compte dans cette requête. L'Application ne demande pas d'autorisation d'accès à la localisation, aux contacts, à l'appareil photo, au micro ni au stockage.</p>
 <h2>4. Services tiers</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager ; vérification du compte), Google Drive API (stocke les fichiers de synchronisation et de sauvegarde dans le dossier de données de l'application de votre propre Drive, uniquement lorsque vous avez activé la synchronisation en temps réel ou lorsque vous sauvegardez, restaurez ou sauvegardez avant une réinitialisation), Google AdMob (publicités ; collecte l'identifiant publicitaire et des données associées), Google User Messaging Platform (vérifie si le consentement aux annonces est requis dans votre région et affiche l'écran de consentement aux annonces là où il l'est), Google Play Billing (paiement de l'abonnement Premium et vérification des achats), Firebase AI Logic (Gemini API ; recherche des événements dans l'image ou le texte que vous choisissez, uniquement lorsque vous utilisez « Importer depuis une image ou un texte » (2-7)), Firebase App Check avec Google Play Integrity (confirme que les requêtes proviennent de l'Application authentique). Tous sont fournis par Google LLC. GitHub Pages, fourni par GitHub, Inc., diffuse le fichier de liste d'autorisation Premium (2-6) ; l'Application n'inclut aucune information de compte dans cette requête. L'Application n'utilise aucun autre outil d'analyse ni de rapport de plantage. L'ensemble du trafic réseau est chiffré avec HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager ; vérification du compte), Google Drive API (stocke les fichiers de synchronisation et de sauvegarde dans le dossier de données de l'application de votre propre Drive, uniquement lorsque vous avez activé la synchronisation en temps réel, lorsque vous sauvegardez, restaurez ou sauvegardez avant une réinitialisation, ou lorsque vous vous déconnectez (la sauvegarde avant déconnexion) ; pour s'assurer que l'autorisation Drive appartient bien au compte connecté, l'Application peut demander une fois à Google Drive l'adresse e-mail du compte qui a accordé l'autorisation et la compare sur votre appareil ; cette adresse n'est envoyée nulle part ailleurs ni stockée), Google AdMob (publicités ; collecte l'identifiant publicitaire et des données associées), Google User Messaging Platform (vérifie si le consentement aux annonces est requis dans votre région et affiche l'écran de consentement aux annonces là où il l'est), Google Play Billing (paiement de l'abonnement Premium et vérification des achats), Firebase AI Logic (Gemini API ; recherche des événements dans l'image ou le texte que vous choisissez, uniquement lorsque vous utilisez « Importer depuis une image ou un texte » (2-7)), Firebase App Check avec Google Play Integrity (confirme que les requêtes proviennent de l'Application authentique). Tous sont fournis par Google LLC. GitHub Pages, fourni par GitHub, Inc., diffuse le fichier de liste d'autorisation Premium (2-6) et le fichier de configuration de l'importation (2-7) ; l'Application n'inclut aucune information de compte dans ces requêtes. L'Application n'utilise aucun autre outil d'analyse ni de rapport de plantage. L'ensemble du trafic réseau est chiffré avec HTTPS.</p>
 <h2>5. Conservation et suppression</h2>
 <ul>
-  <li>Informations du compte sur l'appareil (e-mail, nom) : supprimées lorsque vous vous <strong>déconnectez</strong>.</li>
-  <li>Données de calendrier sur l'appareil : conservées après la déconnexion ; supprimées lorsque vous <strong>désinstallez l'Application</strong> ou effacez ses données (Paramètres › Applications › forj. Calendar › Stockage › Effacer les données).</li>
+  <li>Informations du compte sur l'appareil (e-mail, nom) : supprimées lorsque vous vous <strong>déconnectez</strong>. Toutefois, la valeur servant à recharger la sauvegarde avant déconnexion est conservée, comme décrit ci-dessous sous « Données de calendrier sur l'appareil ».</li>
+  <li>Données de calendrier sur l'appareil : lorsque vous vous <strong>déconnectez</strong> dans l'Application, celle-ci envoie les données de l'appareil dans le dossier de données de l'application de votre propre Google Drive, sous la forme du fichier de sauvegarde avant déconnexion, puis les supprime de l'appareil. Lorsque vous vous reconnectez avec le même compte sur cet appareil, l'Application les recharge. Si la sauvegarde ne peut pas être effectuée, rien n'est supprimé et vous n'êtes pas déconnecté ; si vous choisissez « Se déconnecter sans sauvegarde », les données de l'appareil sont supprimées sans sauvegarde. Les données sont également supprimées lorsque vous <strong>désinstallez l'Application</strong> ou effacez ses données (Paramètres › Applications › forj. Calendar › Stockage › Effacer les données). Pour pouvoir recharger la sauvegarde, une valeur identifiant le compte qui l'a envoyée (l'adresse e-mail convertie avec SHA-256, et non l'adresse elle-même) reste sur l'appareil après la déconnexion ; elle est supprimée lorsque ce compte se reconnecte et que la sauvegarde est rechargée, ou lorsque vous désinstallez l'Application ou effacez ses données.</li>
   <li>Fichiers de synchronisation et de sauvegarde dans Google Drive : supprimez-les depuis votre compte Google — Google Drive (Web) › Paramètres › <strong>Gérer les applications</strong> › forj. Calendar › <strong>Supprimer les données d'applications masquées</strong> (Delete hidden app data). Désactivez d'abord Paramètres › Données › <strong>Synchronisation en temps réel</strong> dans l'Application sur tous vos appareils ; si elle reste activée, le fichier est recréé à la prochaine synchronisation.</li>
-  <li>Éléments que vous supprimez dans l'Application (y compris ceux effacés par Réinitialiser) : ils disparaissent immédiatement de l'écran, mais, afin d'informer vos autres appareils de la suppression, ils restent masqués dans le stockage de l'Application sur l'appareil, avec l'heure de suppression. Une fois par jour, pendant que l'Application est en cours d'exécution, l'Application supprime définitivement de l'appareil le contenu des éléments supprimés depuis plus de 90 jours. Il en va de même si vous n'utilisez pas la synchronisation en temps réel ou si vous êtes déconnecté. Toutefois, pour que les éléments supprimés ne réapparaissent pas sur vos autres appareils, un enregistrement de suppression ne contenant que le type d'élément, l'identifiant et l'heure de suppression, sans son contenu, reste sur l'appareil sans limite de durée. Vous pouvez supprimer ces enregistrements en désinstallant l'Application ou en effaçant ses données, comme décrit ci-dessus. Les fichiers de synchronisation et de sauvegarde de Google Drive contiennent des enregistrements de suppression ne comportant que le type d'élément, l'identifiant et l'heure de suppression, sans le contenu de l'élément supprimé, et les enregistrements de suppression du fichier de synchronisation y restent aussi sans limite de durée (vous pouvez les supprimer avec Supprimer les données d'applications masquées, comme décrit ci-dessus). Le fichier de sauvegarde et le fichier de sauvegarde avant réinitialisation contiennent les enregistrements de suppression qui se trouvaient sur l'appareil au moment de la sauvegarde, et ils y restent jusqu'à ce que la sauvegarde suivante écrase le fichier.</li>
+  <li>Éléments que vous supprimez dans l'Application (y compris ceux effacés par Réinitialiser) : ils disparaissent immédiatement de l'écran, mais, afin d'informer vos autres appareils de la suppression, ils restent masqués dans le stockage de l'Application sur l'appareil, avec l'heure de suppression. Une fois par jour, pendant que l'Application est en cours d'exécution, l'Application supprime définitivement de l'appareil le contenu des éléments supprimés depuis plus de 90 jours. Il en va de même si vous n'utilisez pas la synchronisation en temps réel. Toutefois, pour que les éléments supprimés ne réapparaissent pas sur vos autres appareils, un enregistrement de suppression ne contenant que le type d'élément, l'identifiant et l'heure de suppression, sans son contenu, reste sur l'appareil sans limite de durée. Vous pouvez supprimer ces enregistrements en désinstallant l'Application ou en effaçant ses données, comme décrit ci-dessus. Lorsque vous vous déconnectez, ces enregistrements de suppression sont eux aussi supprimés de l'appareil (ils sont inclus dans le fichier de sauvegarde avant déconnexion). Les fichiers de synchronisation et de sauvegarde de Google Drive contiennent des enregistrements de suppression ne comportant que le type d'élément, l'identifiant et l'heure de suppression, sans le contenu de l'élément supprimé, et les enregistrements de suppression du fichier de synchronisation y restent aussi sans limite de durée (vous pouvez les supprimer avec Supprimer les données d'applications masquées, comme décrit ci-dessus). Le fichier de sauvegarde, le fichier de sauvegarde avant réinitialisation et le fichier de sauvegarde avant déconnexion contiennent les enregistrements de suppression qui se trouvaient sur l'appareil au moment de la sauvegarde, et ils y restent jusqu'à ce que la sauvegarde suivante écrase le fichier.</li>
   <li>L'Application n'utilise ni Android Auto Backup ni le transfert d'appareil à appareil. Après une réinstallation, elle démarre vide ; les données antérieures que vous avez enregistrées dans Google Drive ne reviennent qu'après vous être connecté et avoir choisi « Restaurer » dans Paramètres › Données ou activé « Synchronisation en temps réel ».</li>
   <li>Le développeur ne stocke aucune donnée utilisateur sur un quelconque serveur ; il n'y a donc aucune donnée dont vous puissiez demander la suppression au développeur. Toutefois, si le développeur a accordé Premium à votre compte, une valeur convertie de votre adresse e-mail figure dans la liste d'autorisation (2-6) ; pour la faire retirer de la liste, écrivez à l'adresse ci-dessous. Questions : xxvion.studio@gmail.com</li>
 </ul>
@@ -869,14 +878,14 @@
 <p><strong>forj. Calendar</strong> (“o App”) respeita a sua privacidade. Esta política explica quais informações o App trata, onde elas ficam armazenadas e como você pode excluí-las.</p>
 <ul>
   <li>Data de vigência: 2026-11-11</li>
-  <li>Última atualização: 2026-12-20</li>
+  <li>Última atualização: 2027-01-01</li>
   <li>Desenvolvedor: XXVION Studio</li>
   <li>Contato: xxvion.studio@gmail.com</li>
 </ul>
 <h2>1. Resumo</h2>
 <ul>
   <li>O desenvolvedor <strong>não opera nenhum servidor</strong> que receba ou armazene as suas informações. Seus dados de calendário nunca são enviados ao desenvolvedor.</li>
-  <li>O que você insere (eventos, tarefas etc.) fica armazenado <strong>no seu dispositivo</strong> e, se você ativar a sincronização em tempo real ou fizer um backup, somente na <strong>pasta específica do app no seu próprio Google Drive</strong>.</li>
+  <li>O que você insere (eventos, tarefas etc.) fica armazenado <strong>no seu dispositivo</strong> e, se você ativar a sincronização em tempo real, fizer um backup ou sair da conta, somente na <strong>pasta específica do app no seu próprio Google Drive</strong>.</li>
   <li>O App não pode acessar nenhum outro arquivo do seu Google Drive (ele solicita somente o escopo da pasta de dados do app).</li>
   <li>Somente quando você usa <strong>"Importar de imagem ou texto"</strong>, a imagem ou o texto que você escolhe é enviado ao serviço de IA do Google para buscar eventos nele (2-7). Mesmo nesse caso, o desenvolvedor não recebe esse conteúdo.</li>
 </ul>
@@ -890,15 +899,15 @@
 <ul>
   <li>Se você alterar o seu nome de exibição na tela Conta, o nome alterado também fica armazenado somente no seu dispositivo e é removido quando você sai da conta.</li>
   <li>O App não usa nem armazena a sua foto do perfil.</li>
-  <li>O App não usa nem armazena o token de autenticação do login (token de ID). O token de acesso ao Google Drive é emitido depois que você dá um consentimento separado, na primeira vez em que usa a sincronização em tempo real, o backup ou a restauração; ele é usado somente para a comunicação com o Google Drive e não é salvo no armazenamento do dispositivo nem enviado ao desenvolvedor.</li>
+  <li>O App não usa nem armazena o token de autenticação do login (token de ID). O token de acesso ao Google Drive é emitido depois que você dá um consentimento separado, na primeira vez em que usa a sincronização em tempo real, o backup ou a restauração, ou quando você sai da conta sem que o App ainda tenha a permissão do Drive (para fazer o backup anterior à saída da conta); ele é usado somente para a comunicação com o Google Drive e não é salvo no armazenamento do dispositivo nem enviado ao desenvolvedor.</li>
   <li>Essas informações não são enviadas ao desenvolvedor.</li>
 </ul>
 <h3>2-2. Conteúdo que você insere</h3>
-<p>Eventos (título, data e horário, regra de repetição, local, nota, lembretes, status de conclusão), tarefas (título, data e horário, regra de repetição, local, nota, lembrete, status de conclusão), grupos (nome, cor), projetos (nome, cor, nota, período, opções de arquivamento e de exibição) e locais que você digita (nome).</p>
+<p>Eventos (título, data e horário, regra de repetição, local, nota, lembretes, status de conclusão), tarefas (título, data e horário, regra de repetição, local, nota, lembrete, status de conclusão), grupos (nome, cor), projetos (nome, cor, nota, período, opções de arquivamento e de exibição), locais que você digita (nome) e pessoas que participam de um evento (os nomes que você insere).</p>
 <ul>
   <li>Fica armazenado no armazenamento privado do App no seu dispositivo.</li>
-  <li>Se você ativar a <strong>sincronização em tempo real</strong> ou fizer um <strong>backup</strong>, ele é salvo como arquivos (um arquivo de sincronização, um arquivo de backup e um arquivo de backup anterior à redefinição, criado quando você redefine) na pasta de dados do app no seu próprio Google Drive. Esses arquivos também contêm um <strong>identificador de dispositivo</strong> aleatório gerado pelo App para diferenciar os dispositivos. Os ajustes do app (2-3) e as informações da conta (2-1) não são incluídos nesses arquivos.</li>
-  <li>Se você cadastrou pessoas (nomes) em uma versão anterior, elas podem permanecer no seu dispositivo e nos arquivos acima. A versão atual não tem nenhuma tela para inserir pessoas; você pode excluí-las com o item “Pessoas” de Redefinir.</li>
+  <li>Se você ativar a <strong>sincronização em tempo real</strong>, fizer um <strong>backup</strong> ou sair da conta, ele é salvo como arquivos (um arquivo de sincronização, um arquivo de backup, um arquivo de backup anterior à redefinição, criado quando você redefine, e, para cada dispositivo, um arquivo de backup anterior à saída da conta, criado quando você sai da conta) na pasta de dados do app no seu próprio Google Drive. Esses arquivos também contêm um <strong>identificador de dispositivo</strong> aleatório gerado pelo App para diferenciar os dispositivos. O nome do arquivo de backup anterior à saída da conta também contém esse identificador de dispositivo. Os ajustes do app (2-3) e as informações da conta (2-1) não são incluídos nesses arquivos.</li>
+  <li>Você pode adicionar a um evento os nomes das pessoas que participam dele. Você mesmo os digita, ou "Importar de imagem ou texto" (2-7) os encontra e você os revisa e salva. Esses nomes ficam armazenados no seu dispositivo e nos arquivos acima; você pode excluí-los com o item “Pessoas” de Redefinir.</li>
   <li>As notificações de eventos e tarefas e os widgets da tela inicial exibem na tela do dispositivo (notificações, tela inicial) os títulos e os detalhes relacionados dos eventos e das tarefas armazenados no seu dispositivo.</li>
   <li>O desenvolvedor não pode acessar esse conteúdo.</li>
 </ul>
@@ -925,6 +934,7 @@
   <li>O desenvolvedor não recebe nem armazena a imagem, o texto ou os resultados.</li>
   <li>O Google usa esse conteúdo para gerar o resultado e, de acordo com os termos do seu serviço pago, não o usa para melhorar seus produtos (incluindo o treinamento de modelos de IA). O Google pode mantê-lo por um período limitado para detectar uso indevido e cumprir obrigações legais. Consulte os Termos de Serviço Adicionais da API Gemini (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>).</li>
   <li>Para confirmar que uma solicitação vem do App autêntico, o App usa o Firebase App Check (Google Play Integrity). Nesse processo, informações sobre se o seu dispositivo e o App são autênticos são transmitidas ao Google.</li>
+  <li>Um arquivo de configuração publicado pelo desenvolvedor (<a href="https://xxvion.github.io/calendar-privacy/import.json">https://xxvion.github.io/calendar-privacy/import.json</a>) indica se este recurso está ativado e quais são os seus limites de uso. O App baixa esse arquivo quando é iniciado ou volta ao primeiro plano e quando você abre a tela de importação, esteja você conectado ou não. A solicitação não contém nenhuma informação do usuário. O arquivo é publicado no GitHub Pages; por isso, as informações necessárias para a conexão, como o seu endereço IP, podem ser transmitidas ao GitHub quando ele é baixado.</li>
   <li>As contagens de uso (usos naquele dia e naquele mês, e usos obtidos ao assistir a anúncios) são armazenadas somente no seu dispositivo.</li>
   <li>Não coloque neste recurso imagens ou textos que contenham informações sensíveis, como números de documentos de identidade, senhas ou dados financeiros.</li>
 </ul>
@@ -942,13 +952,13 @@
 </tbody></table></div>
 <p>O App pode abrir a tela do sistema “Adicionar conta” quando não há nenhuma Conta do Google no dispositivo; isso não é uma permissão e o App não lê dados da conta. Para saber se a Internet está acessível, o App pode enviar uma solicitação sem conteúdo aos endereços de verificação de conectividade do Google (<code>connectivitycheck.gstatic.com/generate_204</code>, <code>www.google.com/generate_204</code>). O App não coloca dados do usuário nem informações da conta nessa solicitação. O App não solicita permissões de localização, contatos, câmera, microfone ou armazenamento.</p>
 <h2>4. Serviços de terceiros</h2>
-<p>Google Sign-In (Google Identity Services / Credential Manager; verificação da conta), Google Drive API (armazena os arquivos de sincronização e de backup na pasta de dados do app no seu próprio Drive, somente quando você ativou a sincronização em tempo real ou quando faz backup, restaura ou faz backup antes de uma redefinição), Google AdMob (anúncios; coleta o ID de publicidade e dados relacionados), Google User Messaging Platform (verifica se o consentimento de anúncios é exigido na sua região e mostra a tela de consentimento de anúncios onde ele é exigido), Google Play Billing (pagamento da assinatura Premium e verificação de compras), Firebase AI Logic (Gemini API; busca eventos na imagem ou no texto que você escolhe, somente quando você usa "Importar de imagem ou texto" (2-7)), Firebase App Check com Google Play Integrity (confirma que as solicitações vêm do App autêntico). Todos fornecidos pela Google LLC. O GitHub Pages, fornecido pela GitHub, Inc., disponibiliza o arquivo da lista de permissão do Premium (2-6); o App não coloca informações da conta nessa solicitação. O App não usa nenhuma outra ferramenta de análise ou de relatório de falhas. Todo o tráfego de rede é criptografado com HTTPS.</p>
+<p>Google Sign-In (Google Identity Services / Credential Manager; verificação da conta), Google Drive API (armazena os arquivos de sincronização e de backup na pasta de dados do app no seu próprio Drive, somente quando você ativou a sincronização em tempo real, quando faz backup, restaura ou faz backup antes de uma redefinição, ou quando sai da conta (o backup anterior à saída da conta); para garantir que a permissão do Drive pertence à conta conectada, o App pode pedir uma vez ao Google Drive o endereço de e-mail da conta que concedeu a permissão e o compara no seu dispositivo; esse endereço não é enviado a nenhum outro lugar nem armazenado), Google AdMob (anúncios; coleta o ID de publicidade e dados relacionados), Google User Messaging Platform (verifica se o consentimento de anúncios é exigido na sua região e mostra a tela de consentimento de anúncios onde ele é exigido), Google Play Billing (pagamento da assinatura Premium e verificação de compras), Firebase AI Logic (Gemini API; busca eventos na imagem ou no texto que você escolhe, somente quando você usa "Importar de imagem ou texto" (2-7)), Firebase App Check com Google Play Integrity (confirma que as solicitações vêm do App autêntico). Todos fornecidos pela Google LLC. O GitHub Pages, fornecido pela GitHub, Inc., disponibiliza o arquivo da lista de permissão do Premium (2-6) e o arquivo de configuração da importação (2-7); o App não coloca informações da conta nessas solicitações. O App não usa nenhuma outra ferramenta de análise ou de relatório de falhas. Todo o tráfego de rede é criptografado com HTTPS.</p>
 <h2>5. Retenção e exclusão</h2>
 <ul>
-  <li>Informações da conta no dispositivo (e-mail, nome): removidas quando você <strong>sai da conta</strong>.</li>
-  <li>Dados de calendário no dispositivo: permanecem depois que você sai da conta; removidos quando você <strong>desinstala o App</strong> ou limpa os dados dele (Configurações › Apps › forj. Calendar › Armazenamento › Limpar dados).</li>
+  <li>Informações da conta no dispositivo (e-mail, nome): removidas quando você <strong>sai da conta</strong>. No entanto, o valor usado para carregar de novo o backup anterior à saída da conta permanece, como descrito abaixo em “Dados de calendário no dispositivo”.</li>
+  <li>Dados de calendário no dispositivo: quando você <strong>sai da conta</strong> no App, o App envia os dados do dispositivo para a pasta de dados do app no seu próprio Google Drive, como o arquivo de backup anterior à saída da conta, e depois os exclui do dispositivo. Quando você faz login de novo com a mesma conta nesse dispositivo, o App os carrega de volta. Se não for possível fazer o backup, nada é excluído e você não sai da conta; se você escolher “Sair sem backup”, os dados do dispositivo são excluídos sem backup. Os dados também são removidos quando você <strong>desinstala o App</strong> ou limpa os dados dele (Configurações › Apps › forj. Calendar › Armazenamento › Limpar dados). Para que o backup possa ser carregado de novo, um valor que identifica a conta que o enviou (o endereço de e-mail convertido com SHA-256, não o endereço em si) permanece no dispositivo depois que você sai da conta; ele é removido quando essa conta faz login de novo e o backup é carregado, ou quando você desinstala o App ou limpa os dados dele.</li>
   <li>Arquivos de sincronização e de backup no Google Drive: exclua-os na sua Conta do Google — Google Drive (Web) › Configurações › <strong>Gerenciar aplicativos</strong> › forj. Calendar › <strong>Excluir dados ocultos de apps</strong> (Delete hidden app data). Primeiro desative Ajustes › Dados › <strong>Sincronização em tempo real</strong> no App em todos os seus aparelhos; se continuar ativada, o arquivo é criado de novo na próxima sincronização.</li>
-  <li>Itens que você exclui no App (incluindo os apagados por Redefinir): eles desaparecem da tela na hora, mas, para informar os seus outros dispositivos sobre a exclusão, permanecem ocultos no armazenamento do App no dispositivo, junto com o horário da exclusão. Uma vez por dia, enquanto o App está em execução, o App remove definitivamente do dispositivo o conteúdo dos itens excluídos há mais de 90 dias. O mesmo vale se você não usa a sincronização em tempo real ou saiu da conta. No entanto, para que os itens excluídos não reapareçam nos seus outros dispositivos, um registro de exclusão que contém apenas o tipo do item, o identificador e o horário da exclusão, sem o seu conteúdo, permanece no dispositivo sem limite de tempo. Você pode remover esses registros desinstalando o App ou limpando os dados dele, como descrito acima. Os arquivos de sincronização e de backup no Google Drive contêm registros de exclusão com apenas o tipo do item, o identificador e o horário da exclusão, sem o conteúdo do item excluído, e os registros de exclusão no arquivo de sincronização também permanecem sem limite de tempo (você pode removê-los com Excluir dados ocultos de apps, como descrito acima). O arquivo de backup e o arquivo de backup anterior à redefinição contêm os registros de exclusão que estavam no dispositivo quando o backup foi feito, e eles permanecem ali até que o próximo backup substitua o arquivo.</li>
+  <li>Itens que você exclui no App (incluindo os apagados por Redefinir): eles desaparecem da tela na hora, mas, para informar os seus outros dispositivos sobre a exclusão, permanecem ocultos no armazenamento do App no dispositivo, junto com o horário da exclusão. Uma vez por dia, enquanto o App está em execução, o App remove definitivamente do dispositivo o conteúdo dos itens excluídos há mais de 90 dias. O mesmo vale se você não usa a sincronização em tempo real. No entanto, para que os itens excluídos não reapareçam nos seus outros dispositivos, um registro de exclusão que contém apenas o tipo do item, o identificador e o horário da exclusão, sem o seu conteúdo, permanece no dispositivo sem limite de tempo. Você pode remover esses registros desinstalando o App ou limpando os dados dele, como descrito acima. Quando você sai da conta, esses registros de exclusão também são removidos do dispositivo (eles são incluídos no arquivo de backup anterior à saída da conta). Os arquivos de sincronização e de backup no Google Drive contêm registros de exclusão com apenas o tipo do item, o identificador e o horário da exclusão, sem o conteúdo do item excluído, e os registros de exclusão no arquivo de sincronização também permanecem sem limite de tempo (você pode removê-los com Excluir dados ocultos de apps, como descrito acima). O arquivo de backup, o arquivo de backup anterior à redefinição e o arquivo de backup anterior à saída da conta contêm os registros de exclusão que estavam no dispositivo quando o backup foi feito, e eles permanecem ali até que o próximo backup substitua o arquivo.</li>
   <li>O App não usa o Android Auto Backup nem a transferência de dispositivo para dispositivo. Após uma reinstalação, ele começa vazio; os dados anteriores que você salvou no Google Drive só voltam depois que você faz login e escolhe “Restaurar” em Ajustes › Dados ou ativa “Sincronização em tempo real”.</li>
   <li>O desenvolvedor não armazena dados de usuários em nenhum servidor, portanto não há dados cuja exclusão possa ser solicitada ao desenvolvedor. No entanto, se o desenvolvedor concedeu o Premium à sua conta, um valor convertido do seu endereço de e-mail está na lista de permissão (2-6); para que ele seja removido da lista, entre em contato pelo endereço abaixo. Dúvidas: xxvion.studio@gmail.com</li>
 </ul>
